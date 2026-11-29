@@ -98,12 +98,15 @@
     let f = $('#tel-fab');
     if (!f) { f = document.createElement('button'); f.type = 'button'; f.id = 'tel-fab'; document.body.appendChild(f); }
     document.querySelectorAll('.tel-fab-src').forEach((x) => x.classList.remove('tel-fab-src'));
-    const src = [...document.querySelectorAll('#main .page-head .head-btns .btn.primary')].find((x) => vis(x) && !x.disabled);
+    const LU = G.LUCIDE || {}, estPlus = (x) => { const g = x.querySelector('svg'); return !!g && ['plus', 'circle-plus', 'square-plus', 'calendar-plus', 'user-plus', 'file-plus', 'package-plus'].some((n) => LU[n] && traits(g.innerHTML) === traits(LU[n])); }, traits = (h) => (String(h).match(/ d="[^"]+"/g) || []).join('|');
+    const CREE = /^\s*(\+|nouve|ajout|cr[ée]e|noter|saisi|enregistrer un|d[ée]clarer)/i; // le bouton rouge sert à créer ; un « Imprimer » reste dans le haut de la page
+    const src = [...document.querySelectorAll('#main .page-head .head-btns > .btn.primary')].find((x) => vis(x) && !x.disabled && (CREE.test(x.textContent || '') || estPlus(x)));
+    document.querySelectorAll('#main .page-head .head-btns > .btn.primary').forEach((x) => { if (x !== src && !x.dataset.court) { const m = (x.textContent || '').replace(/\s+/g, ' ').trim().split(' ')[0]; if (m) x.dataset.court = m.charAt(0).toUpperCase() + m.slice(1); } });
     const cible = src || $('#creerbtn');
     if (!cible || (G.Pages && G.Pages.lectureSeule && G.Pages.lectureSeule())) { f.hidden = true; return; }
     f.hidden = false;
     const t = src ? (src.textContent || '').replace(/\s+/g, ' ').trim() : 'Créer';
-    const lib = t.length > 18 ? 'Nouveau' : t;
+    const lib = t.length > 18 ? (t.split(' ').slice(0, 2).join(' ').length <= 18 ? t.split(' ').slice(0, 2).join(' ') : 'Nouveau') : t;
     if (f.dataset.lib !== lib) { f.innerHTML = svg(IC.plus) + '<span>' + esc(lib) + '</span>'; f.dataset.lib = lib; f.setAttribute('aria-label', t); }
     if (src) src.classList.add('tel-fab-src');
     f.onclick = () => cible.click();
@@ -120,7 +123,14 @@
   function ajuster() {
     if (!MQ.matches) { fermerFeuille(); H.classList.remove('tel-cherche'); const f = $('#tel-fab'); if (f) f.hidden = true; document.querySelectorAll('.tel-fab-src').forEach((x) => x.classList.remove('tel-fab-src')); return; }
     const b = barre(); if (b) majBarre(b);
-    fab(); sousTitres();
+    fab(); sousTitres(); boutonsTexte();
+  }
+  // Boutons avec un nom dans les pages : même taille, deux par ligne (29/11 soir)
+  function boutonsTexte() {
+    document.querySelectorAll('#main :is(.toolbar, .btn-row, .rs-acts, .rs-h-b, .ap-act) > .btn:not(.tel-bt)').forEach((b) => {
+      if (b.closest('.page-head, .hb-menu, table, .modal-ov')) return;
+      if ((b.textContent || '').replace(/\s+/g, '').length > 1) b.classList.add('tel-bt');
+    });
   }
   new MutationObserver(() => { cancelAnimationFrame(att); att = requestAnimationFrame(ajuster); }).observe(document.getElementById('main') || document.body, { childList: true, subtree: true });
   addEventListener('hashchange', () => { H.classList.remove('tel-cherche'); fermerFeuille(); setTimeout(ajuster, 0); });

@@ -3,6 +3,8 @@
   const P = G.Pages, App = G.App, UI = G.UI, U = G.U, B = G.BaseIphone;
   if (!P || !App || !UI || !B) return;
   document.documentElement.classList.add('iphone-autonome');
+  // Pas de partage réseau sur l’iPhone seul : la page sort du menu.
+  try { (App.MENU || []).forEach((g) => { if (g && Array.isArray(g.items)) g.items = g.items.filter((i) => i[0] !== 'reseau'); }); } catch (e) { /* */ }
   const titre = () => { document.title = 'Suivi AD'; };
   document.addEventListener('DOMContentLoaded', () => setTimeout(titre, 0)); titre();
   // Pas de « Relier un téléphone » ni d’accès réseau ici : l’iPhone garde sa propre base.

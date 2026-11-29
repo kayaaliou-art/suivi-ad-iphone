@@ -379,4 +379,33 @@ html:not(.tel) .rap-pb { display: none !important; }
   html.tel body #main .kpis:not(.tel-grille) > .kpi.kpi { height: 80px !important; padding: 7px 8px 6px !important; gap: 2px !important; }
   html.tel body #main .kpis:not(.tel-grille) > .kpi.kpi .kpi-v { font-size: clamp(19px, 5.6vw, 23px) !important; }
   html.tel body #main .kpis:not(.tel-grille) > .kpi.kpi .kpi-l { font-size: clamp(11.5px, 3.2vw, 12.5px) !important; line-height: 1.22 !important; overflow-wrap: anywhere; }
+
+  /* l’utilisateur (29/11 soir) : les menus déroulés gardent le nom de chaque action, pas seulement l’icône */
+  html.tel #main .page-head .hb-menu { min-width: 250px !important; max-width: calc(100vw - 24px) !important; padding: 6px !important; }
+  html.tel #main .page-head .head-btns .hb-menu .btn, html.tel #main .page-head .head-btns .hb-menu .btn:has(svg) { font-size: 14.5px !important; width: 100% !important; min-width: 0 !important; height: auto !important; min-height: 44px !important; padding: 9px 12px !important; gap: 10px !important; justify-content: flex-start !important; text-align: left !important; white-space: normal !important; line-height: 1.25 !important; border-radius: 9px !important; }
+  html.tel #main .page-head .head-btns .hb-menu .btn svg { width: 18px !important; height: 18px !important; flex: none !important; }
+  html.tel #main .page-head .head-btns .hb-menu .btn + .btn { border-top: 1px solid #eef0f2 !important; }
+  /* Panneau Apparence : feuille en bas de l’écran, jamais hors de l’écran */
+  html.tel #appar { left: 10px !important; right: 10px !important; top: auto !important; bottom: calc(10px + env(safe-area-inset-bottom)) !important; width: auto !important; max-height: 78vh; overflow-y: auto; border-radius: 18px !important; }
+  html.tel #appar .appar-o { grid-template-columns: 1fr 1fr; }
+  /* Carte « Première fois ici ? » : texte lisible sur toute la largeur */
+  html.tel .visite-carte { left: 10px !important; right: 10px !important; transform: none !important; max-width: none !important; bottom: calc(78px + env(safe-area-inset-bottom)) !important; flex-wrap: wrap; row-gap: 8px; }
+  html.tel .visite-carte > div { flex: 1 1 160px; }
+  html.tel .visite-carte .btn.primary { flex: 1 1 auto; justify-content: center; }
+  /* Bouton principal qui n’est pas une création (ex. « Imprimer » du rapport) : icône + premier mot */
+  html.tel #main .page-head .head-btns > .btn.primary[data-court]:has(svg) { width: auto !important; padding: 0 12px 0 10px !important; gap: 6px !important; }
+  html.tel #main .page-head .head-btns > .btn.primary[data-court]::after { content: attr(data-court); font-size: 13.5px; font-weight: 700; }
+  /* Boutons des pages rangés : deux par ligne, même hauteur, nom centré ; un bouton seul prend toute la ligne */
+  html.tel #main :is(.toolbar, .btn-row, .rs-acts, .rs-h-b, .ap-act):has(> .btn.tel-bt) { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; align-items: stretch !important; }
+  html.tel #main :is(.toolbar, .btn-row, .rs-acts, .rs-h-b, .ap-act) > .btn.tel-bt { flex: 1 1 calc(50% - 4px) !important; min-width: 0 !important; max-width: 100% !important; min-height: 44px !important; height: auto !important; margin: 0 !important; padding: 8px 10px !important; justify-content: center !important; text-align: center !important; white-space: normal !important; line-height: 1.25 !important; border-radius: 11px !important; }
+  html.tel #main :is(.toolbar, .btn-row, .rs-acts, .rs-h-b, .ap-act) > .btn.tel-bt svg { flex: none !important; }
+  html.tel #main .ip-btns > .btn.tel-bt { flex-basis: 100% !important; }
+  /* Sur l’iPhone seul, sans PC : pas de page « Partage réseau » */
+  html.iphone-autonome #side a[href="#/reseau"], html.iphone-autonome .tf-feuille [data-href="#/reseau"] { display: none !important; }
+  /* Assistant : icône + texte sur une ligne, urgence en dessous, bouton sur toute la largeur */
+  html.tel #main .as-card { display: grid !important; grid-template-columns: 34px 1fr auto; align-items: center; column-gap: 10px; row-gap: 8px; }
+  html.tel #main .as-card .as-t { grid-column: 2 / 3; }
+  html.tel #main .as-card .as-p { grid-column: 3; align-self: start; }
+  html.tel #main .as-card .as-t small { white-space: normal; }
+  html.tel #main .as-card > .btn { grid-column: 1 / -1; width: 100%; justify-content: center; min-height: 44px; }
 }
