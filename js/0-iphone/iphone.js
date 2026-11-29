@@ -86,6 +86,7 @@
       <div class="btn-row ip-btns">
         <button class="btn primary" data-ip="sauv">${UI.lu('folder-open')} Sauvegarder dans Fichiers</button>
         <label class="btn file">${UI.lu('upload')} Importer un fichier (.json du PC ou sauvegarde)<input type="file" accept=".json,application/json" hidden></label>
+        <button class="btn" data-ip="notif">${UI.lu('bell-ring')} <span class="ip-notif-t"></span></button>
         <button class="btn" data-ip="code">${UI.lu('lock-keyhole')} <span class="ip-code-t"></span></button>
         <button class="btn danger" data-ip="eff">${UI.lu('trash-2')} Tout effacer sur cet iPhone</button>
       </div>
@@ -99,6 +100,19 @@
     })();
     c.querySelector('[data-ip="sauv"]').onclick = () => P.sauverDansFichiers();
     c.querySelector('input[type=file]').onchange = (ev) => { const f = ev.target.files[0]; ev.target.value = ''; if (f) P.importerBase(f); };
+    // Notifications : iOS les autorise seulement pour l’appli ajoutée à l’écran d’accueil, et seulement après un toucher.
+    const majNotif = () => {
+      const t = c.querySelector('.ip-notif-t'), p = 'Notification' in window ? Notification.permission : 'absent';
+      t.textContent = p === 'granted' ? 'Notifications activées' : p === 'denied' ? 'Notifications refusées (Réglages de l’iPhone)' : p === 'absent' ? 'Notifications : ouvre l’appli depuis l’écran d’accueil' : 'Activer les notifications';
+    };
+    majNotif();
+    c.querySelector('[data-ip="notif"]').onclick = async () => {
+      if (!('Notification' in window)) { UI.toast('Ajoute d’abord Suivi AD à l’écran d’accueil (Safari › Partager › « Sur l’écran d’accueil »), puis ouvre-la depuis son icône.', 'info'); return; }
+      if (Notification.permission === 'denied') { UI.toast('Autorise-les dans Réglages › Notifications › Suivi AD.', 'info'); return; }
+      const r = await Notification.requestPermission();
+      if (r === 'granted') { try { const reg = await navigator.serviceWorker.getRegistration(); if (reg) reg.showNotification('Suivi AD', { body: 'Les notifications sont activées.', icon: 'img/appli/icone-192.png' }); } catch (e) { /* */ } }
+      majNotif();
+    };
     const majCode = () => { c.querySelector('.ip-code-t').textContent = codeDefini() ? 'Changer ou retirer le code' : 'Protéger avec un code'; };
     majCode();
     c.querySelector('[data-ip="code"]').onclick = async () => {
