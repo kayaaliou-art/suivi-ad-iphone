@@ -1,0 +1,382 @@
+/* ============ Téléphone : pages Projets, Bons de commande et toutes les listes (28/11) ============
+   1. Tailles qui suivent la largeur de chaque téléphone (petit, moyen, grand) avec clamp().
+   2. Onglets lisibles en entier, filtres sur une ligne qui glisse, boutons faciles à toucher.
+   3. Cartes de projet aérées et cartes des tableaux sans boutons écrasés.
+   Préfixe html.tel : l’ordinateur n’est pas touché. */
+@media (max-width: 760px) {
+  html.tel {
+    --tel-g: clamp(10px, 3.2vw, 18px);          /* marge de côté */
+    --tel-f: clamp(14px, 3.9vw, 16.5px);        /* texte courant */
+    --tel-fs: clamp(12.5px, 3.45vw, 14.5px);    /* petit texte */
+    --tel-h1: clamp(21px, 6.2vw, 28px);         /* grand titre */
+    --tel-fondu: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+  }
+  html.tel #main { padding-left: var(--tel-g) !important; padding-right: var(--tel-g) !important; }
+  html.tel .page-head h1 { font-size: var(--tel-h1) !important; }
+  html.tel .page-head .sub { font-size: clamp(13.5px, 3.7vw, 15.5px) !important; }
+  html.tel #main .kpis:not(.tel-grille) > .kpi { --kw: calc((100vw - 2 * var(--tel-g) - 16px) / 3); }
+  html.tel #main .kpis:not(.tel-grille) > .kpi .kpi-v { font-size: clamp(22px, 6.6vw, 30px) !important; }
+  html.tel #main .kpis:not(.tel-grille) > .kpi .kpi-l { font-size: clamp(12px, 3.35vw, 14px) !important; }
+
+  /* Rangées qui glissent : bord à bord, fondu à droite pour montrer qu’il y a une suite */
+  html.tel #main .page-head .head-btns, html.tel #main .grid-tools, html.tel #main .ep-chips, html.tel #main .section.etudes {
+    margin-left: calc(-1 * var(--tel-g)) !important; margin-right: calc(-1 * var(--tel-g)) !important;
+    padding-left: var(--tel-g) !important; padding-right: calc(var(--tel-g) + 18px) !important;
+    -webkit-mask-image: var(--tel-fondu); mask-image: var(--tel-fondu);
+  }
+
+  /* Aide sous un bloc : deux lignes, un toucher l’ouvre */
+  html.tel #main .page > p.help { font-size: var(--tel-fs) !important; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0 2px 10px !important; cursor: pointer; }
+  html.tel #main .page > p.help.tel-ouvert { -webkit-line-clamp: unset; display: block; }
+
+  /* ---- Onglets : jusqu’à 3, ils se partagent la largeur et passent sur 2 lignes si besoin ---- */
+  html.tel #main .section.tabs:not(:has(> .tab:nth-of-type(4))) > .tab:not(.tab-pin) { flex: 1 1 0 !important; min-width: 0; white-space: normal !important; text-align: center; line-height: 1.15; padding: 4px 8px !important; font-size: clamp(13px, 3.6vw, 15px) !important; }
+
+  /* ---- Filtres en boutons (Afficher, Prestations…) : une ligne qui glisse ---- */
+  html.tel #main .section.etudes { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto; gap: 6px !important; align-items: center; padding-top: 2px !important; padding-bottom: 6px !important; margin-bottom: 8px !important; background: none !important; border: 0 !important; box-shadow: none !important; scrollbar-width: none; }
+  html.tel #main .section.etudes::-webkit-scrollbar { display: none; }
+  html.tel #main .section.etudes > * { flex: none !important; margin: 0 !important; }
+  html.tel #main .section.etudes .et { min-height: 38px !important; height: 38px; padding: 0 13px !important; border-radius: 999px !important; font-size: 14px !important; white-space: nowrap; }
+  html.tel #main .section.etudes .et-l { font-size: 12px !important; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #5c6975; padding: 0 2px 0 6px; }
+  html.tel #main .section.etudes .et-l:first-child { padding-left: 0; }
+
+  /* ---- Outils des tableaux : le titre reste lisible au début de la rangée ---- */
+  html.tel #main .grid-tools .grid-title { font: 700 15px/1.2 Montserrat, "Segoe UI", sans-serif !important; margin-right: 4px !important; }
+  html.tel #main .grid-tools .grow { display: none !important; }
+  html.tel #main .ep.ui-puces, html.tel #main .ep-chips { scrollbar-width: none; }
+  html.tel #main .ui-puces .ep-chips { flex-wrap: nowrap !important; overflow-x: auto; }
+  html.tel #main .ui-puces .ep-chip { flex: none; height: 36px; font-size: 14px; }
+
+  /* ---- Cartes des tableaux : texte à la taille du téléphone, boutons sur plusieurs lignes ---- */
+  html.tel table.grid.tel-cartes tbody td { font-size: var(--tel-f) !important; padding: 8px 0 !important; }
+  html.tel table.grid.tel-cartes tbody td::before { font-size: var(--tel-fs) !important; flex: 1 1 58% !important; line-height: 1.3; }
+  html.tel table.grid.tel-cartes tbody td.tel-titre { font: 700 clamp(15.5px, 4.3vw, 18px)/1.25 Montserrat, "Segoe UI", sans-serif !important; padding: 2px 0 8px !important; }
+  html.tel table.grid.tel-cartes tbody td.act { flex-wrap: wrap !important; justify-content: flex-start !important; gap: 6px !important; padding-top: 12px !important; }
+  html.tel table.grid.tel-cartes tbody td.act > * { flex: 0 0 auto !important; }
+  html.tel table.grid.tel-cartes tbody td.act button { width: auto !important; min-width: 42px !important; height: 42px !important; min-height: 42px !important; padding: 0 11px !important; border-radius: 11px !important; display: inline-flex !important; align-items: center; justify-content: center; gap: 6px; white-space: nowrap !important; writing-mode: horizontal-tb !important; font-size: 14px !important; line-height: 1 !important; margin: 0 !important; }
+  html.tel table.grid.tel-cartes tbody td.act button .ico { width: 18px; height: 18px; flex: none; }
+  html.tel #main .tel-tout-btn { width: 100%; height: 44px; border-radius: 12px !important; font-size: 14.5px !important; }
+
+  /* ---- Page Projets : barre de recherche et filtres ---- */
+  html.tel #main .ep-bar { gap: 8px !important; padding: 0 0 8px !important; position: static !important; }
+  html.tel #main .ep-bar > .grow { display: none !important; }
+  html.tel #main .ep-q { flex: 1 1 100%; min-width: 0 !important; height: 46px; border-radius: 12px; padding: 0 12px; }
+  html.tel #main .ep-q input { height: 44px !important; font-size: 16px !important; }
+  html.tel #main .ep-bar .ep-chips { flex: 1 1 100%; flex-wrap: nowrap !important; overflow-x: auto; gap: 6px; padding-top: 1px !important; padding-bottom: 3px !important; }
+  html.tel #main .ep-bar .ep-chips::-webkit-scrollbar { display: none; }
+  html.tel #main .ep-chip { flex: none; height: 38px; padding: 0 13px; font-size: 14px; }
+  html.tel #main .ep-chip b { font-size: 12px; }
+  html.tel #main .ep-tri { flex: 1 1 0; min-width: 0; height: 42px !important; border-radius: 12px; font-size: 15px !important; padding: 0 10px; }
+  html.tel #main .ep-seg { flex: none; border-radius: 12px; }
+  html.tel #main .ep-seg button { width: 44px; height: 40px; }
+  html.tel #main .ep-grp-h { padding: 10px 2px 6px; }
+  html.tel #main .ep-grp-h b { font-size: 13.5px; }
+  html.tel #main .ep-grid { gap: 12px !important; grid-template-columns: minmax(0, 1fr) !important; }
+
+  /* ---- Page Projets : la carte ---- */
+  html.tel #main .ep-card { padding: 15px 14px 12px 17px; gap: 11px; border-radius: 16px; box-shadow: 0 1px 2px rgba(23,35,61,.08), 0 10px 24px -14px rgba(23,35,61,.32); }
+  html.tel #main .ep-card::before { width: 4px; top: 14px; bottom: 14px; }
+  html.tel #main .ep-card header { align-items: flex-start; gap: 10px; }
+  html.tel #main .ep-card header .ep-dot { margin-top: 7px; }
+  html.tel #main .ep-nom { font: 700 clamp(15.5px, 4.3vw, 18px)/1.25 Montserrat, "Segoe UI", sans-serif; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; letter-spacing: 0; }
+  html.tel #main .ep-st { font-size: 11.5px; padding: 4px 9px; margin-top: 1px; }
+  html.tel #main .ep-g { gap: 12px; }
+  html.tel #main .ep-g-b { height: 9px; }
+  html.tel #main .ep-g b { font-size: clamp(15px, 4.1vw, 17px); font-weight: 800; min-width: 0; }
+  html.tel #main .ep-ets { gap: 10px; background: #f5f7f9; border-radius: 12px; padding: 11px 12px; }
+  html.tel #main .ep-et { grid-template-columns: auto minmax(0, 1fr) auto !important; grid-template-areas: "n e p" "b b b"; gap: 4px 8px !important; font-size: var(--tel-fs) !important; }
+  html.tel #main .ep-et-n { grid-area: n; font-weight: 700; color: #15191e; }
+  html.tel #main .ep-et-e { grid-area: e; color: #5c6975; }
+  html.tel #main .ep-et > b { grid-area: p; }
+  html.tel #main .ep-et-b { grid-area: b; height: 6px; }
+  html.tel #main .ep-bloc, html.tel #main .ep-next { font-size: var(--tel-fs); padding: 10px 12px; border-radius: 11px; }
+  html.tel #main .ep-card footer { flex-direction: column; align-items: stretch; gap: 10px; padding-top: 11px; }
+  html.tel #main .ep-bcs { gap: 6px; }
+  html.tel #main .ep-bc { font-size: 12.5px; padding: 3px 9px; border-radius: 999px; }
+  html.tel #main .ep-btns { margin-left: 0; display: flex; gap: 8px; }
+  html.tel #main .ep-b { flex: 1 1 0; height: 44px; justify-content: center; font-size: 15px; border-radius: 12px; }
+  html.tel #main .ep-b .ico { width: 17px; height: 17px; }
+  html.tel #main .ep-b.ic { flex: 0 0 44px; width: 44px; }
+  html.tel #main .ep-finis { font-size: var(--tel-fs); padding: 6px 2px; }
+  html.tel #main .ep-det > summary { min-height: 50px; }
+  /* ---- Petits téléphones (320 px) : rien ne sort de l’écran ---- */
+  html.tel .bn-q { width: 100% !important; max-width: 100%; box-sizing: border-box; }
+  html.tel #main .toolbar, html.tel #main .btn-row, html.tel #main .as-card { flex-wrap: wrap !important; }
+  html.tel #main .toolbar > .btn, html.tel #main .btn-row > .btn, html.tel #main .as-card .btn { max-width: 100%; min-width: 0; white-space: normal !important; height: auto !important; min-height: 40px; line-height: 1.2; text-align: center; }
+  html.tel #main .rap-hd { flex-wrap: wrap; } html.tel #main .rap-hd > * { min-width: 0; max-width: 100%; }
+  html.tel #main .hc-row { grid-template-columns: minmax(0, 1fr) !important; } html.tel #main .hc-row > * { min-width: 0 !important; max-width: 100%; }
+  html.tel #main .card-b:has(> table.evlist), html.tel #main .ac-scroll { overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+  html.tel #main .ag-dh b { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html.tel .bn-filtres { flex-wrap: nowrap !important; } html.tel .bn-filtres > * { min-width: 0; }
+  html.tel .bn-puces { margin: 0 calc(-1 * var(--tel-g)) !important; padding: 0 calc(var(--tel-g) + 18px) 2px var(--tel-g) !important; -webkit-mask-image: var(--tel-fondu) !important; mask-image: var(--tel-fondu) !important; }
+  html.tel .bn-grille, html.tel .bn-mini { grid-template-columns: minmax(0, 1fr) !important; }
+  html.tel #main .rap-blk { overflow-x: auto; max-width: 100%; }
+  html.tel #main .acc-hero .ah-k > b { font-size: clamp(20px, 6.6vw, 26px) !important; white-space: nowrap; }
+  html.tel #main .acc-hero .ah-k > span { font-size: clamp(11.5px, 3.3vw, 13px) !important; overflow-wrap: normal; -webkit-hyphens: auto; hyphens: auto; }
+  @media (max-width: 359px) { html.tel #main .acc-hero .ah-k { padding: 8px 7px 6px !important; } }
+  html.tel #main .card > .card-b:has(> .btn.primary:last-child) { flex-wrap: wrap !important; }
+  html.tel #main .card > .card-b:has(> .btn.primary:last-child) > div { flex: 1 1 calc(100% - 40px) !important; min-width: 0; }
+  html.tel #main .card > .card-b:has(> .btn.primary:last-child) > .btn.primary:last-child { flex: 1 1 100% !important; margin: 4px 0 0 !important; justify-content: center; }
+  @media (max-width: 359px) { html.bn-ok .bn-alerte, html.tel .bn-alerte { padding: 10px !important; } html.tel .bn-alerte .btn, html.tel .bn-alerte button { height: 36px !important; min-height: 36px !important; } }
+
+  /* ======== Version compacte (29/11) : cartes et boutons plus petits, plus de lignes à l’écran ======== */
+  html.tel .page-head .sub { -webkit-line-clamp: 1 !important; }
+  html.tel .page-head .sub.tel-ouvert { -webkit-line-clamp: unset !important; }
+  html.tel #main .page-head { margin-bottom: 6px !important; padding-bottom: 2px !important; }
+  html.tel #main .page-head .head-btns .btn { min-height: 34px !important; height: 34px; padding: 0 12px !important; font-size: 13.5px !important; box-shadow: none !important; }
+  html.tel #main .page-head .head-btns .btn .ico { width: 16px; height: 16px; }
+  html.tel #main .page-head .head-btns .btn.icon-only { width: 34px; padding: 0 !important; justify-content: center; }
+
+  html.tel #main .kpis:not(.tel-grille) { margin-bottom: 8px !important; gap: 6px !important; }
+  html.tel #main .kpis:not(.tel-grille) > .kpi { --kw: calc((100vw - 2 * var(--tel-g) - 12px) / 3); height: 66px !important; padding: 7px 10px 8px !important; border-top-width: 3px !important; border-radius: 12px !important; }
+  html.tel #main .kpis:not(.tel-grille) > .kpi .kpi-v { font-size: clamp(19px, 5.6vw, 24px) !important; }
+  html.tel #main .kpis:not(.tel-grille) > .kpi .kpi-l { font-size: clamp(11.5px, 3.2vw, 13px) !important; }
+
+  html.tel #main .section.tabs { margin-bottom: 8px !important; border-radius: 11px !important; }
+  html.tel #main .section.tabs .tab { min-height: 32px !important; font-size: 13.5px !important; border-radius: 9px !important; }
+  html.tel #main .section.tabs .tab .ico { width: 15px; height: 15px; }
+
+  html.tel #main .ep-chip, html.tel #main .ui-puces .ep-chip, html.tel #main .bn-puce { height: 32px !important; min-height: 32px !important; padding: 0 11px !important; font-size: 13px !important; }
+  html.tel #main .section.etudes .et { min-height: 32px !important; height: 32px; padding: 0 11px !important; font-size: 13px !important; }
+  html.tel #main .ep-q { height: 40px; } html.tel #main .ep-q input { height: 38px !important; }
+  html.tel #main .ep-tri { height: 36px !important; font-size: 14px !important; }
+  html.tel #main .ep-seg button { width: 38px; height: 34px; }
+  html.tel #main .grid-tools .btn, html.tel #main .grid-tools select, html.tel #main .grid-tools input { min-height: 34px !important; height: 34px !important; font-size: 13.5px !important; }
+
+  /* Carte de projet compacte */
+  html.tel #main .ep-grid { gap: 10px !important; }
+  html.tel #main .ep-card { padding: 11px 12px 10px 15px; gap: 8px; border-radius: 14px; }
+  html.tel #main .ep-nom { font-size: clamp(14.5px, 4vw, 16.5px); }
+  html.tel #main .ep-st { font-size: 10.5px; padding: 3px 8px; }
+  html.tel #main .ep-g-b { height: 7px; } html.tel #main .ep-g b { font-size: clamp(13.5px, 3.8vw, 15px); }
+  html.tel #main .ep-ets { gap: 6px; padding: 8px 10px; border-radius: 10px; }
+  html.tel #main .ep-et { gap: 2px 8px !important; font-size: clamp(12px, 3.3vw, 13.5px) !important; }
+  html.tel #main .ep-et-b { height: 4px; }
+  html.tel #main .ep-bloc, html.tel #main .ep-next { font-size: clamp(12.5px, 3.4vw, 14px); padding: 7px 10px; border-radius: 9px; }
+  html.tel #main .ep-card footer { gap: 8px; padding-top: 8px; }
+  html.tel #main .ep-bc { font-size: 11.5px; padding: 2px 8px; }
+  html.tel #main .ep-b { height: 36px; font-size: 13.5px; border-radius: 10px; }
+  html.tel #main .ep-b.ic { flex: 0 0 38px; width: 38px; }
+
+  /* Cartes des tableaux compactes : libellé et valeur sur une ligne serrée */
+  html.tel table.grid.tel-cartes tbody tr { padding: 9px 12px 8px 15px !important; margin-bottom: 8px !important; border-radius: 13px !important; }
+  html.tel table.grid.tel-cartes tbody td { font-size: clamp(13.5px, 3.7vw, 15px) !important; padding: 5px 0 !important; align-items: center !important; }
+  html.tel table.grid.tel-cartes tbody td::before { font-size: clamp(11.5px, 3.2vw, 12.5px) !important; line-height: 1.25; }
+  html.tel table.grid.tel-cartes tbody td.tel-titre { font-size: clamp(14.5px, 4vw, 16.5px) !important; padding: 1px 0 5px !important; }
+  html.tel table.grid.tel-cartes tbody td.act { gap: 5px !important; padding-top: 8px !important; }
+  html.tel table.grid.tel-cartes tbody td.act button { min-width: 36px !important; height: 36px !important; min-height: 36px !important; padding: 0 9px !important; font-size: 13px !important; border-radius: 9px !important; }
+  html.tel table.grid.tel-cartes tbody td.act button .ico { width: 16px; height: 16px; }
+  html.tel #main .tel-tout-btn { height: 38px; font-size: 13.5px !important; }
+
+  /* Bouton rouge flottant plus discret, alerte de rappel sur une seule ligne */
+  html.tel #tel-fab { height: 48px; min-height: 48px; padding: 0 16px 0 13px; border-radius: 15px; font-size: 15px; bottom: calc(76px + env(safe-area-inset-bottom)); }
+  html.tel #tel-fab .ico { width: 20px; height: 20px; }
+  html.tel #tel-fab.court { padding: 0 14px; }
+  html.tel .bn-alerte { flex-wrap: nowrap !important; gap: 8px !important; padding: 8px 8px 8px 10px !important; border-radius: 13px !important; }
+  html.tel .bn-alerte-ic { width: 30px; height: 30px; }
+  html.tel .bn-alerte div { flex: 1 1 auto !important; } html.tel .bn-alerte small { font-size: 11.5px; }
+  html.tel .bn-alerte b { font-size: 13.5px; }
+  html.tel .bn-alerte button { flex: none !important; height: 32px !important; min-height: 32px !important; padding: 0 9px !important; font-size: 12.5px !important; }
+  html.tel .bn-alerte button[data-a="voir"] { display: none; } /* toucher le texte ouvre la note */
+  html.tel #main .bn-q { height: 40px !important; }
+  html.tel #main .bn-carte { padding: 10px 12px 8px 15px !important; gap: 7px !important; border-radius: 14px; }
+  html.tel #main .bn-b { height: 34px !important; font-size: 13px !important; }
+  html.tel #main .bn-tel { padding: 8px 10px !important; font-size: clamp(15px, 4.2vw, 17px) !important; }
+  html.tel #main .bn-grille { gap: 8px !important; }
+  /* Carte repliée : 3 cases + statut, le reste sous « Détails » */
+  html.tel table.grid.tel-cartes:not(.tel-tout) tbody tr:not(.tel-deplie) td.tel-plus { display: none !important; }
+  html.tel table.grid.tel-cartes tbody td.act button.tel-plus-b { order: -1; background: #f1f3f5 !important; border: 1px solid #dde1e6 !important; color: #15191e !important; font-weight: 600; }
+  html.tel table.grid.tel-cartes tbody tr.tel-deplie td.act button.tel-plus-b { background: #1c2530 !important; color: #fff !important; border-color: #1c2530 !important; }
+  html.tel table.grid.tel-cartes tbody td.act button.tel-plus-b::after { content: ""; width: 7px; height: 7px; margin-left: 4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px); }
+  html.tel table.grid.tel-cartes tbody tr.tel-deplie td.act button.tel-plus-b::after { transform: rotate(-135deg) translateY(-2px); }
+  html.tel table.grid.tel-cartes tbody tr:not(.tel-actions) td.act button.tel-act-plus { display: none !important; }
+  html.tel table.grid.tel-cartes tbody td.act button.tel-autres-b { order: 9; margin-left: auto !important; font-size: 18px !important; letter-spacing: 1px; }
+  html.tel table.grid.tel-cartes tbody tr.tel-actions td.act button.tel-autres-b { background: #1c2530 !important; color: #fff !important; }
+
+  /* ======== Accueil du téléphone (29/11) : saisie rapide en bouton, tableau de bord en petites cartes ======== */
+  html.tel #main .acc-hero { padding: 12px 12px 12px !important; border-radius: 16px !important; margin-bottom: 8px !important; }
+  html.tel #main .acc-hero .ah-s { font-size: clamp(18px, 5.2vw, 22px) !important; }
+  html.tel #main .acc-hero .ah-d { font-size: 12.5px !important; }
+  html.tel #main .acc-hero .ah-t { margin-bottom: 8px !important; }
+  html.tel #main .acc-hero .ah-k { height: 72px !important; padding: 7px 9px 6px !important; border-top-width: 3px !important; }
+  html.tel #main .acc-hero .ah-k > b { font-size: clamp(18px, 5.4vw, 22px) !important; }
+  html.tel #main .acc-hero .ah-k > span small, html.tel #main .acc-hero .ah-k > span em { font-size: 11px !important; }
+
+  html.tel #main .rapides.tel-plie { padding: 8px !important; margin-bottom: 8px !important; display: block !important; border-radius: 14px; }
+  html.tel #main .rapides > .rap-l, html.tel #main .rapides > .rap { display: none !important; } /* jamais déroulé sur téléphone */
+  html.tel #main .rapides.tel-plie .rap-droite { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; margin: 0 !important; }
+  html.tel #main .rapides.tel-plie .rap-droite .btn { height: 58px !important; min-height: 58px !important; padding: 4px 4px !important; flex-direction: column; justify-content: center; gap: 3px; font-size: clamp(11.5px, 3.2vw, 13px) !important; line-height: 1.15; white-space: normal !important; text-align: center; border-radius: 12px !important; }
+  html.tel #main .rapides.tel-plie .rap-droite .btn .ico { width: 19px; height: 19px; }
+  html.tel #main .rapides.tel-plie .rap-ouvrir { background: #1c2530 !important; border-color: #1c2530 !important; color: #fff !important; }
+  html.tel #tel-feuille .tf-i .ico, html.tel #tel-feuille .tf-i svg { width: 22px; height: 22px; flex: none; color: #666b70; }
+
+  html.tel #main .as-h .muted { display: none !important; }
+  html.tel #main .as-h { padding-bottom: 4px !important; min-height: 0 !important; }
+
+  html.tel #main .kpis.kpis-6 { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; margin-left: 0 !important; margin-right: 0 !important; padding: 0 !important; }
+  html.tel #main .kpis.kpis-6 > .kpi { width: auto !important; flex: none !important; height: auto !important; min-height: 64px; }
+
+  html.tel #main .section.tiles { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
+  html.tel #main .section.tiles .tiles-h { grid-column: 1 / -1; font-size: 13px !important; margin: 4px 0 0 !important; }
+  html.tel #main .section.tiles .tile { min-height: 0 !important; height: auto !important; padding: 8px 9px 8px !important; align-items: flex-start !important; text-align: left !important; gap: 2px !important; border-radius: 12px !important; }
+  html.tel #main .section.tiles .tile .kpi-ic, html.tel #main .section.tiles .tile .t-s { display: none !important; }
+  html.tel #main .section.tiles .tile .t-l { order: 2; font-size: clamp(11px, 3.1vw, 12.5px) !important; font-weight: 600; color: #15191e; text-transform: none !important; letter-spacing: 0 !important; line-height: 1.2; white-space: normal !important; }
+  html.tel #main .section.tiles .tile .t-v { order: 1; font-size: clamp(14.5px, 4.3vw, 19px) !important; line-height: 1.1 !important; margin: 0 !important; white-space: nowrap; }
+  /* Liste des urgences de l’accueil : chaque ligne devient une petite carte (quoi en gras, puis date, sujet, délai) */
+  html.tel #main .page-accueil .card.grow2 .urg-h { font-size: 14.5px !important; line-height: 1.3 !important; padding: 10px 12px !important; }
+  html.tel #main .page-accueil .card.grow2 .card-b:has(> table.evlist) { overflow: visible !important; padding: 8px !important; }
+  html.tel #main .page-accueil .card.grow2 table.evlist, html.tel #main .page-accueil .card.grow2 table.evlist tbody { display: block; width: 100% !important; min-width: 0 !important; }
+  html.tel #main .page-accueil .card.grow2 table.evlist thead { display: none; }
+  html.tel #main .page-accueil .card.grow2 table.evlist tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 8px; align-items: baseline; padding: 8px 10px 8px 12px; margin: 0 0 6px; border-radius: 10px; background: #fff; border: 1px solid #e6e9ed; border-left: 4px solid #e08a1e; box-shadow: none !important; }
+  html.tel #main .page-accueil .card.grow2 table.evlist td { display: block; padding: 0 !important; border: 0 !important; background: none !important; white-space: normal !important; font-size: 12.5px; min-width: 0; }
+  html.tel #main .page-accueil .card.grow2 table.evlist td:nth-child(2) { grid-column: 1 / -1; grid-row: 1; font-size: 14px; font-weight: 600; line-height: 1.3; }
+  html.tel #main .page-accueil .card.grow2 table.evlist td:nth-child(3) { color: #5c6975; overflow: hidden; text-overflow: ellipsis; white-space: nowrap !important; }
+  html.tel #main .page-accueil .card.grow2 table.evlist td:nth-child(4) { text-align: right; font-weight: 700; white-space: nowrap !important; }
+  html.tel #main .page-accueil .card.grow2 table.evlist td:nth-child(n+5) { grid-column: 1 / -1; }
+  html.tel #main .page-accueil .card.grow2 table.evlist tr.prio, html.tel #main .page-accueil .card.grow2 table.evlist tr:has(.tone-red) { border-left-color: #d92d20; }
+  html.tel #main .page-accueil .card.grow2 table.evlist td:first-child { box-shadow: none !important; border-left: 0 !important; }
+  html.tel #main .page-accueil .card.grow2 table.evlist td:has(> .chip:only-child) { display: none; }
+  html.tel #main .page-accueil .card.grow2 table.evlist td.done-c:empty { display: none; }
+  html.tel #main .page-accueil .card.grow2 table.evlist td .btn, html.tel #main .page-accueil .card.grow2 table.evlist td button { height: 32px; min-height: 32px; padding: 0 10px; font-size: 12.5px; white-space: nowrap; margin-top: 4px; }
+  html.tel #main .page-accueil h2.urg-h { font-size: 14.5px !important; line-height: 1.3 !important; margin: 0 !important; width: auto !important; gap: 8px; }
+  html.tel #main .page-accueil h2.urg-h > button, html.tel #main .page-accueil h2.urg-h > .btn { flex: none; height: 34px; min-height: 34px; padding: 0 10px; }
+  html.tel #main .kpis.kpis-6 > .kpi .kpi-l { overflow-wrap: anywhere; }
+  /* Barre de recherche au-dessus des tableaux */
+  .tel-q { display: none; }
+  html.tel #main .tel-q { display: flex; align-items: center; gap: 8px; height: 42px; margin: 0 0 8px; padding: 0 6px 0 12px; background: #fff; border: 1px solid #dde1e6; border-radius: 12px; color: #5c6975; box-shadow: 0 1px 2px rgba(23,35,61,.06); }
+  html.tel #main .tel-q:focus-within { border-color: #eb2227; box-shadow: 0 0 0 3px rgba(235,34,39,.14); }
+  html.tel #main .tel-q .ico { width: 18px; height: 18px; flex: none; }
+  html.tel #main .tel-q input { flex: 1; min-width: 0; height: 40px !important; border: 0 !important; outline: 0; background: transparent !important; box-shadow: none !important; padding: 0 !important; font-size: 16px !important; color: #15191e; }
+  html.tel #main .tel-q input::-webkit-search-cancel-button { display: none; }
+  html.tel #main .tel-q-x { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #f1f3f5; color: #4a4e52; font-size: 13px; }
+  html.tel #main .tel-src { display: none !important; }
+  /* Accueil (29/11) : sans « À faire maintenant », toutes les cartes de chiffres à la même taille */
+  html.tel #main .page-accueil .as-home { display: none !important; }
+  html.tel { --tel-carte-h: 78px; }
+  html.tel #main .acc-hero .ah-k, html.tel #main .kpis.kpis-6 > .kpi, html.tel #main .section.tiles .tile {
+    height: var(--tel-carte-h) !important; min-height: var(--tel-carte-h) !important; max-height: var(--tel-carte-h) !important;
+    padding: 8px 10px !important; box-sizing: border-box; overflow: hidden; border-radius: 12px !important;
+    display: flex !important; flex-direction: column !important; justify-content: flex-start !important; align-items: flex-start !important; gap: 2px !important; text-align: left !important;
+  }
+  html.tel #main .acc-hero .ah-k > b, html.tel #main .kpis.kpis-6 > .kpi .kpi-v, html.tel #main .section.tiles .tile .t-v { font-size: clamp(17px, 5vw, 21px) !important; line-height: 1.1 !important; margin: 0 !important; white-space: nowrap; }
+  html.tel #main .acc-hero .ah-k > span, html.tel #main .kpis.kpis-6 > .kpi .kpi-l, html.tel #main .section.tiles .tile .t-l { font-size: clamp(11px, 3.1vw, 12.5px) !important; font-weight: 600 !important; line-height: 1.2 !important; color: #15191e !important; text-transform: none !important; letter-spacing: 0 !important; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal !important; overflow-wrap: normal !important; -webkit-hyphens: auto; hyphens: auto; }
+  html.tel #main .acc-hero .ah-k > span small, html.tel #main .acc-hero .ah-k > span em { display: none !important; }
+  html.tel #main .acc-hero .ah-c, html.tel #main .kpis.kpis-6, html.tel #main .section.tiles { gap: 6px !important; }
+  html.tel #main .kpis.kpis-6 { margin-bottom: 10px !important; }
+  /* Cartes cliquables : le titre montre qu’il s’ouvre */
+  html.tel table.grid.tel-cartes tbody td.tel-titre.tel-lien { cursor: pointer; padding-right: 22px !important; position: relative; }
+  html.tel table.grid.tel-cartes tbody td.tel-titre.tel-lien::after { content: ""; position: absolute; right: 4px; top: 50%; width: 8px; height: 8px; margin-top: -6px; border: solid #8a939c; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+  html.tel #main .acc-hero .ah-k, html.tel #main .kpis > .kpi.link, html.tel #main .section.tiles .tile { cursor: pointer; -webkit-tap-highlight-color: rgba(235,34,39,.12); }
+  html.tel #main .acc-hero .ah-k:active, html.tel #main .kpis > .kpi.link:active, html.tel #main .section.tiles .tile:active, html.tel #main .ep-card:active, html.tel #main .bn-carte:active { transform: scale(.98); }
+  /* Urgences de l’accueil : la liste reste repliée (2 lignes + « Voir les urgences ») */
+  html.tel #main .page-accueil .card.grow2 table.evlist tr[hidden] { display: none !important; }
+  html.tel #main .page-accueil .card.grow2 table.evlist tr.urg-plus { display: block; border: 0; background: none; padding: 2px 0 0; margin: 0; }
+  html.tel #main .page-accueil .card.grow2 table.evlist tr.urg-plus td { text-align: center; }
+  html.tel #main .page-accueil .card.grow2 table.evlist tr.urg-plus .linkbtn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; background: #f1f3f5; color: #15191e; text-decoration: none; font-weight: 600; font-size: 13.5px; }
+  /* l’utilisateur (29/11) : sous le nom de la page, plus de phrase d'aide ; la recherche vient juste après.
+     Accueil : sans la carte « Priorité absolue ». */
+  html.tel #main .page-head .sub { display: none !important; }
+  html.tel #main .page > .tel-q { margin: 0 0 10px; }
+  html.tel #main .page-accueil .card.grow2:has(.urg-h) { display: none !important; }
+  /* Noms des pages plus petits pour gagner de la place */
+  html.tel .page-head h1 { font-size: clamp(18px, 5.2vw, 22px) !important; gap: 8px !important; }
+  html.tel .page-head h1 .h-ic { width: 26px !important; height: 26px !important; border-radius: 8px !important; }
+  html.tel .page-head h1 .h-ic .ico, html.tel .page-head h1 .h-ic svg { width: 15px !important; height: 15px !important; }
+  /* l’utilisateur (29/11) : nom de la page à gauche, ses boutons à droite sur la même ligne (icônes seules) */
+  html.tel #main .page-head { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important; text-align: left !important; padding: 2px 0 4px !important; }
+  html.tel #main .page-head > div:first-child { flex: 1 1 auto !important; min-width: 0 !important; width: auto !important; }
+  html.tel #main .page-head h1 { justify-content: flex-start !important; text-align: left !important; line-height: 1.15 !important; overflow-wrap: normal !important; }
+  html.tel #main .page-head .head-btns { flex: 0 0 auto !important; width: auto !important; margin: 0 !important; padding: 0 !important; gap: 4px !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; align-self: center !important; }
+  html.tel #main .page-head .head-btns .btn:has(svg) { font-size: 0 !important; width: 34px !important; min-width: 34px !important; height: 34px !important; min-height: 34px !important; padding: 0 !important; justify-content: center !important; gap: 0 !important; border-radius: 10px !important; }
+  html.tel #main .page-head .head-btns .btn:has(svg) .ico, html.tel #main .page-head .head-btns .btn:has(svg) svg { width: 17px !important; height: 17px !important; margin: 0 !important; }
+  html.tel #main .page-head .head-btns .btn:has(svg) svg + svg { display: none !important; } /* petite flèche des menus */
+  html.tel #main .page-head .head-btns .btn:not(:has(svg)) { height: 34px !important; min-height: 34px !important; padding: 0 10px !important; font-size: 13px !important; }
+  html.tel #main .page-head .hb-menu { right: 0 !important; left: auto !important; }
+  @media (max-width: 374px) {
+    html.tel #main .page-head .head-btns { gap: 2px !important; }
+    html.tel #main .page-head .head-btns .btn:has(svg) { width: 30px !important; min-width: 30px !important; height: 30px !important; min-height: 30px !important; border-radius: 9px !important; }
+    html.tel #main .page-head .head-btns .btn:has(svg) svg { width: 15px !important; height: 15px !important; }
+    html.tel .page-head h1 { font-size: 17px !important; } html.tel .page-head h1 .h-ic { display: none !important; }
+  }
+  html.tel #main .pv-ind { overflow-x: auto; }
+  html.tel #main .page > p.help { display: none !important; } /* phrases d'aide retirées sur téléphone */
+  /* Taille du texte (Paramètres et menu du compte) */
+  html.tel .tel-taille .card-b { display: flex; flex-direction: column; gap: 4px; padding: 12px !important; }
+  html.tel #tel-feuille .tel-taille { padding: 8px 16px 12px; border-bottom: 1px solid #eceef0; display: flex; flex-direction: column; gap: 4px; }
+  html.tel #tel-feuille .tel-taille .card-b { padding: 0 !important; }
+  html.tel .tel-taille b { font: 700 15px Montserrat, "Segoe UI", sans-serif; }
+  html.tel .tel-taille small { font-size: 12.5px; color: #5c6975; }
+  html.tel .tel-taille .tt-seg { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; margin-top: 6px; padding: 3px; background: #e6eaef; border-radius: 12px; }
+  html.tel .tel-taille .tt-seg button { border: 0; background: none; border-radius: 9px; min-height: 48px; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font: 600 11px "Segoe UI", system-ui, sans-serif; color: #4a4e52; }
+  html.tel .tel-taille .tt-seg button span { font-weight: 800; color: #15191e; line-height: 1.1; }
+  html.tel .tel-taille .tt-seg button.on { background: #fff; color: #15191e; box-shadow: 0 1px 2px rgba(0,0,0,.14); }
+  html.tel .tel-taille .tt-seg button.on span { color: #eb2227; }
+  /* Accueil (29/11) : tableau de bord d'abord, juste après les boutons : chiffres, cartes, graphiques ; puis performance et bloc-notes */
+  html.tel #main .page-accueil { display: flex !important; flex-direction: column; }
+  html.tel #main .page-accueil > * { order: 5; }
+  html.tel #main .page-accueil > .kpis-6 { order: 1; }
+  html.tel #main .page-accueil > .section.tiles { order: 2; }
+  html.tel #main .page-accueil > .section.charts { order: 3; }
+  html.tel #main .page-accueil > .section.two { order: 4; }
+  /* l’utilisateur (29/11) : cartes équilibrées. Chiffres et textes centrés ; les cartes du haut prennent toute la largeur. */
+  html.tel #main .acc-hero .ah-c { flex: 1 1 100% !important; width: 100% !important; max-width: none !important; align-self: stretch !important; }
+  html.tel #main .acc-hero .ah-k, html.tel #main .kpis.kpis-6 > .kpi, html.tel #main .section.tiles .tile { align-items: center !important; justify-content: center !important; text-align: center !important; }
+  html.tel #main .acc-hero .ah-k > *, html.tel #main .kpis.kpis-6 > .kpi > *, html.tel #main .section.tiles .tile > * { text-align: center !important; margin-left: auto !important; margin-right: auto !important; justify-content: center !important; }
+  html.tel #main .acc-hero .ah-k > span, html.tel #main .kpis.kpis-6 > .kpi .kpi-l, html.tel #main .section.tiles .tile .t-l { overflow-wrap: anywhere !important; line-height: 1.25 !important; padding-bottom: 1px; }
+}
+
+/* l’utilisateur (29/11) : « Rechercher dans tout » sous Urgences, Priorités et Performance (ordinateur et téléphone). */
+.acc-tout { display: flex; align-items: center; gap: 10px; width: 100%; height: 46px; margin: 10px 0 12px; padding: 0 14px; border: 1px solid var(--line, #dde1e6); border-radius: 12px; background: #fff; color: #5c6975; font: 500 15px "Segoe UI", system-ui, sans-serif; text-align: left; cursor: text; box-shadow: 0 1px 2px rgba(23,35,61,.06); box-sizing: border-box; }
+.acc-tout:hover { border-color: #b9c0c8; }
+.acc-tout:focus-visible { outline: none; border-color: #eb2227; box-shadow: 0 0 0 3px rgba(235,34,39,.18); }
+.acc-tout .ico { width: 19px; height: 19px; flex: none; color: #5c6975; }
+.acc-tout span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 760px) { html.tel #main .acc-tout { height: 44px; margin: 0 0 10px; font-size: 14.5px; } }
+/* Résultats de la grande recherche : toujours dans l’écran du téléphone. */
+@media (max-width: 760px) { html.tel #top .search #qres.pal { left: 0 !important; right: 0 !important; width: auto !important; min-width: 0 !important; max-width: none !important; } }
+/* Pense-bête de l’accueil repliable sur PC (29/11). Sur téléphone il reste ouvert. */
+.bn-accueil .bn-plier { display: inline-flex; align-items: center; gap: 6px; }
+.bn-accueil .bn-chev { width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-135deg); margin-top: 3px; transition: transform .15s; }
+.bn-accueil.bn-plie .bn-chev { transform: rotate(45deg); margin-top: -3px; }
+html:not(.tel) .bn-accueil.bn-plie .bn-mini > :not(.bn-recente) { display: none !important; }
+/* PC : la colonne Performance + Bloc-notes s’arrête au même niveau que la carte des urgences ; les notes défilent dedans. */
+html:not(.tel) .section.two > .card.tel-egal { display: flex !important; flex-direction: column; overflow: hidden; box-sizing: border-box; }
+html:not(.tel) .section.two > .card.tel-egal > .bn-accueil { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+html:not(.tel) .section.two > .card.tel-egal .bn-mini { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 2px; align-content: start; }
+html.tel .bn-accueil .bn-plier { display: none !important; }
+/* Sur PC, seule la barre de recherche du haut reste. */
+html:not(.tel) .acc-tout { display: none !important; }
+/* Téléphone : pense-bête = un bouton ; les 4 boutons en 2 × 2, de même taille. */
+@media (max-width: 760px) {
+  html.tel #main .bn-accueil { display: none !important; }
+  html.tel #main .rapides.tel-plie .rap-droite { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  html.tel #main .rapides.tel-plie .rap-droite .btn { height: 52px !important; min-height: 52px !important; flex-direction: row !important; gap: 7px !important; font-size: clamp(12.5px, 3.6vw, 14px) !important; }
+  html.tel #main .rap-pb { background: #fff; color: #15191e; border: 1px solid var(--line, #dde1e6); }
+  html.tel #main .rapides .rap-pb svg, html.tel #main .rapides .rap-pb .ico { width: 19px; height: 19px; }
+}
+html:not(.tel) .rap-pb { display: none !important; }
+/* Téléphone (29/11) : actions rapides modernes, 4 pastilles égales sur une ligne. */
+@media (max-width: 760px) {
+  html.tel #main .rapides.tel-plie { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 0 12px !important; }
+  html.tel #main .rapides.tel-plie .rap-droite { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 4px !important; align-items: start !important; }
+  html.tel #main .rapides.tel-plie .rap-droite > .btn { flex: none; height: auto !important; min-height: 0 !important; padding: 2px 0 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; color: #15191e !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-start !important; gap: 6px !important; }
+  html.tel #main .rapides.tel-plie .rap-droite .rap-ic { width: 54px; height: 54px; border-radius: 18px; flex: none; display: grid; place-items: center; background: #fff; color: #15191e; border: 1px solid var(--line, #dde1e6); box-shadow: 0 1px 2px rgba(23,35,61,.08), 0 6px 14px -8px rgba(23,35,61,.35); transition: transform .12s; }
+  html.tel #main .rapides.tel-plie .rap-droite > .btn:active .rap-ic { transform: scale(.94); }
+  html.tel #main .rapides.tel-plie .rap-droite .rap-ic svg, html.tel #main .rapides.tel-plie .rap-droite .rap-ic .ico { width: 24px !important; height: 24px !important; margin: 0 !important; }
+  html.tel #main .rapides.tel-plie .rap-droite .rap-t { font: 600 clamp(11px, 3.1vw, 12.5px)/1.2 "Segoe UI", system-ui, sans-serif; text-align: center; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 100%; }
+  html.tel #main .rapides.tel-plie .rap-droite .rap-ouvrir .rap-ic { background: #1d2126; color: #fff; border-color: #1d2126; }
+  html.tel #main .rapides.tel-plie .rap-droite .rap-pb .rap-ic { background: #ecf3fd; color: #3b5b8c; border-color: #d5e2f5; }
+  html.tel #main .rapides.tel-plie .rap-droite > .btn.primary .rap-ic, html.tel #main .rapides.tel-plie .rap-droite > .btn.danger .rap-ic, html.tel #main .rapides.tel-plie .rap-droite > .btn.red .rap-ic { background: #eb2227; color: #fff; border-color: #eb2227; box-shadow: 0 8px 16px -8px rgba(235,34,39,.7); }
+}
+/* Téléphone (29/11) : sur toutes les pages, chiffres et textes des cartes centrés. */
+@media (max-width: 760px) {
+  html.tel body #main .section.kpis > .kpi.kpi, html.tel body #main .kpis > .kpi.kpi, html.tel body #main .section.tiles .tile.tile { text-align: center !important; align-items: center !important; justify-content: center !important; justify-items: center !important; }
+  html.tel body #main .kpis > .kpi.kpi > *, html.tel body #main .section.kpis > .kpi.kpi .kpi-l, html.tel body #main .section.kpis > .kpi.kpi .kpi-v, html.tel body #main .section.kpis > .kpi.kpi .kpi-s, html.tel body #main .section.kpis > .kpi.kpi .kpi-sub, html.tel body #main .section.kpis > .kpi.kpi small { text-align: center !important; margin-left: auto !important; margin-right: auto !important; justify-content: center !important; align-self: center !important; justify-self: center !important; grid-column: 1 / -1 !important; }
+  html.tel body #main .section.kpis.urg-k > .kpi.kpi, html.tel body #main .page-factures .section.kpis > .kpi.kpi { display: flex !important; flex-direction: column !important; }
+}
+@media (max-width: 760px) {
+  /* Cartes chiffrées des pages : même hauteur partout, textes entiers sur 2 lignes. */
+  html.tel body #main .kpis:not(.tel-grille) > .kpi.kpi { height: 80px !important; padding: 7px 8px 6px !important; gap: 2px !important; }
+  html.tel body #main .kpis:not(.tel-grille) > .kpi.kpi .kpi-v { font-size: clamp(19px, 5.6vw, 23px) !important; }
+  html.tel body #main .kpis:not(.tel-grille) > .kpi.kpi .kpi-l { font-size: clamp(11.5px, 3.2vw, 12.5px) !important; line-height: 1.22 !important; overflow-wrap: anywhere; }
+}

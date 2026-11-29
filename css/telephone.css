@@ -1,0 +1,106 @@
+/* ============ Téléphone (≤ 760 px) : Suivi AD et DC Pilote (24/11) ============
+   Même design (bleu marine DC, rouge, cartes) ; seule la mise en page change.
+   Texte ≥ 16 px, zones à toucher ≥ 44 px, aucun défilement de côté. L’ordinateur n’est pas touché. */
+#tel-nav, .tel-voile { display: none; }
+@media (max-width: 760px) {
+  html, body { height: auto !important; overflow-x: clip !important; overflow-y: visible !important; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html { zoom: 1 !important; }
+  body { display: block !important; font-size: 16px !important; zoom: 1 !important; }
+  #shell { display: block; min-height: 100dvh; }
+  #main { overflow: visible !important; padding: 12px 12px calc(84px + env(safe-area-inset-bottom)) !important; }
+  #main > *, .page, .section, .card, .panel { min-width: 0; max-width: 100%; }
+  img, canvas, video { max-width: 100%; height: auto; }
+
+  /* ---- Menu : tiroir ouvert par « Plus » ---- */
+  #side { position: fixed !important; inset: 0 auto 0 0; width: min(86vw, 320px) !important; z-index: 90; transform: translateX(-104%); transition: transform .22s ease; box-shadow: 0 0 40px rgba(0,0,0,.35); overflow-y: auto; padding-bottom: env(safe-area-inset-bottom); }
+  html.tel-menu #side { transform: none; }
+  #side .brand b, #side .brand small, #side .nav-i span, #side .nav-g, #side .side-foot, #side .nav-g2 span, #side .nav-g2 .chev { display: revert !important; }
+  #side .nav-i { justify-content: flex-start !important; min-height: 46px; font-size: 16px; }
+  #side .nav-g2 { justify-content: flex-start !important; min-height: 44px; }
+  #sidetog { display: none !important; }
+  .tel-voile { display: block; position: fixed; inset: 0; background: rgba(10,18,32,.45); z-index: 89; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  html.tel-menu .tel-voile { opacity: 1; pointer-events: auto; }
+
+  /* ---- Barre du bas ---- */
+  #tel-nav { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; background: #fff; border-top: 1px solid var(--line); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 20px -14px rgba(23,35,61,.4); }
+  #tel-nav button { position: relative; display: grid; justify-items: center; gap: 2px; min-height: 54px; padding: 6px 2px; border: 0; background: none; color: var(--muted); font: 600 12px/1.1 inherit; font-family: inherit; border-radius: 12px; -webkit-tap-highlight-color: transparent; }
+  #tel-nav button .ico { width: 24px; height: 24px; }
+  #tel-nav button.on { color: var(--red); }
+  #tel-nav button.on .ico { background: #fdecec; border-radius: 10px; padding: 2px 10px; width: 44px; height: 22px; box-sizing: content-box; }
+  #tel-nav button[hidden] { display: none; }
+  #tel-nav .tel-n { position: absolute; top: 3px; left: calc(50% + 8px); min-width: 18px; height: 18px; border-radius: 9px; background: var(--red); color: #fff; font-size: 11px; line-height: 18px; text-align: center; padding: 0 4px; }
+  .toasts, #toasts, .toast-wrap { left: 12px !important; right: 12px !important; bottom: calc(80px + env(safe-area-inset-bottom)) !important; }
+  .toast { max-width: none; }
+
+  /* ---- En-tête : recherche et l’essentiel ---- */
+  #top { position: relative; flex-wrap: wrap; gap: 8px; padding: 8px 12px; }
+  #top > * { min-width: 0; }
+  #top .navbtns, #top .qat, #top .today, #top .zoom, #top #kbbtn, #top #printbtn, #top #apparbtn { display: none !important; }
+  #top .search { order: 5; flex: 1 1 100%; max-width: none; margin: 0; min-height: 46px; }
+  #top .search input { font-size: 16px; }
+  #top .creerbtn { min-height: 44px; }
+  #top .urgbtn { min-height: 44px; }
+  #top .zbtn { min-width: 44px; min-height: 44px; }
+
+  /* ---- Titres, boutons, champs ---- */
+  .page-head { flex-direction: column; gap: 10px; }
+  .page-head h1 { font-size: 21px !important; }
+  .head-btns { justify-content: flex-start; }
+  .sub { font-size: 15px; }
+  button, .btn, select, input[type=button], input[type=submit] { min-height: 44px; }
+  button.mini, .mini { min-height: 40px; min-width: 40px; }
+  input, select, textarea { font-size: 16px !important; max-width: 100%; }
+
+  /* ---- Grilles : 2 colonnes pour les chiffres, 1 pour le reste ---- */
+  .kpis, .kpis.small, .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px; }
+  .charts, .rc-grid, .pn-wrap, .dot-wrap, .hc-row { grid-template-columns: 1fr !important; display: grid; }
+  .rapides { gap: 8px; }
+  .rapides > * { flex: 1 1 calc(50% - 8px); justify-content: center; }
+
+  /* ---- Tableaux en cartes (voir telephone.js) ---- */
+  table.grid.tel-cartes, table.grid.tel-cartes tbody { display: block; width: 100% !important; min-width: 0 !important; border: 0; background: none; }
+  table.grid.tel-cartes thead { display: none; }
+  table.grid.tel-cartes tbody tr { display: block; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 14px; padding: 10px 14px; margin: 0 0 10px; box-shadow: 0 1px 2px rgba(23,35,61,.06); }
+  table.grid.tel-cartes tbody tr[class*="late"], table.grid.tel-cartes tbody tr[class*="red"] { border-left-color: var(--red); }
+  table.grid.tel-cartes tbody tr[class*="soon"], table.grid.tel-cartes tbody tr[class*="orange"] { border-left-color: #d97706; }
+  table.grid.tel-cartes tbody td { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: auto !important; max-width: none !important; min-width: 0 !important; border: 0 !important; border-bottom: 1px solid #eef1f5 !important; padding: 8px 0 !important; text-align: right !important; font-size: 16px; white-space: normal !important; overflow-wrap: anywhere; background: none !important; position: static !important; }
+  table.grid.tel-cartes tbody td::before { content: attr(data-tel-l); flex: 0 0 40%; text-align: left; color: var(--muted); font-size: 13px; font-weight: 600; }
+  table.grid.tel-cartes tbody td.tel-titre { font-size: 17px; font-weight: 700; color: var(--navy); text-align: left !important; justify-content: flex-start; border-bottom: 0 !important; padding: 2px 0 6px !important; }
+  table.grid.tel-cartes tbody td.tel-titre::before { display: none; }
+  table.grid.tel-cartes tbody td.tel-vide { display: none; }
+  table.grid.tel-cartes.tel-tout tbody td.tel-vide { display: flex; }
+  table.grid.tel-cartes tbody td.act { justify-content: flex-end; gap: 8px; border-bottom: 0 !important; padding-top: 10px !important; }
+  table.grid.tel-cartes tbody td.act::before { display: none; }
+  table.grid.tel-cartes tbody td.act button { min-width: 44px; min-height: 44px; }
+  table.grid.tel-cartes tbody td input, table.grid.tel-cartes tbody td select, table.grid.tel-cartes tbody td textarea { width: 60%; flex: 1 1 60%; }
+  table.grid.tel-cartes tfoot { display: block; }
+  table.grid.tel-cartes tfoot tr { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tel-tout-btn { width: 100%; margin: 0 0 10px; }
+  .grid-wrap, .tw, .tablewrap, .tbl-wrap, .scroll-x { overflow: visible !important; max-height: none !important; }
+
+  /* ---- Fenêtres : plein écran en bas ---- */
+  .modal, .dlg { width: 100% !important; max-width: 100% !important; max-height: 92dvh !important; border-radius: 18px 18px 0 0 !important; }
+  .modal-bg, .dlg-bg, .ov { align-items: flex-end !important; padding: 0 !important; }
+}
+@media (max-width: 760px) {
+  /* Bandeaux collés en haut sur ordinateur : sur téléphone ils défilent avec la page (sinon ils cachent le contenu). */
+  #main .page-head.ph-fixe, .acc-fixe, #main .barre-fixe, .pf-tabs, #top, html:not(.theme-dark) #top { position: static !important; top: auto !important; margin-top: 0 !important; }
+  #main table.grid th, #main table.grid td, #main table.grid td.act, #main table.grid th.act { position: static !important; box-shadow: none; }
+  .head-btns, #main .head-btns { flex-wrap: wrap !important; overflow: visible !important; }
+  .head-btns > * { flex: 1 1 auto; justify-content: center; }
+  #main .gs-hbar { display: none !important; }
+}
+@media (max-width: 760px) {
+  /* Listes d’urgences : le titre en entier sur sa ligne, les détails dessous. */
+  .mj-l { display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px !important; }
+  .mj-l .mj-ok { flex: none; width: 40px !important; height: 40px !important; min-height: 40px; min-width: 40px; border-radius: 50%; }
+  .mj-l .mj-q { flex: 1 1 calc(100% - 56px); white-space: normal !important; overflow: visible !important; text-overflow: clip !important; font-size: 16px; font-weight: 600; max-width: none !important; }
+  .mj-l .mj-m, .mj-l .mj-s, .mj-l .mj-d { white-space: normal !important; font-size: 14px; margin-left: 50px; }
+  .mj-l .mj-m ~ .mj-s { margin-left: 0; }
+  .mj-l .mj-d { flex-basis: calc(100% - 50px); }
+  /* Fenêtres : boutons du bas sur deux lignes si besoin. */
+  .modal-f, .modal .modal-f { flex-wrap: wrap !important; gap: 8px; }
+  .modal-f > button, .modal-f > .btn { flex: 1 1 40%; justify-content: center; }
+  /* Menu : le nom de l’utilisateur sous le titre. */
+  #side .brand small#user { display: block !important; margin-top: 6px; }
+}

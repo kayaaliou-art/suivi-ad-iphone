@@ -1,0 +1,148 @@
+/* ============ Téléphone, version 2 (28/11) ============
+   Même design DC (fond #dfe4ea, cartes blanches, rouge #eb2227), même fonctionnement.
+   Seule la mise en page du téléphone change : barre du haut fine, grand titre, chiffres en bande,
+   onglets en segments, bouton rouge flottant, feuilles qui montent du bas. L’ordinateur n’est pas touché.
+   Préfixe html.tel partout : ces règles passent devant les styles ajoutés par les modules. */
+#tel-bar, #tel-fab, #tel-feuille, .tel-feuille-voile { display: none; }
+
+@media (max-width: 760px) {
+  html.tel { --tel-haut: 56px; scroll-padding-top: 70px; }
+  html.tel body { background: #dfe4ea; }
+  html.tel .ico { stroke-width: 1.85; }
+
+  /* ---- Barre du haut : titre, loupe, compte ---- */
+  html.tel #top { position: sticky !important; top: 0 !important; z-index: 70; display: flex !important; flex-wrap: wrap; align-items: center; gap: 0 !important; min-height: var(--tel-haut); padding: 0 6px 0 14px !important; padding-top: env(safe-area-inset-top) !important; background: rgba(244,246,249,.96) !important; -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid #dde1e6; box-shadow: none !important; }
+  html.tel #top > :not(#tel-bar):not(.search) { display: none !important; }
+  html.tel #tel-bar { display: flex; align-items: center; gap: 2px; width: 100%; height: var(--tel-haut); }
+  html.tel #tel-bar .tb-titre { flex: 1 1 auto; min-width: 0; font: 700 17px/1.2 Montserrat, "Segoe UI", sans-serif; color: #15191e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transform: translateY(4px); transition: opacity .18s, transform .18s; }
+  html.tel.tel-defile #tel-bar .tb-titre, html.tel #tel-bar .tb-titre.tb-marque { opacity: 1; transform: none; }
+  html.tel #tel-bar .tb-marque { font-weight: 800; font-size: 15px; letter-spacing: .18em; }
+  /* l’utilisateur (28/11) : le logo complet de DC dans la barre (goutte et « Downstream Consulting S.A. »). */
+  html.tel #tel-bar .tb-logo { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; height: 40px; }
+  /* « SUIVI AD » à droite du logo, en rouge DC. */
+  html.tel #tel-bar .tb-app { flex: none; margin: 0 auto 0 10px; padding-left: 10px; border-left: 1px solid #dde1e6; font: 800 13px/1 Montserrat, "Segoe UI", sans-serif; letter-spacing: .08em; color: #eb2227; white-space: nowrap; }
+  html.tel #tel-bar .tb-logo img { height: 27px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; display: block; }
+  html.tel #tel-bar .tb-titre { display: none !important; }
+  @media (max-width: 374px) { html.tel #tel-bar .tb-logo img { height: 22px; } html.tel #tel-bar .tb-app { font-size: 11.5px; margin-left: 7px; padding-left: 7px; } }
+  html.tel #tel-bar .tb-b { flex: none; width: 44px; height: 44px; min-height: 44px; border: 0; border-radius: 12px; background: none; color: #15191e; display: grid; place-items: center; padding: 0; }
+  html.tel #tel-bar .tb-b:active { background: rgba(21,25,30,.07); }
+  html.tel #tel-bar .tb-b .ico { width: 22px; height: 22px; }
+  html.tel #tel-bar .tb-moi { width: 36px; height: 36px; min-height: 36px; margin: 0 4px 0 2px; border-radius: 50%; background: #1d2126; color: #fff; font: 700 13px Montserrat, "Segoe UI", sans-serif; position: relative; }
+  html.tel #tel-bar .tb-moi i { position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; border-radius: 50%; border: 2px solid #f4f6f9; background: #3fbf7f; }
+  html.tel #tel-bar .tb-moi i.hors { background: #e08a1e; }
+  html.tel #top .search { display: none !important; }
+  html.tel.tel-cherche #top .search { display: flex !important; order: 9; flex: 1 1 100% !important; margin: 0 8px 10px 0 !important; min-height: 46px; border-radius: 12px; }
+
+  /* ---- En-tête de page : grand titre, une ou deux lignes d’aide ---- */
+  html.tel #main { padding-top: 10px !important; }
+  html.tel .page-head { gap: 8px !important; padding: 4px 2px 6px !important; margin-bottom: 10px !important; border-bottom: 0 !important; background: none !important; box-shadow: none !important; }
+  html.tel .page-head .crumb, html.tel .ph-pin, html.tel .tab-pin, html.tel .gs-pin, html.tel #main [class*="-pin"]:not(.tel-garde) { display: none !important; }
+  html.tel .page-head h1 { font: 700 24px/1.2 Montserrat, "Segoe UI", sans-serif !important; letter-spacing: -.2px; display: flex; align-items: center; gap: 10px; margin: 0 !important; white-space: normal !important; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  html.tel .page-head > div:first-child { min-width: 0; max-width: 100%; }
+  html.tel .page-head h1 .h-ic { width: 32px !important; height: 32px !important; border-radius: 10px !important; flex: none; }
+  html.tel .page-head .sub { margin: 4px 0 0 !important; font-size: 14.5px !important; line-height: 1.45; color: #5c6975; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  html.tel .page-head .sub.tel-ouvert { -webkit-line-clamp: unset; display: block; }
+  html.tel #main .page-head .head-btns { display: flex !important; justify-content: flex-start !important; align-self: stretch !important; width: auto !important; flex-wrap: nowrap !important; overflow-x: auto !important; gap: 8px; margin: 2px -12px 0 !important; padding: 2px 12px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  html.tel #main .page-head .head-btns::-webkit-scrollbar { display: none; }
+  html.tel #main .page-head .head-btns > * { flex: none !important; }
+  html.tel #main .page-head .head-btns .btn { min-height: 40px !important; height: 40px; padding: 0 14px !important; border-radius: 999px !important; font-size: 14.5px !important; white-space: nowrap; }
+  html.tel .page-head .head-btns .btn.tel-fab-src { display: none !important; }
+
+  /* ---- Chiffres : une bande qu’on fait glisser ---- */
+  html.tel #main .kpis:not(.tel-grille) { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto; gap: 8px !important; margin: 0 0 12px !important; padding: 2px 0 6px !important; scroll-snap-type: x proximity; scrollbar-width: none; grid-template-columns: none !important; align-items: flex-start !important; }
+  html.tel #main .kpis:not(.tel-grille)::-webkit-scrollbar { display: none; }
+  html.tel #main .kpis:not(.tel-grille) > .kpi { --kw: calc((100vw - 40px) / 3); flex: 0 0 var(--kw) !important; width: var(--kw) !important; min-width: 0; max-width: none; height: 84px !important; overflow: hidden; box-sizing: border-box; scroll-snap-align: start; margin: 0 !important; padding: 9px 12px 10px !important; border: 1px solid #dde1e6 !important; border-top: 4px solid var(--kt, #7b8794) !important; border-radius: 14px !important; text-align: left !important; box-shadow: 0 1px 2px rgba(23,35,61,.08) !important; display: flex !important; flex-direction: column; align-items: flex-start !important; gap: 1px; min-height: 0 !important; }
+  html.tel #main .kpis:not(.tel-grille) > .kpi .kpi-ic { display: none !important; }
+  html.tel #main .kpis:not(.tel-grille) > .kpi .kpi-v { order: -1; font-size: 26px !important; line-height: 1.05 !important; margin: 0 !important; font-weight: 800 !important; }
+  html.tel #main .kpis:not(.tel-grille) > .kpi .kpi-l { font-size: 13px !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: 0 !important; color: #15191e !important; white-space: normal; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  html.tel #main .kpis:not(.tel-grille) > .kpi .kpi-s { display: none !important; }
+  html.tel #main .kpi.red { --kt: #d92d20; } html.tel #main .kpi.orange, html.tel #main .kpi.amber { --kt: #e08a1e; }
+  html.tel #main .kpi.green { --kt: #2f8f5b; } html.tel #main .kpi.blue { --kt: #3b5b8c; }
+
+  /* ---- Accueil : trois cartes égales dans le bandeau, accès rapides en grille égale ---- */
+  html.tel #main .acc-hero .ah-c { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+  html.tel #main .acc-hero .ah-k { width: auto !important; min-width: 0 !important; height: 96px !important; margin: 0 !important; padding: 10px 10px 8px !important; display: flex !important; flex-direction: column !important; align-items: flex-start !important; justify-content: flex-start !important; gap: 2px !important; text-align: left !important; border-radius: 12px !important; border-left: 0 !important; border-top: 4px solid currentColor !important; box-sizing: border-box; overflow: hidden; }
+  html.tel #main .acc-hero .ah-k > svg, html.tel #main .acc-hero .ah-k > i { display: none !important; }
+  html.tel #main .acc-hero .ah-k > b { font-size: 26px !important; line-height: 1.05 !important; margin: 0 !important; }
+  html.tel #main .acc-hero .ah-k > span { font-size: 13px !important; font-weight: 700; line-height: 1.25; color: #15191e; display: block; }
+  html.tel #main .acc-hero .ah-k > span small, html.tel #main .acc-hero .ah-k > span em { display: block; font-size: 12px !important; font-weight: 400; color: #5c6975; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html.tel #main .rapides { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  html.tel #main .rapides .rap-l { grid-column: 1 / -1; }
+  html.tel #main .rapides .rap-droite { grid-column: 1 / -1; margin: 2px 0 0 !important; display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; }
+  html.tel #main .rapides .rap-droite .btn { height: 44px !important; width: 100%; min-width: 0; justify-content: center; padding: 0 8px !important; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html.tel #main .rapides .rap { width: auto !important; min-width: 0 !important; height: 58px !important; margin: 0 !important; justify-content: flex-start !important; text-align: left; padding: 0 10px !important; border-radius: 12px !important; overflow: hidden; white-space: normal !important; line-height: 1.2; font-size: 14px !important; }
+  html.tel #main .rapides .rap span { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; max-width: none !important; }
+
+  /* ---- Onglets : boutons groupés qui glissent ---- */
+  html.tel #main .section.tabs { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto; gap: 2px !important; padding: 3px !important; margin: 0 0 12px !important; background: #cfd6de !important; border: 0 !important; border-radius: 12px !important; scrollbar-width: none; position: sticky !important; top: calc(var(--tel-haut) + env(safe-area-inset-top)) !important; z-index: 30; }
+  html.tel #main .section.tabs::-webkit-scrollbar { display: none; }
+  html.tel #main .section.tabs .tab { flex: 1 0 auto; min-height: 38px !important; padding: 0 14px !important; border: 0 !important; margin: 0 !important; border-radius: 10px !important; color: #4a4e52 !important; font-size: 14.5px !important; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  html.tel #main .section.tabs .tab.on { background: #fff !important; color: #15191e !important; font-weight: 700; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+
+  /* ---- Outils des tableaux (vues, filtre, colonnes…) : une ligne qui glisse ---- */
+  html.tel #main .grid-tools { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto; gap: 8px !important; margin: 0 -12px 10px !important; padding: 2px 12px 4px !important; scrollbar-width: none; align-items: center; }
+  html.tel #main .grid-tools::-webkit-scrollbar { display: none; }
+  html.tel #main .grid-tools > * { flex: none !important; width: auto !important; margin: 0 !important; }
+  html.tel #main .grid-tools .btn, html.tel #main .grid-tools select, html.tel #main .grid-tools input { min-height: 40px !important; height: 40px; border-radius: 999px !important; font-size: 14.5px !important; white-space: nowrap; }
+  html.tel #main .grid-tools input { min-width: 180px; }
+
+  /* ---- Puces de filtre : une ligne qui glisse ---- */
+  html.tel #main .ul-chips, html.tel #main .chips, html.tel #main .puces { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+  html.tel #main .ul-chips > *, html.tel #main .chips > *, html.tel #main .puces > * { flex: none !important; min-height: 36px; border-radius: 999px; }
+
+  /* ---- Cartes et lignes ---- */
+  html.tel #main .section:not(.tabs):not(.kpis) { border-radius: 14px; }
+  html.tel table.grid.tel-cartes tbody tr { position: relative; border-left: 1px solid #dde1e6 !important; padding-left: 16px !important; box-shadow: 0 1px 2px rgba(23,35,61,.08), 0 10px 24px -14px rgba(23,35,61,.3) !important; }
+  html.tel table.grid.tel-cartes tbody tr::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 0 4px 4px 0; background: #7b8794; }
+  html.tel table.grid.tel-cartes tbody tr[class*="late"]::before, html.tel table.grid.tel-cartes tbody tr[class*="red"]::before { background: #d92d20; }
+  html.tel table.grid.tel-cartes tbody tr[class*="soon"]::before, html.tel table.grid.tel-cartes tbody tr[class*="orange"]::before { background: #e08a1e; }
+  html.tel table.grid.tel-cartes tbody tr[class*="ok"]::before, html.tel table.grid.tel-cartes tbody tr[class*="green"]::before { background: #2f8f5b; }
+  html.tel table.grid.tel-cartes tbody td.tel-titre { color: #15191e !important; }
+
+  /* ---- Bouton rouge flottant ---- */
+  html.tel #tel-fab { display: inline-flex; align-items: center; gap: 8px; position: fixed; right: 16px; bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 75; height: 56px; min-height: 56px; padding: 0 20px 0 16px; border: 0; border-radius: 18px; background: #eb2227; color: #fff; font: 700 16px "Segoe UI", system-ui, sans-serif; box-shadow: 0 10px 22px -8px rgba(235,34,39,.65), 0 2px 6px rgba(0,0,0,.12); transition: transform .18s, padding .18s; }
+  html.tel #tel-fab .ico { width: 22px; height: 22px; stroke-width: 2.3; }
+  html.tel #tel-fab.court { padding: 0 17px; } html.tel #tel-fab.court span { display: none; }
+  html.tel #tel-fab:active { transform: scale(.96); }
+  html.tel.tel-menu #tel-fab, html.tel.tel-feuille-ouverte #tel-fab, html.tel:has(.modal-ov) #tel-fab, html.tel:has(.dlg-bg) #tel-fab { display: none; }
+  html.tel #main { padding-bottom: calc(150px + env(safe-area-inset-bottom)) !important; }
+
+  /* ---- Barre du bas ---- */
+  html.tel #tel-nav { padding-bottom: calc(6px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.97); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  html.tel #tel-nav button { font-size: 12px; color: #5c6975; }
+  html.tel #tel-nav button.on { color: #eb2227; font-weight: 700; }
+  html.tel #tel-nav button.on .ico { background: #fdecec; }
+
+  /* ---- Feuilles (compte, actions) ---- */
+  html.tel .tel-feuille-voile { display: block; position: fixed; inset: 0; z-index: 95; background: rgba(20,24,30,.45); opacity: 0; pointer-events: none; transition: opacity .2s; }
+  html.tel.tel-feuille-ouverte .tel-feuille-voile { opacity: 1; pointer-events: auto; }
+  html.tel #tel-feuille { display: flex; flex-direction: column; position: fixed; left: 0; right: 0; bottom: 0; z-index: 96; max-height: 86dvh; background: #fff; border-radius: 22px 22px 0 0; padding: 8px 0 calc(14px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 40px rgba(0,0,0,.25); transform: translateY(105%); transition: transform .24s cubic-bezier(.2,.8,.2,1); }
+  html.tel.tel-feuille-ouverte #tel-feuille { transform: none; }
+  html.tel #tel-feuille .tf-poignee { width: 40px; height: 5px; border-radius: 3px; background: #c9ced4; margin: 0 auto 8px; }
+  html.tel #tel-feuille .tf-tete { display: flex; align-items: center; gap: 12px; padding: 4px 16px 12px; border-bottom: 1px solid #dde1e6; }
+  html.tel #tel-feuille .tf-tete b { font: 700 18px Montserrat, "Segoe UI", sans-serif; flex: 1; }
+  html.tel #tel-feuille .tf-tete small { display: block; font-size: 13px; color: #5c6975; font-weight: 400; font-family: "Segoe UI", system-ui, sans-serif; }
+  html.tel #tel-feuille .tf-corps { overflow-y: auto; padding: 6px 0; }
+  html.tel #tel-feuille .tf-i { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 54px; padding: 0 18px; border: 0; background: none; font: 500 16px "Segoe UI", system-ui, sans-serif; color: #15191e; text-align: left; }
+  html.tel #tel-feuille .tf-i:active { background: #f5f7f9; }
+  html.tel #tel-feuille .tf-i .ico { width: 22px; height: 22px; color: #666b70; flex: none; }
+  html.tel #tel-feuille .tf-i.rouge, html.tel #tel-feuille .tf-i.rouge .ico { color: #c41a1f; }
+  html.tel #tel-feuille .tf-i small { display: block; font-size: 13px; color: #5c6975; }
+  html.tel #tel-feuille .tf-sep { height: 1px; background: #eceef0; margin: 6px 18px; }
+  html.tel #tel-feuille .tf-etapes { margin: 8px 16px; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: e; }
+  html.tel #tel-feuille .tf-etapes li { display: flex; gap: 12px; align-items: center; background: #f5f7f9; border-radius: 14px; padding: 12px 14px; font-size: 15.5px; counter-increment: e; }
+  html.tel #tel-feuille .tf-etapes li::before { content: counter(e); flex: none; width: 30px; height: 30px; border-radius: 50%; background: #1d2126; color: #fff; display: grid; place-items: center; font: 700 14px Montserrat, sans-serif; }
+
+  /* ---- Fenêtres existantes : en feuille, avec poignée et boutons collés en bas ---- */
+  html.tel .modal-ov, html.tel .dlg-bg { align-items: flex-end !important; justify-content: stretch !important; padding: 0 !important; }
+  html.tel .modal-ov > .modal, html.tel .dlg-bg > .dlg { width: 100% !important; max-width: none !important; margin: 0 !important; max-height: 94dvh !important; overflow-y: auto; }
+  html.tel .modal table { font-size: 15px; } html.tel .modal table td { padding: 8px 6px !important; vertical-align: top; } html.tel .modal table td:first-child { white-space: nowrap; }
+  html.tel .modal, html.tel .dlg { border-radius: 22px 22px 0 0 !important; padding-top: 14px !important; position: relative; }
+  html.tel .modal::before, html.tel .dlg::before { content: ""; position: absolute; top: 6px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: #c9ced4; }
+  html.tel .modal-f { position: sticky; bottom: 0; background: #fff; padding-bottom: calc(10px + env(safe-area-inset-bottom)) !important; border-top: 1px solid #dde1e6; }
+  html.tel .modal-f .btn.primary { order: 9; flex: 2 1 55% !important; }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  html.tel #tel-feuille, html.tel #tel-bar .tb-titre, html.tel #tel-fab { transition: none; }
+}

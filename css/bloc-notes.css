@@ -1,0 +1,106 @@
+/* v101 (28/11) : Bloc-notes, PC et téléphone. Couleurs DC : liseré et état selon le ton
+   (rouge = en retard, ambre = bientôt, bleu = à venir, vert = fait, gris = sans date). */
+.bn-carte, .bn-alerte { --t: #7b8794; --tl: #f1f3f5; }
+.bn-carte.rouge { --t: #d92d20; --tl: #fef1f0; } .bn-carte.ambre { --t: #e08a1e; --tl: #fff4e8; }
+.bn-carte.vert { --t: #2f8f5b; --tl: #e9f7ef; } .bn-carte.bleu { --t: #3b5b8c; --tl: #ecf3fd; } .bn-carte.gris { --t: #7b8794; --tl: #f1f3f5; }
+
+#main .bn-kpis .kpi { cursor: pointer; font: inherit; text-align: center; }
+#main .bn-kpis .kpi.on { outline: 2px solid var(--dc-red, #eb2227); outline-offset: -2px; }
+.bn-filtres { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.bn-q { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); min-width: 240px; color: var(--muted); }
+.bn-q input, #main .bn-q input { border: 0 !important; outline: 0; box-shadow: none !important; background: transparent !important; font: inherit; color: var(--text); flex: 1; min-width: 0; width: 100%; height: 100% !important; padding: 0 !important; margin: 0; border-radius: 0 !important; }
+.bn-q .ico { width: 16px; height: 16px; }
+.bn-puces { display: flex; gap: 8px; flex-wrap: wrap; }
+.bn-puce { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: 600 13px "Segoe UI", system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+.bn-puce .ico { width: 15px; height: 15px; }
+.bn-puce b { font-size: 11px; background: var(--calc, #f1f3f6); border-radius: 999px; padding: 1px 7px; }
+.bn-puce.on { background: #1c2530; border-color: #1c2530; color: #fff; } .bn-puce.on b { background: rgba(255,255,255,.18); color: #fff; }
+
+.bn-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; align-items: start; }
+.bn-carte { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 14px 14px 10px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(23,35,61,.08), 0 10px 24px -12px rgba(23,35,61,.28); cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s; outline: none; }
+.bn-carte::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 0 4px 4px 0; background: var(--t); }
+.bn-carte:hover, .bn-carte:focus-visible { transform: translateY(-2px); border-color: var(--t); box-shadow: 0 2px 4px rgba(23,35,61,.10), 0 16px 32px -12px rgba(23,35,61,.34); }
+.bn-carte header { display: flex; align-items: center; gap: 8px; }
+.bn-badge { display: inline-flex; align-items: center; gap: 5px; font: 700 11.5px "Segoe UI", sans-serif; color: var(--muted); background: var(--calc, #f1f3f6); border-radius: 7px; padding: 3px 8px; }
+.bn-badge .ico { width: 13px; height: 13px; }
+.bn-pin { color: var(--dc-red, #eb2227); display: inline-grid; } .bn-pin .ico { width: 15px; height: 15px; }
+.bn-etat { margin-left: auto; font: 800 11px "Segoe UI", sans-serif; letter-spacing: .03em; text-transform: uppercase; color: var(--t); background: var(--tl); border-radius: 6px; padding: 3px 8px; white-space: nowrap; }
+.bn-carte h3 { margin: 0; font: 700 15.5px/1.3 var(--titre, Montserrat, sans-serif); color: var(--text); overflow-wrap: anywhere; }
+.bn-carte p { margin: 0; color: #4a4e52; font-size: 13.5px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.bn-tel { display: flex; align-items: center; gap: 10px; background: #ecf3fd; border-radius: 10px; padding: 8px 10px; }
+.bn-tel a, .bn-tel a:hover { display: inline-flex; align-items: center; gap: 8px; color: #1c3f73 !important; text-decoration: none; }
+.bn-tel a b { font: 800 18px/1.1 "Segoe UI", sans-serif; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.bn-tel a .ico { width: 18px; height: 18px; }
+.bn-tel small { color: var(--muted); font-size: 12.5px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bn-ic { margin-left: auto; width: 34px; height: 34px; border-radius: 9px; border: 1px solid #d3deef; background: #fff; display: grid; place-items: center; color: #1c3f73; cursor: pointer; }
+.bn-ic .ico { width: 16px; height: 16px; }
+.bn-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12.5px; color: var(--muted); }
+.bn-meta span { display: inline-flex; align-items: center; gap: 5px; } .bn-meta .ico { width: 14px; height: 14px; }
+.bn-meta .bn-cl { color: #9a5a0c; } .bn-meta .bn-urg { color: #b42318; font-weight: 700; }
+.bn-carte footer { display: flex; align-items: center; gap: 6px; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 2px; }
+.bn-b { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: 600 12.5px "Segoe UI", sans-serif; cursor: pointer; }
+.bn-b .ico { width: 15px; height: 15px; } .bn-b:hover { border-color: var(--t); }
+.bn-vis { margin-left: auto; font-size: 11.5px; color: var(--muted); }
+.bn-carte.fait { opacity: .72; } .bn-carte.fait h3 { text-decoration: line-through; text-decoration-color: #9aa1a9; }
+.bn-carte.bn-flash { animation: bnflash 1.6s ease 2; }
+@keyframes bnflash { 50% { box-shadow: 0 0 0 4px rgba(235,34,39,.35); } }
+.bn-vide { grid-column: 1 / -1; display: grid; justify-items: center; gap: 6px; padding: 36px 16px; text-align: center; color: var(--muted); background: var(--card); border: 1px dashed var(--line); border-radius: 14px; }
+.bn-vide .ico { width: 34px; height: 34px; color: #b9bec4; } .bn-vide b { color: var(--text); }
+
+/* Accueil */
+.bn-accueil .notes-h { display: flex; align-items: center; gap: 6px; } .bn-accueil .notes-h h3 { margin-right: auto; }
+.bn-mini { display: grid; gap: 8px; }
+.bn-carte.compacte { padding: 10px 12px 10px 16px; gap: 5px; box-shadow: 0 1px 2px rgba(23,35,61,.08); }
+.bn-carte.compacte h3 { font-size: 14px; } .bn-carte.compacte p { -webkit-line-clamp: 2; font-size: 13px; }
+.bn-carte.compacte .bn-tel a b { font-size: 15.5px; }
+
+/* Formulaire */
+.bn-f { display: grid; gap: 12px; }
+.bn-types { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 4px; background: #eef0f2; border-radius: 12px; }
+.bn-type input { position: absolute; opacity: 0; pointer-events: none; }
+.bn-type span { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border-radius: 9px; font: 600 12.5px/1.2 "Segoe UI", sans-serif; color: #666b70; text-align: center; cursor: pointer; }
+.bn-type span .ico { width: 18px; height: 18px; }
+.bn-type input:checked + span { background: #fff; color: #15191e; box-shadow: 0 1px 2px rgba(23,35,61,.14); }
+.bn-type input:checked + span .ico { color: var(--dc-red, #eb2227); }
+.bn-type input:focus-visible + span { outline: 2px solid #2f5597; }
+.bn-l { display: grid; gap: 4px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.bn-l input, .bn-l textarea { font: 15px "Segoe UI", system-ui, sans-serif; color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; background: var(--card); min-height: 42px; box-sizing: border-box; width: 100%; }
+.bn-l textarea { resize: vertical; min-height: 92px; }
+.bn-2, .bn-num { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+.bn-num[hidden], .bn-rap[hidden] { display: none; }
+.bn-ck { display: flex; align-items: center; gap: 8px; min-height: 42px; border: 1px solid var(--line); border-radius: 10px; padding: 0 11px; background: var(--card); cursor: pointer; color: var(--text); }
+.bn-ck input { width: 18px; height: 18px; accent-color: var(--dc-red, #eb2227); }
+.bn-ck span { display: inline-flex; align-items: center; gap: 6px; } .bn-ck .ico { width: 16px; height: 16px; color: #9a5a0c; }
+.bn-choix { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.bn-choix > span { width: 100%; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.bn-pill input { position: absolute; opacity: 0; pointer-events: none; }
+.bn-pill span { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 13px; cursor: pointer; }
+.bn-pill span .ico { width: 15px; height: 15px; }
+.bn-pill input:checked + span { background: #1c2530; border-color: #1c2530; color: #fff; }
+.bn-pill input:focus-visible + span { outline: 2px solid #2f5597; outline-offset: 1px; }
+
+/* Bandeau de rappel (cloche) */
+.bn-alerte { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #1d2126; color: #fff; border-radius: 14px; box-shadow: 0 16px 36px -12px rgba(0,0,0,.55); margin-top: 8px; max-width: 560px; pointer-events: auto; }
+.bn-alerte-ic { width: 36px; height: 36px; border-radius: 50%; background: #eb2227; display: grid; place-items: center; flex: none; } .bn-alerte-ic .ico { width: 18px; height: 18px; }
+.bn-alerte div { flex: 1; min-width: 0; } .bn-alerte b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .bn-alerte small { color: #c9ced4; }
+.bn-alerte button { height: 32px; padding: 0 10px; border-radius: 9px; border: 1px solid rgba(255,255,255,.18); background: transparent; color: #fff; font: 600 12.5px "Segoe UI", sans-serif; cursor: pointer; white-space: nowrap; }
+.bn-alerte button[data-a="fait"] { background: #eb2227; border-color: #eb2227; }
+
+/* Téléphone */
+html.tel .bn-grille { grid-template-columns: 1fr; gap: 10px; }
+html.tel .bn-filtres { flex-direction: column; align-items: stretch; gap: 8px; }
+html.tel .bn-q { min-width: 0; height: 44px; border-radius: 12px; }
+html.tel .bn-puces { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -14px; padding: 0 14px 2px; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+html.tel .bn-puces::-webkit-scrollbar { display: none; }
+html.tel .bn-puce { height: 38px; flex: none; }
+html.tel .bn-carte { padding: 14px 14px 10px 18px; }
+html.tel .bn-carte:hover { transform: none; }
+html.tel .bn-b { height: 38px; padding: 0 12px; flex: 1; justify-content: center; }
+html.tel .bn-types { grid-template-columns: repeat(2, 1fr); }
+html.tel .bn-type span { flex-direction: row; justify-content: center; padding: 10px 6px; font-size: 13.5px; }
+html.tel .bn-alerte { position: fixed; left: 10px; right: 10px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 9000; flex-wrap: wrap; max-width: none; }
+html.tel .bn-alerte div { flex: 1 1 calc(100% - 46px); }
+html.tel .bn-alerte button { flex: 1; height: 38px; }
+@media (prefers-reduced-motion: reduce) { .bn-carte, .bn-carte.bn-flash { transition: none; animation: none; } }
+html:has(.modal-ov) .bn-alerte { display: none; }

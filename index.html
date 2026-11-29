@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Suivi AD">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/appli/icone-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/appli/favicon-32.png">
+<title>Suivi AD</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/telephone.css">
+<link rel="stylesheet" href="css/telephone-pro.css">
+<link rel="stylesheet" href="css/bloc-notes.css">
+<link rel="stylesheet" href="css/telephone-pages.css">
+</head>
+<body>
+<script>window.__splashT0 = Date.now();</script><div id="busy" class="busy-intro"><div class="busy-logo"><img src="img/logo-dc.png" alt="Downstream Consulting S.A."><i class="busy-shine"></i></div><div class="busy-bar"><i></i></div><p class="busy-msg"></p><small class="busy-t"></small></div>
+<script>if (window.chrome && window.chrome.webview) { /* le logo vient d’être animé par la fenêtre Windows : on le garde fixe ici */ document.getElementById('busy').classList.add('busy-host'); window.__splashT0 = Date.now() - 1200; }</script>
+<aside id="side">
+  <div class="brand"><a class="brand-logo" href="#/accueil" title="Accueil"><img src="img/logo-dc.png" alt="Downstream Consulting S.A."></a><b class="brand-t"><span>SUIVI</span>ATTACHÉ(E)<br>DE DIRECTION</b><small id="user"></small></div>
+  <nav id="nav" aria-label="Menu principal"></nav>
+  <div class="side-foot">SUIVI ATTACHÉ(E) DE DIRECTION · v1</div>
+</aside>
+<div id="shell">
+  <header id="top">
+    <div id="today" class="today"></div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5"/></svg>
+      <input id="q" type="search" autocomplete="off" placeholder="Rechercher partout : projet, fournisseur, véhicule, contact…  (Ctrl + K)" aria-label="Rechercher">
+      <button id="qclear" class="icon-btn" title="Effacer" aria-label="Effacer la recherche">✕</button>
+      <div id="qres" hidden></div>
+    </div>
+    <button id="creerbtn" class="creerbtn" title="Créer un projet, une opération, un contrat, un pense-bête… (Ctrl + N)">Créer</button>
+    <div class="zoom" role="group" aria-label="Zoom">
+      <button id="zminus" class="zbtn" title="Réduire (Ctrl + −)"><svg viewBox="0 0 24 24" class="ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="8" x2="14" y1="11" y2="11"/></svg></button>
+      <button id="zval" class="zbtn zval" title="Personnaliser le zoom (clic) · Ctrl + 0 : zoom d’ouverture">100 %</button>
+      <button id="zplus" class="zbtn" title="Agrandir (Ctrl + +)"><svg viewBox="0 0 24 24" class="ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg></button>
+      <button id="zfit" class="zbtn" title="Ajuster : toutes les colonnes du tableau de la page tiennent dans la largeur"><svg viewBox="0 0 24 24" class="ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg></button>
+    </div>
+    <button id="kbbtn" class="zbtn" title="Raccourcis clavier (F1)">⌨</button>
+    <button id="printbtn" class="zbtn print" title="Imprimer la page (Ctrl + P)"><svg viewBox="0 0 24 24" class="ico" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg></button>
+    <button id="urgbtn" class="urgbtn"></button>
+  </header>
+  <main id="main"></main>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<script src="lib/chart.umd.min.js"></script>
+<script src="lib/xlsx.full.min.js"></script>
+<script src="js/1-socle/01-icones.js"></script>
+<script src="js/1-socle/02-outils.js"></script>
+<script src="lib/sql-wasm.js"></script>
+<script src="js/0-iphone/base-locale.js"></script>
+<script src="js/1-socle/03-base-de-donnees.js"></script>
+<script src="js/1-socle/04-calculs.js"></script>
+<script src="js/1-socle/05-formules.js"></script>
+<script src="js/1-socle/06-interface.js"></script>
+<script src="js/2-import-export/07-import-excel.js"></script>
+<script src="js/2-import-export/08-export-excel.js"></script>
+<script src="js/3-pages/09-pages-accueil-projets-bc.js"></script>
+<script src="js/3-pages/10-pages-finances-pdg.js"></script>
+<script src="js/3-pages/11-pages-parc-stock-parametres.js"></script>
+<script src="js/3-pages/12-application-menu.js"></script>
+<script src="js/4-ameliorations/13-v14-vues-pieces-jointes-rappels.js"></script>
+<script src="js/4-ameliorations/14-v16-bouton-creer-colonnes.js"></script>
+<script src="js/4-ameliorations/15-v17-prestataires-personnel.js"></script>
+<script src="js/4-ameliorations/16-v18-comptes-courrier-agenda-carburant.js"></script>
+<script src="js/4-ameliorations/17-v19-export-import-apparence.js"></script>
+<script src="js/4-ameliorations/18-v20-apercu-impression.js"></script>
+<script src="js/4-ameliorations/19-modeles-impression.js"></script>
+<script src="js/4-ameliorations/20-v21-syntheses-a4.js"></script>
+<script src="js/4-ameliorations/21-v22-droits-devis-stock-missions.js"></script>
+<script src="js/4-ameliorations/22-v23-impressions-sauvegarde-coupons.js"></script>
+<script src="js/4-ameliorations/23-v24-articles-missions-factures.js"></script>
+<script src="js/4-ameliorations/24-v25-formules-decharge-projets.js"></script>
+<script src="js/4-ameliorations/25-v26-fiche-projet-compte-pdg-themes.js"></script>
+<script src="js/4-ameliorations/26-v27-encres-parc-informatique.js"></script>
+<script src="js/4-ameliorations/27-v28-epi-stock.js"></script>
+<script src="js/4-ameliorations/28-v29-suppression-multiple.js"></script>
+<script src="js/4-ameliorations/29-v30-formules-bc.js"></script>
+<script src="js/4-ameliorations/30-v31-achats.js"></script>
+<script src="js/4-ameliorations/31-v32-assistant-totaux.js"></script>
+<script src="js/4-ameliorations/32-v33-versements-om.js"></script>
+<script src="js/4-ameliorations/33-v34-parc-cartes.js"></script>
+<script src="js/4-ameliorations/34-v35-cartes-cliquables.js"></script>
+<script src="js/4-ameliorations/35-v36-onglets-essentiel.js"></script>
+<script src="js/4-ameliorations/36-v37-postes-projets-annuler.js"></script>
+<script src="js/4-ameliorations/37-v38-connexion.js"></script>
+<script src="js/4-ameliorations/38-v39-ajustements.js"></script>
+<script src="js/4-ameliorations/39-v40-unites-achats.js"></script>
+<script src="js/4-ameliorations/40-v41-eisenhower.js"></script>
+<script src="js/4-ameliorations/41-v42-rapport-enrichi.js"></script>
+<script src="js/4-ameliorations/42-v43-docs-important.js"></script>
+<script src="js/4-ameliorations/43-v44-menu.js"></script>
+<script src="js/4-ameliorations/44-v45-prestations-bc.js"></script>
+<script src="js/4-ameliorations/45-v46-delai-livraison.js"></script>
+<script src="js/4-ameliorations/46-v47-cartes-partout.js"></script>
+<script src="js/4-ameliorations/47-v48-parametres-plus.js"></script>
+<script src="js/4-ameliorations/48-v49-factures-deroulant.js"></script>
+<script src="js/4-ameliorations/49-v50-projets-tous-a-jour.js"></script>
+<script src="js/4-ameliorations/50-v51-reporter-hors-priorites.js"></script>
+<script src="js/4-ameliorations/51-v52-facturation-par-prestation.js"></script>
+<script src="js/4-ameliorations/52-v53-factures-fournisseur.js"></script>
+<script src="js/4-ameliorations/53-v54-periode-mois.js"></script>
+<script src="js/4-ameliorations/54-v55-compte-pdg-mensuel.js"></script>
+<script src="js/4-ameliorations/55-v56-compte-pdg-plus.js"></script>
+<script src="js/4-ameliorations/56-v57-lot-2308.js"></script>
+<script src="js/4-ameliorations/57-v58-annuaire-modele.js"></script>
+<script src="js/4-ameliorations/58-v59-besoins-annuels.js"></script>
+<script src="js/4-ameliorations/59-v60-demandes-fournitures.js"></script>
+<script src="js/4-ameliorations/60-v61-bon-sortie-coupons.js"></script>
+<script src="js/4-ameliorations/61-v62-reseau-journal-acces.js"></script>
+<script src="js/4-ameliorations/62-v63-reseau-utilisateur.js"></script>
+<script src="js/4-ameliorations/63-v64-devis-modeles.js"></script>
+<script src="js/4-ameliorations/64-v65-fusion-revue.js"></script>
+<script src="js/4-ameliorations/65-v66-maintenance.js"></script>
+<script src="js/4-ameliorations/66-v67-protections.js"></script>
+<script src="js/4-ameliorations/67-v68-retour-rapport.js"></script>
+<script src="js/4-ameliorations/68-v69-suivi-projets.js"></script>
+  <script src="js/4-ameliorations/69-v70-formations.js"></script>
+  <script src="js/4-ameliorations/70-v71-synthese-projets.js"></script>
+  <script src="js/4-ameliorations/71-v72-etudes-projets.js"></script>
+  <script src="js/4-ameliorations/72-v73-recherche.js"></script>
+  <script src="js/4-ameliorations/73-v74-finitions.js"></script>
+  <script src="js/4-ameliorations/74-v75-projet-fenetre.js"></script>
+  <script src="js/4-ameliorations/75-v76-ma-journee.js"></script>
+  <script src="js/4-ameliorations/76-v77-projets-libelles-impression.js"></script>
+  <script src="js/4-ameliorations/77-v78-tableaux-figes.js"></script>
+  <script src="js/4-ameliorations/78-v79-urgences-priorites-taches.js"></script>
+  <script src="js/4-ameliorations/79-v80-synthese-versements.js"></script>
+  <script src="js/4-ameliorations/80-v81-design-animations.js"></script>
+  <script src="js/4-ameliorations/81-v82-debutant.js"></script>
+  <script src="js/4-ameliorations/82-v83-delais-constantes.js"></script>
+  <script src="js/4-ameliorations/83-v84-rapport-choix.js"></script>
+  <script src="js/4-ameliorations/84-v85-encres-cartes.js"></script>
+  <script src="js/4-ameliorations/85-v86-interface-cartes.js"></script>
+  <script src="js/4-ameliorations/86-v87-impressions-avancement.js"></script>
+  <script src="js/4-ameliorations/88-v89-roles-droits.js"></script>
+  <script src="js/4-ameliorations/89-v90-navigateur.js"></script>
+  <script src="js/4-ameliorations/90-v91-telephone.js"></script>
+  <script src="js/4-ameliorations/91-v92-accessibilite.js"></script>
+  <script src="js/4-ameliorations/92-v93-a-propos.js"></script>
+  <script src="js/4-ameliorations/93-v94-etudes-plein-ecran.js"></script>
+  <script src="js/4-ameliorations/94-v95-import-complet.js"></script>
+  <script src="js/4-ameliorations/95-v96-sans-clignotement.js"></script>
+  <script src="js/4-ameliorations/96-v97-lignes-verrouillees.js"></script>
+  <script src="js/4-ameliorations/97-v98-sauvegardes.js"></script>
+  <script src="js/4-ameliorations/98-v99-telephone-pro.js"></script>
+  <script src="js/4-ameliorations/99-v100-qr.js"></script>
+  <script src="js/4-ameliorations/100-v101-bloc-notes.js"></script>
+  <script src="js/4-ameliorations/101-v102-accueil-telephone.js"></script>
+  <script src="js/4-ameliorations/102-v103-taille-texte-telephone.js"></script>
+<script src="js/0-iphone/iphone.js"></script>
+</body>
+</html>

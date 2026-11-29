@@ -1,0 +1,158 @@
+// Suivi AD sur iPhone : réglages propres au téléphone (la base est dans l’iPhone, voir base-locale.js).
+(function (G) {
+  const P = G.Pages, App = G.App, UI = G.UI, U = G.U, B = G.BaseIphone;
+  if (!P || !App || !UI || !B) return;
+  document.documentElement.classList.add('iphone-autonome');
+  const titre = () => { document.title = 'Suivi AD'; };
+  document.addEventListener('DOMContentLoaded', () => setTimeout(titre, 0)); titre();
+  // Pas de « Relier un téléphone » ni d’accès réseau ici : l’iPhone garde sa propre base.
+  P.cardTelephone = function () { };
+  P.cardNavigateur = function () { };
+
+  // ---------- Code d’accès de l’iPhone (facultatif) ----------
+  // Pas de comptes ici : un code à 4 à 8 chiffres empêche d’ouvrir l’appli si le téléphone est perdu ou prêté.
+  const CLE = 'iphone_code';
+  const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const lsSet = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* */ } };
+  const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+  async function empreinte(code, sel) {
+    const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveBits']);
+    return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: new TextEncoder().encode(sel), iterations: 150000, hash: 'SHA-256' }, k, 256));
+  }
+  const codeDefini = () => { try { return JSON.parse(lsGet(CLE) || 'null'); } catch (e) { return null; } };
+  async function definirCode(code) {
+    if (!code) { lsSet(CLE, null); return; }
+    const sel = hex(crypto.getRandomValues(new Uint8Array(16)));
+    lsSet(CLE, JSON.stringify({ sel, h: await empreinte(code, sel) }));
+  }
+  if (!document.getElementById('ip-style')) {
+    const st = document.createElement('style'); st.id = 'ip-style';
+    st.textContent = `
+#ip-verrou { position: fixed; inset: 0; z-index: 2147483000; background: #dfe4ea; display: grid; place-items: center; padding: 20px; padding-top: max(20px, env(safe-area-inset-top)); }
+#ip-verrou .ip-c { width: min(360px, 100%); background: #fff; border: 1px solid #dde1e6; border-radius: 18px; box-shadow: 0 1px 2px rgba(23,35,61,.08), 0 10px 24px -12px rgba(23,35,61,.28); padding: 22px 18px; text-align: center; }
+#ip-verrou img { height: 40px; }
+#ip-verrou h1 { font: 800 19px/1.25 Montserrat, "Segoe UI", system-ui, sans-serif; margin: 12px 0 4px; color: #15191e; }
+#ip-verrou p { margin: 0 0 14px; color: #5c6975; font-size: 14px; }
+#ip-verrou input { width: 100%; box-sizing: border-box; height: 52px; border: 1px solid #dde1e6; border-radius: 12px; text-align: center; font: 700 24px system-ui; letter-spacing: .35em; }
+#ip-verrou input:focus { outline: none; border-color: #eb2227; box-shadow: 0 0 0 3px rgba(235,34,39,.15); }
+#ip-verrou .ip-err { color: #d92d20; font-size: 13.5px; min-height: 20px; margin: 8px 0 0; }
+#ip-verrou button { width: 100%; height: 48px; border-radius: 12px; border: 0; font: 700 15.5px system-ui; margin-top: 8px; cursor: pointer; }
+#ip-verrou .ip-ok { background: #eb2227; color: #fff; }
+#ip-verrou .ip-plus { background: #f1f3f5; color: #15191e; border: 1px solid #dde1e6; }`;
+    document.head.appendChild(st);
+  }
+  function ecran(titre, texte, boutons) {
+    return new Promise((fini) => {
+      const ov = document.createElement('div'); ov.id = 'ip-verrou';
+      ov.innerHTML = `<form class="ip-c" autocomplete="off"><img src="img/logo-dc.png" alt="Downstream Consulting"><h1>${U.esc(titre)}</h1><p>${texte}</p>
+        <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" aria-label="Code">
+        <div class="ip-err"></div><button type="submit" class="ip-ok">${U.esc(boutons[0])}</button>${boutons[1] ? `<button type="button" class="ip-plus">${U.esc(boutons[1])}</button>` : ''}</form>`;
+      document.body.appendChild(ov);
+      const f = ov.querySelector('form'), i = ov.querySelector('input'), err = ov.querySelector('.ip-err');
+      setTimeout(() => i.focus(), 200);
+      const fermer = (v) => { ov.remove(); fini(v); };
+      f.onsubmit = (e) => { e.preventDefault(); fini2(i.value.trim()); };
+      const fini2 = async (v) => { const r = await boutons.valider(v); if (r === true) fermer(v); else { err.textContent = r || ''; i.value = ''; i.focus(); } };
+      const plus = ov.querySelector('.ip-plus'); if (plus) plus.onclick = () => fermer(null);
+    });
+  }
+  const ouvrirSansCode = () => { App.session = { secured: false }; document.body.classList.remove('locked'); };
+  App.authGate = async function () {
+    const c = codeDefini();
+    if (c) {
+      const b = ['Ouvrir']; b.valider = async (v) => ((await empreinte(v, c.sel)) === c.h ? true : 'Code incorrect.');
+      await ecran('Suivi AD', 'Tape le code de cet iPhone.', b);
+    } else if (lsGet('iphone_sans_code') !== '1') {
+      const b = ['Protéger avec ce code', 'Plus tard']; b.valider = async (v) => (/^\d{4,8}$/.test(v) ? true : 'Le code fait 4 à 8 chiffres.');
+      const v = await ecran('Bienvenue dans Suivi AD', 'Les données restent dans cet iPhone. Choisis un code à 4 à 8 chiffres pour protéger l’appli.', b);
+      if (v) { await definirCode(v); UI.toast && setTimeout(() => UI.toast('Code enregistré. Il est demandé à chaque ouverture.', 'ok'), 800); }
+      else lsSet('iphone_sans_code', '1');
+    }
+    ouvrirSansCode();
+  };
+  // Après 5 minutes en arrière-plan, le code est redemandé.
+  let cache = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { cache = Date.now(); return; }
+    const c = codeDefini();
+    if (c && cache && Date.now() - cache > 5 * 60000 && !document.getElementById('ip-verrou')) { const b = ['Ouvrir']; b.valider = async (v) => ((await empreinte(v, c.sel)) === c.h ? true : 'Code incorrect.'); ecran('Suivi AD', 'Tape le code de cet iPhone.', b); }
+  });
+
+  const mo = (n) => (n / 1048576).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' Mo';
+  P.cardIphone = function (el) {
+    const c = P.card(el, 'Cet iPhone : données et sauvegardes', 'iphone-card');
+    c.innerHTML = `<p class="help">${UI.lu('smartphone')} Les données de Suivi AD sont gardées dans cet iPhone, sans le PC. Fais une sauvegarde de temps en temps et garde-la dans Fichiers ou iCloud Drive.</p>
+      <div class="ip-etat muted">Lecture…</div>
+      <div class="btn-row ip-btns">
+        <button class="btn primary" data-ip="sauv">${UI.lu('folder-open')} Sauvegarder dans Fichiers</button>
+        <label class="btn file">${UI.lu('upload')} Importer un fichier (.json du PC ou sauvegarde)<input type="file" accept=".json,application/json" hidden></label>
+        <button class="btn" data-ip="code">${UI.lu('lock-keyhole')} <span class="ip-code-t"></span></button>
+        <button class="btn danger" data-ip="eff">${UI.lu('trash-2')} Tout effacer sur cet iPhone</button>
+      </div>
+      <p class="help">Pour reprendre les données du PC : sur le PC, Paramètres › « Exporter la base » (.json), envoie le fichier sur l’iPhone (mail, WhatsApp, AirDrop, iCloud), puis touche « Importer ».</p>`;
+    (async () => {
+      let e = null, p = null;
+      try { e = await B.appel({ op: 'iphoneEtat' }); } catch (x) { /* */ }
+      try { p = navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : null; } catch (x) { /* */ }
+      const z = c.querySelector('.ip-etat');
+      if (z) z.innerHTML = e ? `<b>${U.fmtNum ? U.fmtNum(e.lignes) : e.lignes}</b> ligne(s) · ${e.fichiers} fichier(s) gardé(s) (pièces jointes, sauvegardes) · base de ${mo(e.taille)}${p === true ? ' · gardée durablement par l’iPhone' : ''}` : '';
+    })();
+    c.querySelector('[data-ip="sauv"]').onclick = () => P.sauverDansFichiers();
+    c.querySelector('input[type=file]').onchange = (ev) => { const f = ev.target.files[0]; ev.target.value = ''; if (f) P.importerBase(f); };
+    const majCode = () => { c.querySelector('.ip-code-t').textContent = codeDefini() ? 'Changer ou retirer le code' : 'Protéger avec un code'; };
+    majCode();
+    c.querySelector('[data-ip="code"]').onclick = async () => {
+      const b = ['Enregistrer ce code', codeDefini() ? 'Retirer le code' : 'Annuler']; b.valider = async (v) => (/^\d{4,8}$/.test(v) ? true : 'Le code fait 4 à 8 chiffres.');
+      const v = await ecran('Code de cet iPhone', 'Nouveau code à 4 à 8 chiffres.', b);
+      if (v) { await definirCode(v); UI.toast('Code enregistré.', 'ok'); }
+      else if (codeDefini() && await UI.confirm('Retirer le code ?', 'Suivi AD s’ouvrira sans code sur cet iPhone.')) { await definirCode(null); lsSet('iphone_sans_code', '1'); UI.toast('Code retiré.', 'ok'); }
+      majCode();
+    };
+    c.querySelector('[data-ip="eff"]').onclick = async () => {
+      if (!await UI.confirm('Tout effacer sur cet iPhone ?', 'Toutes les données de Suivi AD de ce téléphone seront supprimées. Le PC n’est pas touché. Fais d’abord une sauvegarde si tu veux les garder.')) return;
+      await B.effacer();
+    };
+    return c;
+  };
+  // ---------- Sauvegarde dans Fichiers (menu de partage de l’iPhone) et rappel ----------
+  const SAUV = 'iphone_sauv_le';
+  P.sauverDansFichiers = async function () {
+    try {
+      const { doc } = P.donneesExport();
+      const nom = 'Suivi-AD-iPhone-' + U.iso(U.todayReal()) + '.json';
+      const f = new File([JSON.stringify(doc)], nom, { type: 'application/json' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        try { await navigator.share({ files: [f], title: nom }); }
+        catch (e) { if (e && e.name === 'AbortError') return; throw e; }
+      } else {
+        const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = nom; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      }
+      lsSet(SAUV, String(Date.now()));
+      UI.toast('Sauvegarde prête : ' + nom, 'ok');
+    } catch (e) { UI.toast('Sauvegarde impossible : ' + (e.message || e), 'err'); }
+  };
+  // Rappel : une fois par semaine s’il y a des données.
+  setTimeout(() => {
+    try {
+      const der = Number(lsGet(SAUV) || 0), S = G.S;
+      if (!S || !S.schema) return;
+      const n = Object.keys(S.schema.tables).reduce((a, t) => a + S.all(t).length, 0);
+      if (n > 20 && Date.now() - der > 7 * 864e5 && Date.now() - Number(lsGet('iphone_rappel') || 0) > 864e5) {
+        lsSet('iphone_rappel', String(Date.now()));
+        UI.modal('Sauvegarde de la semaine', `<p>${der ? 'Dernière sauvegarde le ' + U.fmtDate(new Date(der).toISOString().slice(0, 10)) + '.' : 'Aucune sauvegarde encore faite sur cet iPhone.'}</p><p class="help">Les données sont seulement dans ce téléphone. Garde une copie dans Fichiers ou iCloud Drive.</p>`,
+          [{ label: 'Plus tard', value: false }, { label: 'Sauvegarder dans Fichiers', value: true, primary: true }]).then((v) => { if (v) P.sauverDansFichiers(); });
+      }
+    } catch (e) { /* */ }
+  }, 6000);
+
+  // En tête des Paramètres et de « Données et sauvegardes ».
+  for (const page of ['parametres', 'donnees']) {
+    const f0 = P[page];
+    if (!f0) continue;
+    P[page] = function (el) {
+      const r = f0.apply(this, arguments);
+      try { if (!el.querySelector('.iphone-card')) { P.cardIphone(el); const nc = el.lastElementChild; const first = el.querySelector('.card'); if (first && nc && first !== nc) el.insertBefore(nc, first); } } catch (x) { console.warn('iPhone', x); }
+      return r;
+    };
+  }
+})(window);
