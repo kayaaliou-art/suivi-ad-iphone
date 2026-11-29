@@ -169,4 +169,15 @@
       return r;
     };
   }
+
+  // Nouvelle version reçue juste après l’ouverture : on recharge tout de suite pour l’afficher.
+  try {
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+      const t0 = Date.now();
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (Date.now() - t0 < 20000) { try { G.BaseIphone && G.BaseIphone.sauver && G.BaseIphone.sauver(); } catch (e) { /* */ } setTimeout(() => location.reload(), 400); }
+        else if (G.UI && UI.toast) UI.toast('Nouvelle version prête : ferme et rouvre l’appli.', 'info');
+      });
+    }
+  } catch (e) { /* */ }
 })(window);
