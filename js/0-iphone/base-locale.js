@@ -212,6 +212,8 @@
     changerId: async (t, a, n) => { await pret; changerId(t, a, n); },
     appel: async (op) => { await pret; return appel(op); },
     sauver: toutSauver,
+    // Copie de la base de l’iPhone gardée dans l’appli avant la première liaison au PC (au cas où).
+    garderCopie: async () => { await pret; const d = exporter(); await tx('base', 'readwrite', (s) => s.put(d, 'avant-liaison')); },
     // Tout effacer (bouton des réglages) : base et fichiers, puis rechargement.
     effacer: async () => { await pret; SQLDB.close(); SQLDB = null; FICHIERS.clear(); await tx('base', 'readwrite', (s) => s.clear()); await tx('fichiers', 'readwrite', (s) => s.clear()); location.reload(); },
   };

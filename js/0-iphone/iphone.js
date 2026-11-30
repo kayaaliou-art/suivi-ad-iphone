@@ -32,6 +32,21 @@
     st.textContent = `
 .ip-sync-f { display: grid; gap: 10px; margin: 8px 0; } .ip-sync-f label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #4a4e52; }
 .ip-sync-f input { height: 44px; border: 1px solid #dde1e6; border-radius: 10px; padding: 0 12px; font: 16px "Segoe UI", system-ui, sans-serif; background: #fff; }
+.ip-scan { position: fixed; inset: 0; z-index: 2000; background: #000; display: grid; place-items: center; }
+.ip-scan video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ip-scan-cadre { position: relative; width: min(70vw, 300px); aspect-ratio: 1; border: 3px solid #fff; border-radius: 22px; box-shadow: 0 0 0 100vmax rgba(0,0,0,.45); }
+.ip-scan-txt { position: absolute; left: 16px; right: 16px; top: calc(env(safe-area-inset-top) + 28px); margin: 0; text-align: center; color: #fff; font: 600 17px/1.35 "Segoe UI", system-ui, sans-serif; }
+.ip-scan-txt small { font-weight: 400; font-size: 14px; opacity: .85; }
+.ip-scan-x { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 28px); min-width: 160px; height: 48px; }
+.ip-sync-attente { position: fixed; inset: 0; z-index: 1900; display: grid; place-items: center; background: rgba(20,24,30,.35); }
+.ip-sync-attente > div { background: #fff; border-radius: 16px; padding: 18px 22px; display: flex; flex-direction: column; align-items: center; gap: 6px; box-shadow: 0 24px 60px rgba(0,0,0,.3); max-width: 86vw; text-align: center; }
+.ip-sync-attente svg { width: 28px; height: 28px; color: #eb2227; animation: ip-tourne 1s linear infinite; }
+.ip-sync-attente small { color: #5c6975; word-break: break-all; }
+@keyframes ip-tourne { to { transform: rotate(360deg); } }
+.ip-choix { display: grid; gap: 8px; margin: 8px 0 12px; }
+.ip-choix label { display: flex; gap: 10px; align-items: flex-start; border: 1px solid #dde1e6; border-radius: 12px; padding: 10px 12px; background: #f5f7f9; min-height: 44px; }
+.ip-choix input { width: 20px; height: 20px; margin-top: 2px; accent-color: #eb2227; flex: none; }
+.ip-choix span { display: flex; flex-direction: column; gap: 2px; } .ip-choix small { color: #5c6975; font-size: 13px; }
 .ip-sync-ol { margin: 6px 0 4px 18px; padding: 0; } .ip-sync-ol li { margin: 3px 0; }
 .ip-sync-etat { display: flex; gap: 10px; align-items: flex-start; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; background: #e9f7ef; color: #1f6b43; }
 .ip-sync-etat.ko { background: #fff4e8; color: #8a5300; } .ip-sync-etat > svg { width: 22px; height: 22px; flex: none; margin-top: 2px; }
@@ -138,42 +153,119 @@
   };
   // ---------- Synchroniser avec le PC du bureau (même Wi-Fi) ----------
   const quand = (t) => { if (!t) return ''; const d = new Date(t); return d.toLocaleDateString('fr-FR') + ' à ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); };
+  // ---------- Synchro avec le PC : liaison par QR code (30/11) ----------
+  // Scanner : appareil photo arrière + jsQR (lib/jsQR.js, chargé seulement quand on scanne).
+  let jsqrPret = null;
+  const chargerJsQR = () => jsqrPret || (jsqrPret = new Promise((ok, ko) => { if (G.jsQR) return ok(G.jsQR); const s = document.createElement('script'); s.src = 'lib/jsQR.js'; s.onload = () => ok(G.jsQR); s.onerror = () => { jsqrPret = null; ko(new Error('Lecteur de QR code pas chargé : ouvre l’appli une fois avec internet.')); }; document.head.appendChild(s); }));
+  P.scannerQR = function () {
+    return new Promise((resoudre) => {
+      let flux = null, fini = false, img = 0;
+      const ov = document.createElement('div');
+      ov.className = 'ip-scan';
+      ov.innerHTML = `<video playsinline muted autoplay></video><div class="ip-scan-cadre"></div>
+        <p class="ip-scan-txt">Vise le QR code affiché sur le PC<br><small>Paramètres › Réseau et accès › Appli iPhone</small></p>
+        <button class="btn ip-scan-x" type="button">Annuler</button>`;
+      document.body.appendChild(ov);
+      const fin = (v) => { if (fini) return; fini = true; cancelAnimationFrame(img); if (flux) flux.getTracks().forEach((t) => t.stop()); ov.remove(); resoudre(v); };
+      ov.querySelector('.ip-scan-x').onclick = () => fin(null);
+      const video = ov.querySelector('video'), cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+      (async () => {
+        try {
+          const [lire] = await Promise.all([chargerJsQR(), (async () => {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('Appareil photo indisponible ici : touche « Taper le code ».');
+            flux = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+            video.srcObject = flux; await video.play();
+          })()]);
+          const boucle = () => {
+            if (fini) return;
+            if (video.readyState >= 2 && video.videoWidth) {
+              const k = Math.min(1, 720 / Math.max(video.videoWidth, video.videoHeight));
+              cv.width = Math.round(video.videoWidth * k); cv.height = Math.round(video.videoHeight * k);
+              cx.drawImage(video, 0, 0, cv.width, cv.height);
+              const d = cx.getImageData(0, 0, cv.width, cv.height);
+              const r = lire(d.data, d.width, d.height, { inversionAttempts: 'dontInvert' });
+              if (r && r.data) { try { navigator.vibrate && navigator.vibrate(60); } catch (e) { /* */ } return fin(r.data); }
+            }
+            img = requestAnimationFrame(boucle);
+          };
+          boucle();
+        } catch (e) {
+          fin(null);
+          UI.toast(e && e.name === 'NotAllowedError' ? 'Accès à l’appareil photo refusé. Autorise-le dans Réglages › Suivi AD (ou Safari), ou touche « Taper le code ».' : (e.message || String(e)), 'err');
+        }
+      })();
+    });
+  };
+  const NOMS_TABLES = (t) => { const p = (G.S && G.S.schema && G.S.schema.tables && G.S.schema.tables[t]) || null; const n = (p && (p.label || p.titre)) || t.replace(/_/g, ' '); return n.charAt(0).toUpperCase() + n.slice(1); };
+  const resumer = (l) => { const n = new Map(); l.forEach(({ t }) => n.set(t, (n.get(t) || 0) + 1)); return [...n].map(([t, k]) => `${U.esc(NOMS_TABLES(t))} ${k}`).join(', '); };
+  // Liaison complète : trouver le PC, montrer ce qui va se passer, puis relier.
+  P.relierPC = async function (texte, codeTape) {
+    const SP = G.SynchroPC; if (!SP) return false;
+    const liaison = SP.lireLiaison(texte, codeTape);
+    if (!liaison) { UI.toast('Ce QR code n’est pas celui de Suivi AD sur le PC.', 'err'); return false; }
+    const att = document.createElement('div'); att.className = 'ip-sync-attente'; att.innerHTML = `<div>${UI.lu('refresh-cw')}<b>Recherche du PC…</b><small>${U.esc(liaison.adresses.join(' · '))}</small></div>`;
+    document.body.appendChild(att);
+    let prep;
+    try { prep = await SP.preparer(liaison); }
+    catch (e) { UI.modal('PC pas trouvé', `<p>${U.esc(e.message || String(e))}</p><p class="help">Sur le PC : Suivi AD doit être ouvert, et la carte « Appli iPhone » doit montrer le QR code. Le certificat du PC s’installe avec le QR code 1 de la carte « Relier un téléphone ».</p>`, [{ label: 'Fermer', value: null, primary: true }]); return false; }
+    finally { att.remove(); }
+    const { nouveaux, diff } = prep.comparaison;
+    let choix = 'pc';
+    const corps = `<p>PC trouvé : <b>${U.esc(prep.c.pc || prep.c.adresse)}</b>.</p>
+      ${nouveaux.length ? `<p>${UI.lu('upload')} <b>${nouveaux.length} fiche(s)</b> de cet iPhone que le PC n’a pas vont partir au PC : ${resumer(nouveaux)}.</p>` : '<p>Rien de nouveau sur cet iPhone à envoyer au PC.</p>'}
+      ${diff.length ? `<p>${UI.lu('triangle-alert')} <b>${diff.length} fiche(s)</b> sont différentes sur l’iPhone et sur le PC (${resumer(diff)}). Garder :</p>
+        <div class="ip-choix">
+          <label><input type="radio" name="choix" value="pc" checked><span><b>La version du PC</b><small>Conseillé si tu as modifié ces fiches sur le PC.</small></span></label>
+          <label><input type="radio" name="choix" value="iphone"><span><b>La version de l’iPhone</b><small>Elle remplace celle du PC.</small></span></label>
+          <label><input type="radio" name="choix" value="deux"><span><b>Les deux</b><small>La version de l’iPhone est ajoutée au PC comme une nouvelle fiche.</small></span></label>
+        </div>` : ''}
+      <p class="help">Ensuite, cet iPhone reprend toute la base du PC, puis tout reste à jour tout seul sur ce Wi-Fi. Une copie de la base actuelle de l’iPhone est gardée dans l’appli.</p>`;
+    const ok = await UI.modal('Relier cet iPhone au PC', corps, [{ label: 'Annuler', value: false }, { label: 'Relier et synchroniser', value: true, primary: true, validate: (ov) => { const r = ov.querySelector('input[name=choix]:checked'); if (r) choix = r.value; return true; } }]);
+    if (!ok) return false;
+    const res = await SP.terminer(prep, choix);
+    if (res) UI.toast('iPhone relié au PC : la synchro est automatique sur ce Wi-Fi', 'ok');
+    return res;
+  };
+  P.taperCodePC = async function () {
+    const v = await UI.modal('Taper le code du PC', `<p class="help">Sur le PC : Paramètres › Réseau et accès › carte « Appli iPhone ». L’adresse et le code sont écrits sous le QR code.</p>
+      <div class="ip-sync-f"><label>Adresse du PC<input name="adr" inputmode="url" autocapitalize="off" autocorrect="off" placeholder="ex. 192.168.1.20"></label>
+      <label>Code de liaison<input name="code" autocapitalize="characters" autocorrect="off" autocomplete="off" placeholder="ex. ABCDE-FGH23"></label></div>`,
+      [{ label: 'Annuler', value: null }, { label: 'Relier', value: 'form', primary: true }]);
+    if (v && v.adr) return P.relierPC(v.adr, v.code);
+    return false;
+  };
   P.cardSynchroPC = function (el) {
     const SP = G.SynchroPC; if (!SP) return null;
     const c = P.card(el, 'Synchroniser avec le PC du bureau', 'iphone-sync-card');
     const dessiner = () => {
       const cfg = SP.config(), et = SP.etat(), att = (B.attenteLire ? B.attenteLire() : []).length;
       if (!cfg) {
-        c.innerHTML = `<p class="help">${UI.lu('refresh-cw')} Quand l’iPhone est sur le même Wi-Fi que le PC, Suivi AD envoie tes modifications au PC et reprend celles du PC, tout seul, toutes les 20 secondes pendant que l’appli est ouverte. Rien ne passe par internet.</p>
-          <ol class="help ip-sync-ol"><li>Sur le PC : Paramètres › Réseau, « Autoriser l’accès par le navigateur » coché, et le certificat du PC installé sur cet iPhone.</li><li>Tape l’adresse du PC (celle sous le QR code, ex. 172.20.10.3) et ton compte Suivi AD du PC.</li></ol>
-          <div class="form-grid ip-sync-f">
-            <label>Adresse du PC<input name="adr" inputmode="url" autocapitalize="off" autocorrect="off" placeholder="172.20.10.3 ou nom-du-pc" value="${U.esc((SP.etat().adr) || '')}"></label>
-            <label>Nom d’utilisateur<input name="nom" autocapitalize="off" autocorrect="off" autocomplete="username"></label>
-            <label>Mot de passe<input name="mdp" type="password" autocomplete="current-password"></label>
-          </div>
-          <p class="help">À la première synchronisation, les données de cet iPhone sont remplacées par celles du PC. Ensuite, chaque modification faite ici part vers le PC.</p>
-          <div class="btn-row"><button class="btn primary" data-s="relier">${UI.lu('link')} Relier au PC et synchroniser</button></div>`;
-        c.querySelector('[data-s="relier"]').onclick = async (ev) => {
-          const v = (n) => c.querySelector(`[name=${n}]`).value;
-          const b = ev.currentTarget; b.disabled = true; b.textContent = 'Connexion au PC…';
-          try {
-            if (B.attenteEcrire) B.attenteEcrire([]);
-            if (!await UI.confirm('Relier cet iPhone au PC ?', 'Les données de cet iPhone vont être remplacées par celles du PC. Fais d’abord une sauvegarde si tu as saisi des choses ici que le PC n’a pas.')) return;
-            const ok = await SP.relier(v('adr'), v('nom'), v('mdp'));
-            if (ok) UI.toast('iPhone relié au PC', 'ok');
-          } catch (e) { UI.toast(e.message || String(e), 'err'); }
-          finally { if (b.isConnected) { b.disabled = false; } dessiner(); }
-        };
+        c.innerHTML = `<p class="help">${UI.lu('refresh-cw')} Relie cet iPhone au PC une seule fois. Ensuite, dès que l’iPhone est sur le même Wi-Fi que le PC, les ajouts, modifications et suppressions passent tout seuls dans les deux sens. Rien ne passe par internet.</p>
+          <ol class="help ip-sync-ol"><li>Sur le PC : Paramètres › Réseau et accès › carte « Appli iPhone » › <b>Relier un iPhone</b>.</li><li>Ici : touche <b>Scanner le QR code du PC</b> et vise l’écran du PC.</li></ol>
+          <p class="help">Ce que tu as déjà saisi sur cet iPhone part au PC : rien n’est effacé.</p>
+          <div class="btn-row"><button class="btn primary" data-s="scan">${UI.lu('scan-line')} Scanner le QR code du PC</button><button class="btn" data-s="code">${UI.lu('keyboard')} Taper le code</button></div>`;
+        const go = async (ev, f) => { const b = ev.currentTarget; b.disabled = true; try { await f(); } catch (e) { UI.toast(e.message || String(e), 'err'); } finally { if (b.isConnected) b.disabled = false; dessiner(); } };
+        c.querySelector('[data-s="scan"]').onclick = (ev) => go(ev, async () => { const t = await P.scannerQR(); if (t) await P.relierPC(t); });
+        c.querySelector('[data-s="code"]').onclick = (ev) => go(ev, () => P.taperCodePC());
         return;
       }
       const bon = et.ok && (!et.essai || et.ok >= et.essai);
+      const ou = cfg.pc ? cfg.pc + ' (' + String(cfg.adresse || '').replace(/^https?:\/\//, '') + ')' : String(cfg.adresse || '').replace(/^https?:\/\//, '');
       c.innerHTML = `<div class="ip-sync-etat ${bon ? 'ok' : 'ko'}">${UI.lu(bon ? 'circle-check-big' : 'triangle-alert')}<div><b>${bon ? 'Synchronisé avec le PC' : (et.ok ? 'PC pas joignable pour le moment' : 'Pas encore synchronisé')}</b>
-          <small>${U.esc(cfg.adresse)} · ${U.esc(cfg.nom)}</small>
+          <small>${U.esc(ou)}</small>
           <small>${et.ok ? 'Dernière synchronisation le ' + quand(et.ok) : ''}${att ? ' · ' + att + ' modification(s) en attente d’envoi' : ''}</small>
           ${!bon && et.erreur ? `<small class="ip-sync-err">${U.esc(et.erreur)}</small>` : ''}</div></div>
-        <div class="btn-row"><button class="btn primary" data-s="go">${UI.lu('refresh-cw')} Synchroniser maintenant</button><button class="btn" data-s="stop">${UI.lu('x')} Arrêter la synchronisation</button></div>
-        <p class="help">L’appli se synchronise toute seule quand elle est ouverte sur le même Wi-Fi que le PC. Hors du bureau, tu continues à travailler : tout part au PC au retour. Les pièces jointes restent sur le PC.</p>`;
+        <div class="btn-row"><button class="btn primary" data-s="go">${UI.lu('refresh-cw')} Synchroniser maintenant</button><button class="btn" data-s="scan">${UI.lu('scan-line')} Scanner de nouveau</button><button class="btn" data-s="stop">${UI.lu('x')} Arrêter la synchronisation</button></div>
+        <p class="help">Automatique quand l’appli est ouverte sur le même Wi-Fi que le PC (toutes les 20 secondes, et juste après chaque modification). Hors du bureau, tu continues à travailler : tout part au PC au retour. Si le PC a changé d’adresse ou de code, touche « Scanner de nouveau ».</p>`;
       c.querySelector('[data-s="go"]').onclick = async (ev) => { ev.currentTarget.disabled = true; await SP.tour(); dessiner(); };
+      c.querySelector('[data-s="scan"]').onclick = async () => {
+        const t = await P.scannerQR(); if (!t) return;
+        const l = SP.lireLiaison(t); if (!l) { UI.toast('Ce QR code n’est pas celui de Suivi AD sur le PC.', 'err'); return; }
+        // Même iPhone, nouvelle adresse ou nouveau code : on garde ce qui attend d’être envoyé.
+        const cfg2 = Object.assign({}, SP.config(), { adresses: l.adresses, port: l.port, code: l.code, adresse: '' });
+        try { localStorage.setItem('iphone_sync', JSON.stringify(cfg2)); localStorage.removeItem('iphone_sync_jeton'); } catch (e) { /* */ }
+        await SP.tour(); dessiner();
+      };
       c.querySelector('[data-s="stop"]').onclick = async () => {
         const att2 = (B.attenteLire ? B.attenteLire() : []).length;
         if (!await UI.confirm('Arrêter la synchronisation ?', att2 ? att2 + ' modification(s) faite(s) ici ne sont pas encore parties au PC : elles resteront seulement sur cet iPhone.' : 'Les données restent sur cet iPhone. Tu pourras relier l’iPhone au PC plus tard.')) return;
@@ -185,6 +277,15 @@
     addEventListener('iphone-sync', maj);
     return c;
   };
+  // Lien du QR code ouvert depuis l’appareil photo : il arrive dans Safari, pas dans l’appli de l’écran d’accueil.
+  setTimeout(() => {
+    const h = location.hash; if (!/[#&]pc=/.test(h) || !G.SynchroPC) return;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* */ }
+    const appli = (navigator.standalone === true) || (G.matchMedia && G.matchMedia('(display-mode: standalone)').matches);
+    if (appli) { P.relierPC(h); return; }
+    UI.modal('Ouvre l’appli Suivi AD', `<p>Ce QR code se scanne depuis l’appli : ouvre <b>Suivi AD</b> par son icône sur l’écran d’accueil, puis <b>Paramètres</b> › <b>Synchroniser avec le PC du bureau</b> › <b>Scanner le QR code du PC</b>.</p><p class="help">Si tu utilises Suivi AD dans Safari sans l’avoir ajouté à l’écran d’accueil, tu peux relier Safari.</p>`,
+      [{ label: 'Fermer', value: false, primary: true }, { label: 'Relier Safari', value: true }]).then((v) => { if (v) P.relierPC(h); });
+  }, 1500);
   // ---------- Sauvegarde dans Fichiers (menu de partage de l’iPhone) et rappel ----------
   const SAUV = 'iphone_sauv_le';
   P.sauverDansFichiers = async function () {
