@@ -38,7 +38,7 @@
 .bn-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12.5px; color: var(--muted); }
 .bn-meta span { display: inline-flex; align-items: center; gap: 5px; } .bn-meta .ico { width: 14px; height: 14px; }
 .bn-meta .bn-cl { color: #9a5a0c; } .bn-meta .bn-urg { color: #b42318; font-weight: 700; }
-.bn-carte footer { display: flex; align-items: center; gap: 6px; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 2px; }
+.bn-carte footer { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 2px; }
 .bn-b { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: 600 12.5px "Segoe UI", sans-serif; cursor: pointer; }
 .bn-b .ico { width: 15px; height: 15px; } .bn-b:hover { border-color: var(--t); }
 .bn-vis { margin-left: auto; font-size: 11.5px; color: var(--muted); }
@@ -104,3 +104,7 @@ html.tel .bn-alerte div { flex: 1 1 calc(100% - 46px); }
 html.tel .bn-alerte button { flex: 1; height: 38px; }
 @media (prefers-reduced-motion: reduce) { .bn-carte, .bn-carte.bn-flash { transition: none; animation: none; } }
 html:has(.modal-ov) .bn-alerte { display: none; }
+
+/* Supprimer une note depuis sa carte (30/11) */
+.bn-b.bn-suppr { color: #b42318; } .bn-b.bn-suppr:hover { border-color: #d92d20; background: #fef1f0; }
+html.tel .bn-carte footer .bn-b { flex: 1 1 calc(33% - 6px); min-width: 0; padding: 0 8px; }

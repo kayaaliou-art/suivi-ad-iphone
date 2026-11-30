@@ -8,6 +8,8 @@
   if (!P || !App || !UI || !S || !U || !L) return;
   const esc = U.esc, lu = (n) => UI.lu(n) || '';
   const T_ = 'bloc_notes';
+  // Les numéros lus sur la page sont du texte : on retrouve la note que son id soit un nombre ou du texte.
+  const noteDe = (id) => S.get(T_, id) || S.all(T_).find((r) => String(r.id) === String(id)) || null;
   const TYPES = {
     travail: { lib: 'Travail à faire', court: 'À faire', ic: 'list-todo' },
     rappel: { lib: 'Rappel', court: 'Rappel', ic: 'bell-ring' },
@@ -59,7 +61,7 @@
 
   // ---------- Formulaire ----------
   P.noteBloc = async function (id, modele) {
-    const n = id ? S.get(T_, id) : null;
+    const n = id ? noteDe(id) : null;
     const v = Object.assign({ type: 'travail', titre: '', texte: '', numero: '', contact: '', echeance: '', rappel_date: '', rappel_heure: '', urgences: S.param('notes_urgences_defaut', 'non') === 'oui' ? 'oui' : 'non', visible: S.param('notes_visible_defaut', 'moi') === 'tous' ? 'tous' : 'moi', epingle: '' }, modele || {}, n || {});
     const cloche = !!(v.rappel_date || v.rappel_heure);
     const html = `<div class="bn-f">
@@ -108,6 +110,14 @@
     App.render();
   };
   const basculerFait = async (n) => { await S.undoable(estFait(n) ? 'Note remise à faire' : 'Note faite', () => S.update(T_, n.id, { fait_le: estFait(n) ? '' : U.iso(today()) })); App.render(); };
+  const supprimerNote = async (n) => {
+    const ok = await UI.modal('Supprimer la note', `<p>Supprimer « ${esc(titreDe(n))} » ?</p><p class="help">Tu pourras l’annuler juste après avec « Annuler » (Ctrl + Z sur PC).</p>`, [{ label: 'Garder', value: false }, { label: 'Supprimer', value: true, danger: true, primary: true }]);
+    if (!ok) return;
+    try { await S.undoable('Note supprimée', () => S.remove(T_, n.id)); UI.toastUndo && UI.toastUndo('Note supprimée'); }
+    catch (e) { UI.toast(e.message || String(e), 'err'); }
+    App.render();
+  };
+  P.supprimerNote = supprimerNote;
   const basculerEpingle = async (n) => { await S.update(T_, n.id, { epingle: n.epingle === 'oui' ? '' : 'oui' }); App.render(); };
 
   // ---------- Carte d’une note ----------
@@ -123,7 +133,7 @@
       ${num}
       ${n.texte && n.texte !== titreDe(n) ? `<p>${esc(n.texte).replace(/\n/g, '<br>')}</p>` : ''}
       ${d || c || u ? `<div class="bn-meta">${d}${c}${u}</div>` : ''}
-      ${compacte ? '' : `<footer><button class="bn-b" data-bn-fait="${n.id}">${lu(estFait(n) ? 'rotate-ccw' : 'check')}${estFait(n) ? 'Remettre à faire' : 'Fait'}</button><button class="bn-b" data-bn-pin="${n.id}">${lu('pin')}${n.epingle === 'oui' ? 'Désépingler' : 'Épingler'}</button>${n.visible === 'tous' ? '<span class="bn-vis">Partagée</span>' : ''}</footer>`}
+      ${compacte ? '' : `<footer><button class="bn-b" data-bn-fait="${n.id}">${lu(estFait(n) ? 'rotate-ccw' : 'check')}${estFait(n) ? 'Remettre à faire' : 'Fait'}</button><button class="bn-b" data-bn-pin="${n.id}">${lu('pin')}${n.epingle === 'oui' ? 'Désépingler' : 'Épingler'}</button><button class="bn-b bn-suppr" data-bn-suppr="${n.id}" title="Supprimer cette note">${lu('trash-2')}Supprimer</button>${n.visible === 'tous' ? '<span class="bn-vis">Partagée</span>' : ''}</footer>`}
     </article>`;
   };
   const relier = (box) => {
@@ -131,9 +141,10 @@
       const ouvrir = (e) => { if (e.target.closest('[data-bn-stop],button')) return; P.noteBloc(c.dataset.bn); };
       c.addEventListener('click', ouvrir); c.addEventListener('keydown', (e) => { if (e.key === 'Enter') ouvrir(e); });
     });
-    box.querySelectorAll('[data-bn-fait]').forEach((b) => { b.onclick = () => { const n = S.get(T_, b.dataset.bnFait); if (n) basculerFait(n); }; });
-    box.querySelectorAll('[data-bn-pin]').forEach((b) => { b.onclick = () => { const n = S.get(T_, b.dataset.bnPin); if (n) basculerEpingle(n); }; });
-    box.querySelectorAll('[data-bn-copie]').forEach((b) => { b.onclick = () => { const n = S.get(T_, b.dataset.bnCopie); try { navigator.clipboard.writeText(n.numero); UI.toast('Numéro copié', 'ok'); } catch (e) { UI.toast(n.numero); } }; });
+    box.querySelectorAll('[data-bn-fait]').forEach((b) => { b.onclick = () => { const n = noteDe(b.dataset.bnFait); if (n) basculerFait(n); }; });
+    box.querySelectorAll('[data-bn-suppr]').forEach((b) => { b.onclick = () => { const n = noteDe(b.dataset.bnSuppr); if (n) supprimerNote(n); }; });
+    box.querySelectorAll('[data-bn-pin]').forEach((b) => { b.onclick = () => { const n = noteDe(b.dataset.bnPin); if (n) basculerEpingle(n); }; });
+    box.querySelectorAll('[data-bn-copie]').forEach((b) => { b.onclick = () => { const n = noteDe(b.dataset.bnCopie); try { navigator.clipboard.writeText(n.numero); UI.toast('Numéro copié', 'ok'); } catch (e) { UI.toast(n.numero); } }; });
   };
   const trier = (l, T) => l.slice().sort((a, b) => (estFait(a) ? 1 : 0) - (estFait(b) ? 1 : 0) || (b.epingle === 'oui' ? 1 : 0) - (a.epingle === 'oui' ? 1 : 0)
     || (U.dn(dateDe(a)) ?? 1e9) - (U.dn(dateDe(b)) ?? 1e9) || String(b.cree_le || '').localeCompare(String(a.cree_le || '')));
@@ -167,7 +178,7 @@
       relier(liste);
       const h = UI.highlight; if (h && h.table === T_) { UI.highlight = null; const c = liste.querySelector(`[data-bn="${h.id}"]`); if (c) { c.classList.add('bn-flash'); c.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
     };
-    const hl = UI.highlight && UI.highlight.table === T_ ? S.get(T_, UI.highlight.id) : null;
+    const hl = UI.highlight && UI.highlight.table === T_ ? noteDe(UI.highlight.id) : null;
     if (hl) { filtre = 'tout'; q = ''; voirFaites = estFait(hl); }
     dessiner();
     f.querySelector('input').addEventListener('input', (e) => { q = e.target.value; dessiner(); });
@@ -271,7 +282,7 @@
     } catch (e) { /* rien */ }
   };
   const agir = async (a, id) => {
-    const n = S.get(T_, id); if (!n) return;
+    const n = noteDe(id); if (!n) return;
     if (a === 'fait') { await S.update(T_, id, { fait_le: U.iso(today()) }); UI.toast('Note marquée faite', 'ok'); App.render(); }
     else if (a === 'plus-tard') {
       const t = new Date(Date.now() + nb('notes_rappel_report_min', 60) * 60000);
