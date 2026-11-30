@@ -157,8 +157,59 @@
   }
   function compter() { let n = 0; for (const t of Object.keys(G.__schemaIphone.tables)) { try { n += SQLDB.exec(`SELECT count(*) FROM "${t}"`)[0].values[0][0]; } catch (e) { /* table absente */ } } return n; }
 
+  // ---------- Synchronisation avec le PC (30/11) ----------
+  // Quand l’iPhone est relié au PC, chaque modification faite ici est notée, puis envoyée au PC (voir synchro.js).
+  // Les lignes créées ici prennent un numéro très grand : il ne peut pas croiser un numéro du PC.
+  const ls = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* */ } } };
+  const SYNC_PAS = ['parametres', 'journal_modifs', 'corbeille'];
+  const relie = () => { try { return !!JSON.parse(ls.get('iphone_sync') || 'null'); } catch (e) { return false; } };
+  const attenteLire = () => { try { return JSON.parse(ls.get('iphone_sync_attente') || '[]'); } catch (e) { return []; } };
+  const attenteEcrire = (q) => ls.set('iphone_sync_attente', JSON.stringify(q));
+  function nouvelId() { const n = Math.max(1e9, Number(ls.get('iphone_id') || 0) + 1, Date.now() % 1e6 + 1e9); ls.set('iphone_id', String(n)); return n; }
+  function avecIds(op) {
+    if (op.op === 'insert' && op.row && typeof op.row.id !== 'number' && !SYNC_PAS.includes(op.table)) op.row = Object.assign({}, op.row, { id: nouvelId() });
+    if (op.op === 'batch' && Array.isArray(op.ops)) op.ops.forEach(avecIds);
+    return op;
+  }
+  function noter(op, res) {
+    const q = attenteLire();
+    const un = (o, r) => {
+      if (!o || SYNC_PAS.includes(o.table)) return;
+      if (o.op === 'insert') q.push({ op: 'insert', table: o.table, id: (r && r.id) || (o.row && o.row.id), row: o.row || {} });
+      else if (o.op === 'update') q.push({ op: 'update', table: o.table, id: o.id, row: o.row || {} });
+      else if (o.op === 'delete') q.push({ op: 'delete', table: o.table, id: o.id });
+      else if (o.op === 'clear') q.push({ op: 'clear', table: o.table });
+    };
+    if (op.op === 'batch') (op.ops || []).forEach((o, i) => un(o, Array.isArray(res) ? res[i] : (res && res.results ? res.results[i] : null)));
+    else un(op, res);
+    attenteEcrire(q);
+  }
+  // Remplace les tables de l’iPhone par celles du PC (rien n’est noté : ce n’est pas une modification faite ici).
+  function remplacer(tables) {
+    const cols = (t) => SQLDB.exec(`PRAGMA table_info("${t}")`)[0]?.values.map((v) => v[1]) || [];
+    SQLDB.exec('BEGIN');
+    try {
+      for (const t of Object.keys(tables)) {
+        if (!G.__schemaIphone.tables[t] || t === 'journal_modifs' || t === 'corbeille') continue;
+        const c = cols(t); if (!c.length) continue;
+        SQLDB.exec(`DELETE FROM "${t}"`);
+        for (const row of tables[t] || []) {
+          const k = Object.keys(row).filter((x) => c.includes(x)); if (!k.length) continue;
+          const st = SQLDB.prepare(`INSERT OR REPLACE INTO "${t}" (${k.map((x) => `"${x}"`).join(',')}) VALUES (${k.map(() => '?').join(',')})`);
+          st.run(k.map((x) => { const v = row[x]; return v === undefined ? null : (typeof v === 'boolean' ? (v ? 1 : 0) : (v !== null && typeof v === 'object' ? JSON.stringify(v) : v)); })); st.free();
+        }
+      }
+      SQLDB.exec('COMMIT');
+    } catch (e) { try { SQLDB.exec('ROLLBACK'); } catch (x) { /* */ } throw e; }
+    sale = true; sauver();
+  }
+  function changerId(t, ancien, nouveau) { const st = SQLDB.prepare(`UPDATE "${t}" SET id=? WHERE id=?`); st.run([nouveau, ancien]); st.free(); sale = true; marquer(); }
+
   G.BaseIphone = {
     pret,
+    relie, attenteLire, attenteEcrire,
+    remplacer: async (tables) => { await pret; remplacer(tables); },
+    changerId: async (t, a, n) => { await pret; changerId(t, a, n); },
     appel: async (op) => { await pret; return appel(op); },
     sauver: toutSauver,
     // Tout effacer (bouton des réglages) : base et fichiers, puis rechargement.
@@ -169,10 +220,17 @@
   const fetch0 = G.fetch.bind(G);
   G.fetch = function (u, o) {
     const s = typeof u === 'string' ? u : u && u.url;
-    if (o && o.method === 'POST' && s && /(^|\/)api$/.test(s.split('?')[0])) {
+    let ici = true; try { ici = new URL(s, location.href).origin === location.origin; } catch (e) { /* */ }
+    if (ici && o && o.method === 'POST' && s && /(^|\/)api$/.test(s.split('?')[0])) { // l’adresse du PC (synchro) part, elle, sur le Wi-Fi
       return pret.then(() => {
         let out;
-        try { out = { ok: true, result: appel(JSON.parse(o.body)) }; } catch (e) { out = { ok: false, error: String((e && e.message) || e) }; }
+        try {
+          const op = JSON.parse(o.body), suivi = relie() && ['insert', 'update', 'delete', 'clear', 'batch'].includes(op.op);
+          if (suivi) avecIds(op);
+          const res = appel(op);
+          if (suivi) { noter(op, res); try { G.dispatchEvent(new Event('iphone-modif')); } catch (e) { /* */ } }
+          out = { ok: true, result: res };
+        } catch (e) { out = { ok: false, error: String((e && e.message) || e) }; }
         return new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json' } });
       });
     }

@@ -30,6 +30,12 @@
   if (!document.getElementById('ip-style')) {
     const st = document.createElement('style'); st.id = 'ip-style';
     st.textContent = `
+.ip-sync-f { display: grid; gap: 10px; margin: 8px 0; } .ip-sync-f label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #4a4e52; }
+.ip-sync-f input { height: 44px; border: 1px solid #dde1e6; border-radius: 10px; padding: 0 12px; font: 16px "Segoe UI", system-ui, sans-serif; background: #fff; }
+.ip-sync-ol { margin: 6px 0 4px 18px; padding: 0; } .ip-sync-ol li { margin: 3px 0; }
+.ip-sync-etat { display: flex; gap: 10px; align-items: flex-start; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; background: #e9f7ef; color: #1f6b43; }
+.ip-sync-etat.ko { background: #fff4e8; color: #8a5300; } .ip-sync-etat > svg { width: 22px; height: 22px; flex: none; margin-top: 2px; }
+.ip-sync-etat div { display: flex; flex-direction: column; gap: 2px; } .ip-sync-etat small { color: #4a4e52; font-size: 12.5px; } .ip-sync-etat .ip-sync-err { color: #b42318; }
 #ip-verrou { position: fixed; inset: 0; z-index: 2147483000; background: #dfe4ea; display: grid; place-items: center; padding: 20px; padding-top: max(20px, env(safe-area-inset-top)); }
 #ip-verrou .ip-c { width: min(360px, 100%); background: #fff; border: 1px solid #dde1e6; border-radius: 18px; box-shadow: 0 1px 2px rgba(23,35,61,.08), 0 10px 24px -12px rgba(23,35,61,.28); padding: 22px 18px; text-align: center; }
 #ip-verrou img { height: 40px; }
@@ -130,6 +136,55 @@
     };
     return c;
   };
+  // ---------- Synchroniser avec le PC du bureau (même Wi-Fi) ----------
+  const quand = (t) => { if (!t) return ''; const d = new Date(t); return d.toLocaleDateString('fr-FR') + ' à ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); };
+  P.cardSynchroPC = function (el) {
+    const SP = G.SynchroPC; if (!SP) return null;
+    const c = P.card(el, 'Synchroniser avec le PC du bureau', 'iphone-sync-card');
+    const dessiner = () => {
+      const cfg = SP.config(), et = SP.etat(), att = (B.attenteLire ? B.attenteLire() : []).length;
+      if (!cfg) {
+        c.innerHTML = `<p class="help">${UI.lu('refresh-cw')} Quand l’iPhone est sur le même Wi-Fi que le PC, Suivi AD envoie tes modifications au PC et reprend celles du PC, tout seul, toutes les 20 secondes pendant que l’appli est ouverte. Rien ne passe par internet.</p>
+          <ol class="help ip-sync-ol"><li>Sur le PC : Paramètres › Réseau, « Autoriser l’accès par le navigateur » coché, et le certificat du PC installé sur cet iPhone.</li><li>Tape l’adresse du PC (celle sous le QR code, ex. 172.20.10.3) et ton compte Suivi AD du PC.</li></ol>
+          <div class="form-grid ip-sync-f">
+            <label>Adresse du PC<input name="adr" inputmode="url" autocapitalize="off" autocorrect="off" placeholder="172.20.10.3 ou nom-du-pc" value="${U.esc((SP.etat().adr) || '')}"></label>
+            <label>Nom d’utilisateur<input name="nom" autocapitalize="off" autocorrect="off" autocomplete="username"></label>
+            <label>Mot de passe<input name="mdp" type="password" autocomplete="current-password"></label>
+          </div>
+          <p class="help">À la première synchronisation, les données de cet iPhone sont remplacées par celles du PC. Ensuite, chaque modification faite ici part vers le PC.</p>
+          <div class="btn-row"><button class="btn primary" data-s="relier">${UI.lu('link')} Relier au PC et synchroniser</button></div>`;
+        c.querySelector('[data-s="relier"]').onclick = async (ev) => {
+          const v = (n) => c.querySelector(`[name=${n}]`).value;
+          const b = ev.currentTarget; b.disabled = true; b.textContent = 'Connexion au PC…';
+          try {
+            if (B.attenteEcrire) B.attenteEcrire([]);
+            if (!await UI.confirm('Relier cet iPhone au PC ?', 'Les données de cet iPhone vont être remplacées par celles du PC. Fais d’abord une sauvegarde si tu as saisi des choses ici que le PC n’a pas.')) return;
+            const ok = await SP.relier(v('adr'), v('nom'), v('mdp'));
+            if (ok) UI.toast('iPhone relié au PC', 'ok');
+          } catch (e) { UI.toast(e.message || String(e), 'err'); }
+          finally { if (b.isConnected) { b.disabled = false; } dessiner(); }
+        };
+        return;
+      }
+      const bon = et.ok && (!et.essai || et.ok >= et.essai);
+      c.innerHTML = `<div class="ip-sync-etat ${bon ? 'ok' : 'ko'}">${UI.lu(bon ? 'circle-check-big' : 'triangle-alert')}<div><b>${bon ? 'Synchronisé avec le PC' : (et.ok ? 'PC pas joignable pour le moment' : 'Pas encore synchronisé')}</b>
+          <small>${U.esc(cfg.adresse)} · ${U.esc(cfg.nom)}</small>
+          <small>${et.ok ? 'Dernière synchronisation le ' + quand(et.ok) : ''}${att ? ' · ' + att + ' modification(s) en attente d’envoi' : ''}</small>
+          ${!bon && et.erreur ? `<small class="ip-sync-err">${U.esc(et.erreur)}</small>` : ''}</div></div>
+        <div class="btn-row"><button class="btn primary" data-s="go">${UI.lu('refresh-cw')} Synchroniser maintenant</button><button class="btn" data-s="stop">${UI.lu('x')} Arrêter la synchronisation</button></div>
+        <p class="help">L’appli se synchronise toute seule quand elle est ouverte sur le même Wi-Fi que le PC. Hors du bureau, tu continues à travailler : tout part au PC au retour. Les pièces jointes restent sur le PC.</p>`;
+      c.querySelector('[data-s="go"]').onclick = async (ev) => { ev.currentTarget.disabled = true; await SP.tour(); dessiner(); };
+      c.querySelector('[data-s="stop"]').onclick = async () => {
+        const att2 = (B.attenteLire ? B.attenteLire() : []).length;
+        if (!await UI.confirm('Arrêter la synchronisation ?', att2 ? att2 + ' modification(s) faite(s) ici ne sont pas encore parties au PC : elles resteront seulement sur cet iPhone.' : 'Les données restent sur cet iPhone. Tu pourras relier l’iPhone au PC plus tard.')) return;
+        SP.arreter(); dessiner();
+      };
+    };
+    dessiner();
+    const maj = () => { if (!c.isConnected) { removeEventListener('iphone-sync', maj); return; } if (!c.contains(document.activeElement)) dessiner(); };
+    addEventListener('iphone-sync', maj);
+    return c;
+  };
   // ---------- Sauvegarde dans Fichiers (menu de partage de l’iPhone) et rappel ----------
   const SAUV = 'iphone_sauv_le';
   P.sauverDansFichiers = async function () {
@@ -167,7 +222,7 @@
     if (!f0) continue;
     P[page] = function (el) {
       const r = f0.apply(this, arguments);
-      try { if (!el.querySelector('.iphone-card')) { P.cardIphone(el); const nc = el.lastElementChild; const first = el.querySelector('.card'); if (first && nc && first !== nc) el.insertBefore(nc, first); } } catch (x) { console.warn('iPhone', x); }
+      try { if (!el.querySelector('.iphone-card')) { P.cardIphone(el); const nc = el.lastElementChild; const first = el.querySelector('.card'); if (first && nc && first !== nc) el.insertBefore(nc, first); const sc = P.cardSynchroPC(el); const scc = sc && sc.closest('.card'); if (scc && nc) nc.after(scc); } } catch (x) { console.warn('iPhone', x); }
       return r;
     };
   }
