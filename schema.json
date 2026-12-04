@@ -962,6 +962,13 @@
       "auteur": "TEXT",
       "cree_le": "TEXT",
       "ordre": "INTEGER"
+    },
+    "sync_a_confirmer": {
+      "appareil": "TEXT",
+      "table_nom": "TEXT",
+      "ligne_id": "INTEGER",
+      "resume": "TEXT",
+      "demande_le": "TEXT"
     }
   }
 }
