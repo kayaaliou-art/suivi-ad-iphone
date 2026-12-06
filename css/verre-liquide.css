@@ -39,4 +39,17 @@ html.fx-liquide #tel-nav button.on { background: linear-gradient(180deg, rgba(23
 html.fx-liquide #tel-fab { bottom: calc(96px + env(safe-area-inset-bottom)) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 12px 26px -10px rgba(220,29,36,.7) !important; }
 /* Le bouton « remonter » restait caché sous la barre du bas pleine : il ne doit pas transparaître à travers le verre. */
 html.fx-liquide.tel #hautpage { display: none !important; }
+/* Effet bulle sur les cartes (06/12 : « ressortir le verre arrondi, un peu comme une bulle légère »).
+   --vb = intensité 0 à 1 (Atelier du design › « Effet bulle »). Reflet en haut à gauche, liseré clair, ombre douce dessous. */
+html.fx-liquide { --vb: .6; }
+html.fx-liquide #main .kpi, html.fx-liquide #main .card, html.fx-liquide #main .tile, html.fx-liquide #main .ep-card, html.fx-liquide #main .rapides {
+  background: radial-gradient(130% 90% at 18% -10%, rgba(255,255,255,var(--vb)) 0%, rgba(255,255,255,0) 50%), linear-gradient(180deg, rgba(255,255,255,var(--vo)), rgba(255,255,255,var(--vo2))) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,calc(.6 + .4 * var(--vb))), inset 0 0 0 1.5px rgba(255,255,255,calc(.9 * var(--vb))), inset 0 14px 22px -16px rgba(255,255,255,var(--vb)), inset 0 -16px 24px -14px rgba(23,35,61,calc(.30 * var(--vb))), 0 0 0 1px rgba(23,35,61,.07), 0 2px 4px rgba(23,35,61,.08), 0 8px 18px -8px rgba(23,35,61,.26), 0 calc(14px + 10px * var(--vb)) 32px -14px rgba(23,35,61,calc(.30 + .14 * var(--vb))) !important;
+  border-radius: calc(var(--fx-rayon, 14px) + 6px * var(--vb)) !important; }
+/* Windows « Effets de transparence » coupés : verre opaque, lisible */
+@media (prefers-reduced-transparency: reduce) { html.fx-liquide { --vo: 1 !important; } html.fx-liquide * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } }
 @media print { html.fx-liquide * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } html.fx-liquide body { background: #fff !important; } }
+
+/* Contraste renforcé (réglage système) : bords visibles, verre opaque */
+@media (prefers-contrast: more) { html.fx-liquide { --vo: 1 !important; --vb: .2 !important; } html.fx-liquide #main .kpi, html.fx-liquide #main .card, html.fx-liquide #main .tile, html.fx-liquide #main .ep-card, html.fx-liquide #main .rapides, html.fx-liquide .modal-ov > .modal, html.fx-liquide #login .lg-card, html.fx-liquide #tel-nav { border: 1px solid rgba(21,25,30,.45) !important; } }
+@media (forced-colors: active) { html.fx-liquide * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } }
