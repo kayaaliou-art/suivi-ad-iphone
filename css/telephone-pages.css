@@ -335,7 +335,7 @@
 /* Résultats de la grande recherche : toujours dans l’écran du téléphone. */
 @media (max-width: 760px) { html.tel #top .search #qres.pal { left: 0 !important; right: 0 !important; width: auto !important; min-width: 0 !important; max-width: none !important; } }
 /* Pense-bête de l’accueil repliable sur PC (29/11). Sur téléphone il reste ouvert. */
-.bn-accueil .bn-plier { display: inline-flex; align-items: center; gap: 6px; }
+.bn-accueil .bn-plier { display: inline-flex; align-items: center; gap: 6px; } .bn-accueil .bn-plier[hidden] { display: none; }
 .bn-accueil .bn-chev { width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-135deg); margin-top: 3px; transition: transform .15s; }
 .bn-accueil.bn-plie .bn-chev { transform: rotate(45deg); margin-top: -3px; }
 html:not(.tel) .bn-accueil.bn-plie .bn-mini > :not(.bn-recente) { display: none !important; }
@@ -389,9 +389,16 @@ html:not(.tel) .rap-pb { display: none !important; }
   html.tel #appar { left: 10px !important; right: 10px !important; top: auto !important; bottom: calc(10px + env(safe-area-inset-bottom)) !important; width: auto !important; max-height: 78vh; overflow-y: auto; border-radius: 18px !important; }
   html.tel #appar .appar-o { grid-template-columns: 1fr 1fr; }
   /* Carte « Première fois ici ? » : texte lisible sur toute la largeur */
-  html.tel .visite-carte { left: 10px !important; right: 10px !important; transform: none !important; max-width: none !important; bottom: calc(78px + env(safe-area-inset-bottom)) !important; flex-wrap: wrap; row-gap: 8px; }
-  html.tel .visite-carte > div { flex: 1 1 160px; }
-  html.tel .visite-carte .btn.primary { flex: 1 1 auto; justify-content: center; }
+  html.tel .visite-carte { left: 10px !important; right: 10px !important; transform: none !important; max-width: none !important; bottom: calc(78px + env(safe-area-inset-bottom)) !important; gap: 10px; padding: 10px 6px 10px 14px; }
+  html.tel .visite-carte > div { flex: 1 1 0; min-width: 0; }
+  html.tel .visite-carte .btn.primary { flex: none; justify-content: center; }
+  html.tel .visite-carte .icon-btn { flex: none; width: 36px; }
+  /* Tous les documents : le nom du fichier en entier, la rubrique et la date dessous (24/12) */
+  html.tel .cl-i { flex-wrap: wrap; row-gap: 4px; }
+  html.tel .cl-t { flex: 1 1 calc(100% - 46px); }
+  html.tel .cl-t small { white-space: normal; overflow-wrap: anywhere; }
+  html.tel .cl-r { flex: 1 1 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-left: 42px; }
+  html.tel .cl-r i { margin: 0; }
   /* Bouton principal qui n’est pas une création (ex. « Imprimer » du rapport) : icône + premier mot */
   html.tel #main .page-head .head-btns > .btn.primary[data-court]:has(svg) { width: auto !important; padding: 0 12px 0 10px !important; gap: 6px !important; }
   html.tel #main .page-head .head-btns > .btn.primary[data-court]::after { content: attr(data-court); font-size: 13.5px; font-weight: 700; }
@@ -409,3 +416,16 @@ html:not(.tel) .rap-pb { display: none !important; }
   html.tel #main .as-card .as-t small { white-space: normal; }
   html.tel #main .as-card > .btn { grid-column: 1 / -1; width: 100%; justify-content: center; min-height: 44px; }
 }
+@media (max-width: 820px) {
+  /* v112 : coupons, entretien préventif et ACF restent dans l’écran */
+  html.tel #main .page > *, html.tel #main .page > div > .card { min-width: 0; max-width: 100%; }
+  html.tel #main .dot-2, html.tel #main .dot-2c { grid-template-columns: minmax(0, 1fr) !important; }
+  html.tel #main .card-b:has(> table.mini-t), html.tel #main .card-b:has(.dot2), html.tel #main .memo-screen { overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+  html.tel #main table.mini-t td { white-space: normal; }
+  html.tel #main .cmd-wrap { grid-template-columns: minmax(0, 1fr) !important; }
+  html.tel #main table.mini-t:has(.btn) tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: center; }
+  html.tel #main table.mini-t:has(.btn) td { border: 0; padding: 0; text-align: left; } html.tel #main table.mini-t:has(.btn) td:first-child { grid-column: 1 / -1; }
+  html.tel #main div:has(> #acfimp) { flex-wrap: wrap; } html.tel #main div:has(> #acfimp) > div { flex: 1 1 calc(100% - 60px); min-width: 0; } html.tel #main div:has(> #acfimp) > #acfimp { flex: 1 1 100%; justify-content: center; }
+  html.tel #main #acfimp { white-space: normal; max-width: 100%; height: auto; }
+}
+@media (max-width: 820px) { html.tel body #main .kpis:not(.tel-grille) > .kpi.kpi .kpi-v { font-size: clamp(16px, 4.6vw, 20px) !important; white-space: nowrap; } }
