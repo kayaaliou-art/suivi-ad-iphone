@@ -144,9 +144,15 @@ html.g-boutons :is(#main, .modal-ov) .mini { min-height: 30px !important; paddin
 /* Onglets : une pastille */
 html.g-boutons #main .tabs { display: flex !important; flex-wrap: wrap; width: fit-content !important; max-width: 100% !important; gap: 3px !important; padding: 4px !important; border: 0 !important; border-radius: 23px !important; background: rgba(228,236,240,.94) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 1px 3px rgba(20,45,55,.12) !important; }
 html.g-boutons #main .tabs.barre-fixe { z-index: 20; }
-html.g-boutons #main > .gt-voile { position: sticky !important; top: 0 !important; display: block !important; height: 0 !important; z-index: 28 !important; pointer-events: none; }
-html.g-boutons #main > .gt-voile::before { content: ''; position: absolute; left: var(--gvg, 0); right: var(--gvd, 0); top: -4px; height: var(--gv, 0); opacity: 0; transition: opacity .16s; background: linear-gradient(180deg, rgba(226,234,238,.78), rgba(226,234,238,.6)); -webkit-backdrop-filter: blur(16px) saturate(1.1); backdrop-filter: blur(16px) saturate(1.1); -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 18px), transparent); }
-html.g-boutons #main > .gt-voile.on::before { opacity: 1; }
+html:is(.g-boutons, .g-fond) #main > .gt-voile { position: sticky !important; top: 0 !important; display: block !important; height: 0 !important; z-index: 28 !important; pointer-events: none; }
+html:is(.g-boutons, .g-fond) #main > .gt-voile::before { content: ''; position: absolute; left: var(--gvg, 0); right: var(--gvd, 0); top: calc(var(--gvh, 0px) - 4px); height: calc(var(--gv, 0px) + 4px); opacity: 0; transition: opacity .16s; background: linear-gradient(180deg, rgba(226,234,238,.92), rgba(226,234,238,.84)); -webkit-backdrop-filter: blur(16px) saturate(1.1); backdrop-filter: blur(16px) saturate(1.1); -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 18px), transparent); }
+html:is(.g-boutons, .g-fond) #main > .gt-voile.on::before { opacity: 1; }
+/* un clic sur le voile ne touche pas ce qui est caché dessous */
+html:is(.g-boutons, .g-fond) #main > .gt-voile.on::after { content: ''; position: absolute; left: var(--gvg, 0); right: var(--gvd, 0); top: calc(var(--gvh, 0px) - 4px); height: calc(var(--gv, 16px) - 12px); pointer-events: auto; }
+/* l’en-tête resté en haut est posé sur le voile, sans son aplat gris */
+html:is(.g-boutons, .g-fond):not(.fond-sombre) #main :is(.page-head.ph-fixe.colle, .acc-fixe.colle) { background: none !important; box-shadow: none !important; border-bottom-color: transparent !important; }
+html:is(.g-boutons, .g-fond) #main .page-head.colle ~ .barre-fixe::before { display: none !important; }
+html.g-fond:not(.g-boutons, .fond-sombre) #main .barre-fixe:not(.card) { background: none !important; }
 html.g-boutons #main .tabs .tab { min-height: 37px !important; margin: 0 !important; padding: 0 16px !important; display: inline-flex; align-items: center; gap: 8px !important; border: 0 !important; border-radius: 19px !important; background: none !important; box-shadow: none !important; color: #46555e !important; font: 600 15px/1.2 var(--gtx) !important; }
 html.g-boutons #main .tabs .tab::before, html.g-boutons #main .tabs .tab::after { display: none !important; }
 html.g-boutons #main .tabs .tab:hover { color: var(--gk) !important; background: rgba(255,255,255,.55) !important; }
@@ -378,7 +384,7 @@ html.g-boutons #main .linkbtn { display: inline-flex !important; align-items: ce
 /* ---------- Fenêtres, fiches et formulaires ---------- */
 html.goutte .modal-ov.fiche-cote { background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 html.g-haut body.a-fiche #main { padding-right: calc(var(--fc-l, 560px) + 26px) !important; }
-html.g-fenetres .modal-ov:not(.fiche-cote) { background: rgba(24,50,60,.38) !important; -webkit-backdrop-filter: blur(5px) !important; backdrop-filter: blur(5px) !important; }
+html.g-fenetres .modal-ov:not(.fiche-cote, .ad-ov) { background: rgba(24,50,60,.38) !important; -webkit-backdrop-filter: blur(5px) !important; backdrop-filter: blur(5px) !important; }
 html.g-fenetres .modal-ov > .modal { border: 0 !important; border-radius: 30px !important; background: linear-gradient(180deg, #fff, #f3f8fa) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: 0 0 0 1px rgba(23,60,72,.10), 0 46px 90px -30px rgba(10,38,48,.62) !important; overflow: hidden !important; }
 html.g-fenetres .modal-ov.fiche-cote { padding: 2px 16px 16px 0 !important; } html.g-fenetres .modal-ov.fiche-cote > .modal { border-radius: 28px !important; box-shadow: 0 0 0 1px rgba(23,60,72,.12), 0 26px 50px -22px rgba(10,38,48,.6) !important; }
 html.g-fenetres .modal-ov > .modal::before, html.g-fenetres .modal-ov > .modal::after { display: none !important; }
