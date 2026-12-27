@@ -297,4 +297,15 @@ html.g-gouttes:not(.g-cartes) #main .kpi > .kpi-ic svg { transform: rotate(-45de
 html.fx-nuit.pl-net #main :is(.kpi, .card, .tile, .ep-card, .rapides, .bn-carte), html.fx-nuit.pl-net .modal-ov > .modal { box-shadow: inset 0 0 0 1px rgba(26,33,38,.13), 0 12px 24px -14px rgba(255,255,255,.95) !important; }
 /* ---------- Mode sombre : l’en-tête des tableaux reste sombre (les couleurs sont retournées, on part donc du clair) ---------- */
 html.fx-nuit.pl-net #main table:is(.grid, .evlist) thead th, html.fx-nuit.pl-net #main table.grid thead th.act { background: #cfd5dc !important; color: #15191e !important; } html.fx-nuit.pl-net #main table.grid thead th :is(svg, i, button) { color: #15191e !important; }
+
+/* ---------- Visibilité des lignes des tableaux (Paramètres › Design) : --trait vient de 80-v81 ---------- */
+html.fx-traits :is(#main, .modal-ov) table:is(.grid:not(.tel-cartes), .evlist, .mini-t, .pivot, .t, .ep-table, .dp-t) tbody tr > td { border-bottom-color: var(--trait) !important; border-right-color: var(--trait) !important; }
+html.fx-traits-0 :is(#main, .modal-ov) table:is(.grid:not(.tel-cartes), .evlist, .mini-t, .pivot, .t, .ep-table, .dp-t) tbody tr > td { border-right-width: 0 !important; border-left-width: 0 !important; }
+
+/* ---------- Ligne protégée : un clic ouvre la fiche, en lecture ---------- */
+#main table.grid tbody tr.acc-prot > td:not(.act, .sel-td) { cursor: pointer !important; }
+.modal-ov .acc-verrou { display: flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 8px 10px !important; } .modal-ov .acc-verrou[hidden] { display: none !important; } .modal-ov .acc-verrou > span { flex: 1 1 200px !important; }
+.modal-ov .modal :is(#_, input, select, textarea)[data-verrou] { background: #eceff2 !important; color: #3d4248 !important; -webkit-text-fill-color: #3d4248 !important; opacity: 1 !important; cursor: default !important; resize: none !important; } .modal-ov .modal :is(#_, input, textarea)[data-verrou]::placeholder { color: transparent !important; -webkit-text-fill-color: transparent !important; }
+.modal-ov .modal .modal-f .btn[data-verrou][hidden] { display: none !important; }
+.modal-ov .pj-verrou :is([data-joindre], .pj-aj-t, [data-pjr], [data-rm], .pj-drop, .chipbtn) { display: none !important; }
 }}
