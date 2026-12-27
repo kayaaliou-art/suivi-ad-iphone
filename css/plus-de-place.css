@@ -85,7 +85,7 @@ html.pl-ess #main :is(.ui-carte .ui-dl, .enc-co .enc-i).ui-2 { display: grid !im
 html.pl-ess body.a-fiche #main :is(.ui-carte .ui-dl, .enc-co .enc-i).ui-2 { display: flex !important; gap: 3px 14px !important; } html.pl-ess body.a-fiche #main :is(.ui-carte .ui-dl, .enc-co .enc-i).ui-2 > div { min-width: calc(50% - 7px) !important; } html.pl-ess body.a-fiche #main :is(.ui-carte .ui-dl, .enc-co .enc-i).ui-2 dd { min-width: 0 !important; white-space: normal !important; }
 html.pl-ess #main :is(.ui-carte .ui-dl, .enc-co .enc-i) dt { flex: none !important; max-width: 68% !important; font-size: 12px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 html.pl-ess #main :is(.ui-carte .ui-dl, .enc-co .enc-i) dd { flex: 1 1 auto !important; min-width: 0 !important; margin: 0 !important; font-weight: 600 !important; text-align: left !important; }
-html.pl-ess #main :is(.ui-carte .act-m, .ep-card .act-e) { align-self: flex-start !important; flex: none !important; width: 28px !important; min-width: 28px !important; min-height: 28px !important; height: 28px !important; margin: -3px -5px 0 0 !important; padding: 0 !important; justify-content: center !important; border: 0 !important; border-radius: 50% !important; background: transparent !important; color: #5c6975 !important; box-shadow: none !important; } html.pl-ess #main :is(.ui-carte .act-m, .ep-card .act-e):hover { background: #eef1f4 !important; color: #15191e !important; }
+html.pl-ess #main :is(.ui-carte :is(.act-m, .ui-voir), .ep-card .act-e) { align-self: flex-start !important; flex: none !important; width: 28px !important; min-width: 28px !important; min-height: 28px !important; height: 28px !important; margin: -3px -5px 0 0 !important; padding: 0 !important; justify-content: center !important; border: 0 !important; border-radius: 50% !important; background: transparent !important; color: #5c6975 !important; box-shadow: none !important; } html.pl-ess #main :is(.ui-carte :is(.act-m, .ui-voir), .ep-card .act-e):hover { background: #eef1f4 !important; color: #15191e !important; }
 html.pl-ess #main .ui-carte footer { margin-top: auto !important; padding-top: 0 !important; border-top: 0 !important; }
 html.pl-ess #main .ui-carte footer .ui-plus { display: none !important; }
 html.pl-ess #main .ui-carte.ep-card footer .ep-b[data-px] { background: #fff !important; color: #15191e !important; box-shadow: inset 0 0 0 1px rgba(23,35,61,.14) !important; }
@@ -113,7 +113,7 @@ html.pl-ess #main .enc-card .ep-nom small, html.pl-ess #main .ui-carte .ep-nom s
 /* ---------- Téléphone : cartes courtes, boutons assez grands pour le doigt, menus qui montent du bas de l’écran ---------- */
 html.tel.pl-ess #main :is(.ui-carte, .enc-co, .ep-co) { gap: 9px !important; padding-bottom: 12px !important; }
 html.tel.pl-ess #main :is(.ui-carte .ui-dl, .enc-co .enc-i) { gap: 5px 12px !important; } html.tel.pl-ess #main :is(.ui-carte .ui-dl, .enc-co .enc-i) dt { font-size: 13px !important; } html.tel.pl-ess #main :is(.ui-carte .ui-dl, .enc-co .enc-i) dd { font-size: 14.5px !important; }
-html.tel.pl-ess #main :is(.ui-carte .act-m, .ep-card .act-e) { width: 40px !important; min-width: 40px !important; height: 36px !important; min-height: 36px !important; margin: -7px -8px -4px 0 !important; } html.tel.pl-ess #main :is(.ui-carte .act-m, .ep-card .act-e) svg { width: 20px !important; height: 20px !important; }
+html.tel.pl-ess #main :is(.ui-carte :is(.act-m, .ui-voir), .ep-card .act-e) { width: 40px !important; min-width: 40px !important; height: 36px !important; min-height: 36px !important; margin: -7px -8px -4px 0 !important; } html.tel.pl-ess #main :is(.ui-carte :is(.act-m, .ui-voir), .ep-card .act-e) svg { width: 20px !important; height: 20px !important; }
 html.tel.pl-ess #main .ui-carte footer { flex-direction: row !important; justify-content: flex-end !important; } html.tel.pl-ess #main :is(.ui-carte footer .ep-b[data-px], .enc-co .enc-bas > .ep-b) { flex: none !important; width: auto !important; height: 40px !important; padding: 0 16px !important; font-size: 14.5px !important; }
 html.tel.pl-ess #main .enc-co .enc-ink { height: 30px !important; padding: 0 9px !important; font-size: 13px !important; }
 /* Tableaux en cartes : le titre, « ⋯ » en haut à droite, les informations côte à côte */
@@ -188,7 +188,7 @@ html.tel body #main .ap-adr b { font-size: clamp(13px, 4.6vw, 22px) !important; 
 html.tel body #main table.grid.tel-cartes.tel-cartes tbody tr[data-id]:not([hidden]) > td.tel-titre.tel-vide[data-tel-manque] { display: block !important; }
 html.tel body #main table.grid.tel-cartes td[data-tel-manque]::before { content: attr(data-tel-manque) !important; display: inline !important; color: #6a7580 !important; font: inherit !important; font-style: italic !important; text-transform: none !important; letter-spacing: 0 !important; }
 /* Pendant qu’on coche : cartes courtes, sans leurs boutons */
-html.tel.tel.tel body #main .sel-on table.grid.tel-cartes.tel-cartes tbody tr[data-id][data-id] > td.act, html.tel body #main .sel-on .ui-carte > footer, html.tel body #main .sel-on .ui-carte .act-m { display: none !important; }
+html.tel.tel.tel body #main .sel-on table.grid.tel-cartes.tel-cartes tbody tr[data-id][data-id] > td.act, html.tel body #main .sel-on .ui-carte > footer, html.tel body #main .sel-on .ui-carte :is(.act-m, .ui-voir) { display: none !important; }
 html.tel body #main .sel-on table.grid.tel-cartes tbody tr[data-id].sel { outline: 2px solid #dc1d24 !important; outline-offset: -2px !important; }
 /* Lignes cochées : le nombre et « Terminer » sur la première ligne, les actions deux par deux */
 html.tel body #main .sel-bar { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; padding: 10px !important; align-items: center; }
@@ -297,7 +297,4 @@ html.g-gouttes:not(.g-cartes) #main .kpi > .kpi-ic svg { transform: rotate(-45de
 html.fx-nuit.pl-net #main :is(.kpi, .card, .tile, .ep-card, .rapides, .bn-carte), html.fx-nuit.pl-net .modal-ov > .modal { box-shadow: inset 0 0 0 1px rgba(26,33,38,.13), 0 12px 24px -14px rgba(255,255,255,.95) !important; }
 /* ---------- Mode sombre : l’en-tête des tableaux reste sombre (les couleurs sont retournées, on part donc du clair) ---------- */
 html.fx-nuit.pl-net #main table:is(.grid, .evlist) thead th, html.fx-nuit.pl-net #main table.grid thead th.act { background: #cfd5dc !important; color: #15191e !important; } html.fx-nuit.pl-net #main table.grid thead th :is(svg, i, button) { color: #15191e !important; }
-
-/* ---------- Écran bas : le logo sur une ligne, pour que le nom de la société se lise ---------- */
-@media (max-height: 900px) { html.pl-tete:not(.side-mini, .tel) #side .brand-logo img { content: url("../img/logo-barre.png") !important; } }
 }}

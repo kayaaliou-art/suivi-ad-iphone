@@ -1542,7 +1542,7 @@ html.side-mini #nav .nav-items:not([hidden]) { margin-left: 0; padding-left: 0; 
 .pk-fit table.grid .mini.ic { padding: 4px 6px; }
 /* Accueil : urgences réduites en barre, à côté du pense-bête */
 .card.urg-shut { align-self: flex-start; }
-.urg-plus td { text-align: center; padding: 6px; }
+.more:has(> .urg-plus:not([hidden])) > a { display: none; } .urg-plus { display: inline-flex; align-items: center; gap: 6px; } .urg-plus[hidden] { display: none !important; }
 .et.et-f.on { background: #4a5160; border-color: #4a5160; color: #fff; }
 .bc-org { margin-bottom: 4px; }
 /* Coupons : onglet Commande et choix du nouveau mois */

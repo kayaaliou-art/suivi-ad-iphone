@@ -283,9 +283,7 @@
   html.tel #main .acc-hero .ah-k:active, html.tel #main .kpis > .kpi.link:active, html.tel #main .section.tiles .tile:active, html.tel #main .ep-card:active, html.tel #main .bn-carte:active { transform: scale(.98); }
   /* Urgences de l’accueil : la liste reste repliée (2 lignes + « Voir les urgences ») */
   html.tel #main .page-accueil .card.grow2 table.evlist tr[hidden] { display: none !important; }
-  html.tel #main .page-accueil .card.grow2 table.evlist tr.urg-plus { display: block; border: 0; background: none; padding: 2px 0 0; margin: 0; }
-  html.tel #main .page-accueil .card.grow2 table.evlist tr.urg-plus td { text-align: center; }
-  html.tel #main .page-accueil .card.grow2 table.evlist tr.urg-plus .linkbtn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; background: #f1f3f5; color: #15191e; text-decoration: none; font-weight: 600; font-size: 13.5px; }
+  html.tel #main .page-accueil .card.grow2 .urg-plus { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; background: #f1f3f5; color: #15191e; text-decoration: none; font-weight: 600; font-size: 13.5px; }
   /* l’utilisateur (29/11) : sous le nom de la page, plus de phrase d'aide ; la recherche vient juste après.
      Accueil : sans la carte « Priorité absolue ». */
   html.tel #main .page-head .sub { display: none !important; }
