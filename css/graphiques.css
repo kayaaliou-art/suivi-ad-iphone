@@ -1,0 +1,23 @@
+/* v118 (25/12) : petits graphiques et cadre des graphiques. Valable à l’écran et sur papier. */
+.g-vide { margin: 4px 0 8px; padding: 18px 12px; border: 1px dashed #cfd5db; border-radius: 12px; text-align: center; color: #5c6975; font-size: 13px; }
+/* Le graphique d’une carte étirée par sa voisine prend toute la hauteur */
+@media screen { html.g-dc #main .card:has(> .card-b > .chart-box:only-child) { display: flex; flex-direction: column; } html.g-dc #main .card > .card-b:has(> .chart-box:only-child) { flex: 1; display: flex; flex-direction: column; } html.g-dc #main .card > .card-b > .chart-box:only-child { flex: 1; min-height: 220px; } }
+
+@media screen { html:not(.theme-dark) #main table td.z0 { color: #6b7580 !important; font-weight: 400 !important; } html.theme-dark #main table td.z0 { color: #98a1ab !important; font-weight: 400 !important; } }
+
+.hp-b { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; }
+.hp-c { font: inherit; font-size: 13px; padding: 5px 12px; border: 1px solid #dde2e7; border-radius: 999px; background: #fff; color: #1c2530; cursor: pointer; } .hp-c b { margin-left: 3px; color: #5c6975; font-size: 12px; }
+.hp-c.on { background: #1d2126; border-color: #1d2126; color: #fff; } .hp-c.on b { color: #d8dde2; }
+.hp-d { margin-left: auto; color: #5c6975; font-size: 12.5px; }
+.hp-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 10px; }
+.hp-t { --c: #7b8794; all: unset; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; padding: 8px 11px 7px; border: 1px solid #e0e5ea; border-radius: 12px; background: #fff; cursor: pointer; }
+.hp-t.haut { --c: #00809a; } .hp-t.bas { --c: #c4232a; }
+.hp-t:hover { border-color: var(--c); } .hp-t:focus-visible { outline: 2px solid #1d2126; outline-offset: 2px; } .hp-t.on { border-color: #1d2126; box-shadow: inset 0 0 0 1px #1d2126; }
+.hp-n { font-size: 12.5px; font-weight: 600; color: #3a4250; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hp-v { display: flex; align-items: baseline; gap: 8px; } .hp-v b { font-size: 19px; line-height: 1.2; color: #15191e; font-variant-numeric: tabular-nums; } .hp-v i { font-style: normal; font-size: 12px; font-weight: 600; color: color-mix(in srgb, var(--c) 82%, #1c2530); }
+.hp-t svg { display: block; width: 100%; height: 42px; }
+.hp-l { fill: none; stroke: var(--c); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; } .hp-a { fill: var(--c); opacity: .13; } .hp-l0 { fill: none; stroke: #e0e5ea; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.hp-p { fill: none; stroke: var(--c); stroke-width: 6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hp-plus { font: inherit; font-size: 13px; font-weight: 600; margin: 10px auto 0; display: block; padding: 6px 14px; border: 1px solid #dde2e7; border-radius: 999px; background: #fff; color: #1c2530; cursor: pointer; } .hp-plus:hover { background: #f1f3f6; }
+html.theme-dark :is(.hp-t, .hp-c, .hp-plus) { background: #23282f; border-color: #3a414a; color: #e8e9ea; } html.theme-dark .hp-v b { color: #fff; } html.theme-dark .hp-n { color: #c9ced4; }
+#printzone .hp-b, #printzone .hp-plus { display: none; } #printzone .hp-g { grid-template-columns: repeat(4, 1fr); gap: 6px; } #printzone .hp-t { break-inside: avoid; padding: 5px 7px; } #printzone .hp-t svg { height: 30px; } #printzone .hp-n { font-size: 9px; } #printzone .hp-v b { font-size: 13px; } #printzone .hp-v i { font-size: 9px; }

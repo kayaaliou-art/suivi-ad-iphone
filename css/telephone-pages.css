@@ -15,6 +15,10 @@
   html.tel .page-head h1 { font-size: var(--tel-h1) !important; }
   html.tel .page-head .sub { font-size: clamp(13.5px, 3.7vw, 15.5px) !important; }
   html.tel #main .kpis:not(.tel-grille) > .kpi { --kw: calc((100vw - 2 * var(--tel-g) - 16px) / 3); }
+  /* Plus de 3 cartes : le bord de la 4e se voit, on sait qu’il y a une suite. Quatre petites cartes dans un bloc : deux par ligne */
+  html.tel #main .kpis:not(.tel-grille):has(> .kpi:nth-child(4)) > .kpi { --kw: calc((100vw - 2 * var(--tel-g) - 24px) / 3.28); }
+  html.tel #main .kpis.small:has(> .kpi:nth-child(4):last-child) { display: grid !important; grid-template-columns: 1fr 1fr !important; overflow: visible !important; }
+  html.tel #main .kpis.small:has(> .kpi:nth-child(4):last-child) > .kpi { --kw: auto; }
   html.tel #main .kpis:not(.tel-grille) > .kpi .kpi-v { font-size: clamp(22px, 6.6vw, 30px) !important; }
   html.tel #main .kpis:not(.tel-grille) > .kpi .kpi-l { font-size: clamp(12px, 3.35vw, 14px) !important; }
 
@@ -26,11 +30,11 @@
   }
 
   /* Aide sous un bloc : deux lignes, un toucher l’ouvre */
-  html.tel #main .page > p.help { font-size: var(--tel-fs) !important; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0 2px 10px !important; cursor: pointer; }
-  html.tel #main .page > p.help.tel-ouvert { -webkit-line-clamp: unset; display: block; }
+  html.tel #main .page:not(.page-parametres) p.help { font-size: var(--tel-fs) !important; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0 2px 10px !important; cursor: pointer; }
+  html.tel #main .page:not(.page-parametres) p.help.tel-ouvert { -webkit-line-clamp: unset; display: block; }
 
   /* ---- Onglets : jusqu’à 3, ils se partagent la largeur et passent sur 2 lignes si besoin ---- */
-  html.tel #main .section.tabs:not(:has(> .tab:nth-of-type(4))) > .tab:not(.tab-pin) { flex: 1 1 0 !important; min-width: 0; white-space: normal !important; text-align: center; line-height: 1.15; padding: 4px 8px !important; font-size: clamp(13px, 3.6vw, 15px) !important; }
+  html.tel #main .section.tabs:not(:has(> .tab:nth-of-type(4))) > .tab:not(.tab-pin) { flex: 1 0 auto !important; white-space: nowrap !important; text-align: center; line-height: 1.15; padding: 4px 8px !important; font-size: clamp(13px, 3.6vw, 15px) !important; }
 
   /* ---- Filtres en boutons (Afficher, Prestations…) : une ligne qui glisse ---- */
   html.tel #main .section.etudes { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto; gap: 6px !important; align-items: center; padding-top: 2px !important; padding-bottom: 6px !important; margin-bottom: 8px !important; background: none !important; border: 0 !important; box-shadow: none !important; scrollbar-width: none; }
@@ -106,7 +110,16 @@
   html.tel #main .rap-hd { flex-wrap: wrap; } html.tel #main .rap-hd > * { min-width: 0; max-width: 100%; }
   html.tel #main .hc-row { grid-template-columns: minmax(0, 1fr) !important; } html.tel #main .hc-row > * { min-width: 0 !important; max-width: 100%; }
   html.tel #main .card-b:has(> table.evlist), html.tel #main .ac-scroll { overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
-  html.tel #main .ag-dh b { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Semaine de l’agenda : une frise de 7 jours, puis les rendez-vous de la semaine en pleine largeur */
+  html.tel #main .ag-grid { gap: 6px 4px !important; }
+  html.tel #main .ag-day { display: contents !important; }
+  html.tel #main .ag-day > .ag-dh { grid-row: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 0 4px; border-radius: 10px; background: #f3f5f8; color: #15191e; font-size: 17px; font-weight: 700; line-height: 1.15; text-align: center; }
+  html.tel #main .ag-day.we > .ag-dh { background: #e9edf1; color: #5c6975; }
+  html.tel #main .ag-day.today > .ag-dh { background: #1d2126; color: #fff; }
+  html.tel #main .ag-dh b, html.tel #main .ag-dh .ag-m { display: none; } html.tel #main .ag-dh b.ag-jc { display: block; font-size: 12px; font-weight: 600; color: inherit; text-transform: capitalize; }
+  html.tel #main .ag-day > .ag-add { grid-row: 2; margin: 0; min-height: 36px !important; height: 36px !important; padding: 0 !important; border-radius: 10px; }
+  html.tel #main .ag-day > .ag-ev { grid-column: 1 / -1; display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 0 8px; align-items: baseline; padding: 9px 11px; border-radius: 10px; font-size: 14.5px; }
+  html.tel #main .ag-ev .ag-ej { display: inline; font-weight: 700; text-transform: capitalize; } html.tel #main .ag-ev small { grid-column: 3; font-size: 13px; }
   html.tel .bn-filtres { flex-wrap: nowrap !important; } html.tel .bn-filtres > * { min-width: 0; }
   html.tel .bn-puces { margin: 0 calc(-1 * var(--tel-g)) !important; padding: 0 calc(var(--tel-g) + 18px) 2px var(--tel-g) !important; -webkit-mask-image: var(--tel-fondu) !important; mask-image: var(--tel-fondu) !important; }
   html.tel .bn-grille, html.tel .bn-mini { grid-template-columns: minmax(0, 1fr) !important; }
@@ -224,20 +237,20 @@
   html.tel #main .section.tiles .tile .t-v { order: 1; font-size: clamp(14.5px, 4.3vw, 19px) !important; line-height: 1.1 !important; margin: 0 !important; white-space: nowrap; }
   /* Liste des urgences de l’accueil : chaque ligne devient une petite carte (quoi en gras, puis date, sujet, délai) */
   html.tel #main .page-accueil .card.grow2 .urg-h { font-size: 14.5px !important; line-height: 1.3 !important; padding: 10px 12px !important; }
-  html.tel #main .page-accueil .card.grow2 .card-b:has(> table.evlist) { overflow: visible !important; padding: 8px !important; }
-  html.tel #main .page-accueil .card.grow2 table.evlist, html.tel #main .page-accueil .card.grow2 table.evlist tbody { display: block; width: 100% !important; min-width: 0 !important; }
-  html.tel #main .page-accueil .card.grow2 table.evlist thead { display: none; }
-  html.tel #main .page-accueil .card.grow2 table.evlist tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 8px; align-items: baseline; padding: 8px 10px 8px 12px; margin: 0 0 6px; border-radius: 10px; background: #fff; border: 1px solid #e6e9ed; border-left: 4px solid #e08a1e; box-shadow: none !important; }
-  html.tel #main .page-accueil .card.grow2 table.evlist td { display: block; padding: 0 !important; border: 0 !important; background: none !important; white-space: normal !important; font-size: 12.5px; min-width: 0; }
-  html.tel #main .page-accueil .card.grow2 table.evlist td:nth-child(2) { grid-column: 1 / -1; grid-row: 1; font-size: 14px; font-weight: 600; line-height: 1.3; }
-  html.tel #main .page-accueil .card.grow2 table.evlist td:nth-child(3) { color: #5c6975; overflow: hidden; text-overflow: ellipsis; white-space: nowrap !important; }
-  html.tel #main .page-accueil .card.grow2 table.evlist td:nth-child(4) { text-align: right; font-weight: 700; white-space: nowrap !important; }
-  html.tel #main .page-accueil .card.grow2 table.evlist td:nth-child(n+5) { grid-column: 1 / -1; }
-  html.tel #main .page-accueil .card.grow2 table.evlist tr.prio, html.tel #main .page-accueil .card.grow2 table.evlist tr:has(.tone-red) { border-left-color: #d92d20; }
-  html.tel #main .page-accueil .card.grow2 table.evlist td:first-child { box-shadow: none !important; border-left: 0 !important; }
-  html.tel #main .page-accueil .card.grow2 table.evlist td:has(> .chip:only-child) { display: none; }
-  html.tel #main .page-accueil .card.grow2 table.evlist td.done-c:empty { display: none; }
-  html.tel #main .page-accueil .card.grow2 table.evlist td .btn, html.tel #main .page-accueil .card.grow2 table.evlist td button { height: 32px; min-height: 32px; padding: 0 10px; font-size: 12.5px; white-space: nowrap; margin-top: 4px; }
+  html.tel #main :is(.page-accueil .card.grow2, .page-urgences .card) .card-b:has(> table.evlist) { overflow: visible !important; padding: 8px !important; }
+  html.tel #main :is(.page-accueil .card.grow2, .page-urgences .card) table.evlist, html.tel #main :is(.page-accueil .card.grow2, .page-urgences .card) table.evlist tbody { display: block; width: 100% !important; min-width: 0 !important; }
+  html.tel #main :is(.page-accueil .card.grow2, .page-urgences .card) table.evlist thead { display: none; }
+  html.tel #main :is(.page-accueil .card.grow2, .page-urgences .card) table.evlist tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 8px; align-items: baseline; padding: 8px 10px 8px 12px; margin: 0 0 6px; border-radius: 10px; background: #fff; border: 1px solid #e6e9ed; border-left: 4px solid #e08a1e; box-shadow: none !important; }
+  html.tel #main :is(.page-accueil .card.grow2, .page-urgences .card) table.evlist td { display: block; padding: 0 !important; border: 0 !important; background: none !important; white-space: normal !important; font-size: 12.5px; min-width: 0; }
+  html.tel #main :is(.page-accueil .card.grow2, .page-urgences .card) table.evlist td:nth-child(2) { grid-column: 1 / -1; grid-row: 1; font-size: 14px; font-weight: 600; line-height: 1.3; }
+  html.tel #main :is(.page-accueil .card.grow2, .page-urgences .card) table.evlist td:nth-child(3) { color: #5c6975; overflow: hidden; text-overflow: ellipsis; white-space: nowrap !important; }
+  html.tel #main :is(.page-accueil .card.grow2, .page-urgences .card) table.evlist td:nth-child(4) { text-align: right; font-weight: 700; white-space: nowrap !important; }
+  html.tel #main :is(.page-accueil .card.grow2, .page-urgences .card) table.evlist td:nth-child(n+5) { grid-column: 1 / -1; }
+  html.tel #main :is(.page-accueil .card.grow2, .page-urgences .card) table.evlist tr.prio, html.tel #main :is(.page-accueil .card.grow2, .page-urgences .card) table.evlist tr:has(.tone-red) { border-left-color: #d92d20; }
+  html.tel #main :is(.page-accueil .card.grow2, .page-urgences .card) table.evlist td:first-child { box-shadow: none !important; border-left: 0 !important; }
+  html.tel #main :is(.page-accueil .card.grow2, .page-urgences .card) table.evlist td:has(> .chip:only-child) { display: none; }
+  html.tel #main :is(.page-accueil .card.grow2, .page-urgences .card) table.evlist td.done-c:empty { display: none; }
+  html.tel #main :is(.page-accueil .card.grow2, .page-urgences .card) table.evlist td .btn, html.tel #main :is(.page-accueil .card.grow2, .page-urgences .card) table.evlist td button { height: 32px; min-height: 32px; padding: 0 10px; font-size: 12.5px; white-space: nowrap; margin-top: 4px; }
   html.tel #main .page-accueil h2.urg-h { font-size: 14.5px !important; line-height: 1.3 !important; margin: 0 !important; width: auto !important; gap: 8px; }
   html.tel #main .page-accueil h2.urg-h > button, html.tel #main .page-accueil h2.urg-h > .btn { flex: none; height: 34px; min-height: 34px; padding: 0 10px; }
   html.tel #main .kpis.kpis-6 > .kpi .kpi-l { overflow-wrap: anywhere; }
@@ -401,6 +414,7 @@ html:not(.tel) .rap-pb { display: none !important; }
   html.tel .cl-r i { margin: 0; }
   /* Bouton principal qui n’est pas une création (ex. « Imprimer » du rapport) : icône + premier mot */
   html.tel #main .page-head .head-btns > .btn.primary[data-court]:has(svg) { width: auto !important; padding: 0 12px 0 10px !important; gap: 6px !important; }
+  html.tel #main .page-head .head-btns > .btn.primary[data-court]:not(:has(svg)) { font-size: 0 !important; padding: 0 14px !important; } /* seul le mot court se lit */
   html.tel #main .page-head .head-btns > .btn.primary[data-court]::after { content: attr(data-court); font-size: 13.5px; font-weight: 700; }
   /* Boutons des pages rangés : deux par ligne, même hauteur, nom centré ; un bouton seul prend toute la ligne */
   html.tel #main :is(.toolbar, .btn-row, .rs-acts, .rs-h-b, .ap-act):has(> .btn.tel-bt) { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; align-items: stretch !important; }

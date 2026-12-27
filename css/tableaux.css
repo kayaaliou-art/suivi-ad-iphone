@@ -1,0 +1,65 @@
+/* v119 (25/12) : filtre par colonne, saisie gardée, lignes cochées, collage depuis Excel (118-v119-tableaux.js). */
+
+/* ---------- Entonnoir dans l’en-tête : il se pose sur le titre au survol, la largeur de la colonne ne bouge pas ---------- */
+#main table.grid > thead th > .cf-b { position: absolute; right: 3px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 24px; height: 24px; padding: 0; margin: 0; border: 0; border-radius: 7px; background: #3a4047; color: #fff; cursor: pointer; opacity: 0; box-shadow: -8px 0 8px -2px #2b2f33; }
+#main table.grid > thead th > .cf-b svg { width: 13px; height: 13px; }
+#main table.grid > thead th:hover > .cf-b, #main table.grid > thead th > .cf-b:focus-visible, #main table.grid > thead th > .cf-b.on { opacity: 1; }
+#main table.grid > thead th > .cf-b:hover { background: #555c64; } #main table.grid > thead th > .cf-b.on { background: #dc1d24; }
+#main .grid-tools > .cf-o { flex: none; width: 38px; min-width: 38px; padding: 0; display: inline-grid; place-items: center; }
+#main .grid-tools > .cf-o svg { width: 16px; height: 16px; margin: 0; } #main .grid-tools > .cf-o.on { color: #c4161c; border-color: #e9a3a5; background: #fff1f1; }
+
+/* ---------- Filtres posés, au-dessus du tableau ---------- */
+.cf-l { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; }
+.cf-c { display: inline-flex; align-items: center; max-width: 100%; border: 1px solid #e9a3a5; border-radius: 999px; background: #fff5f5; color: #1c2530; font-size: 13px; overflow: hidden; }
+#main .cf-c > button { all: unset; box-sizing: border-box; cursor: pointer; padding: 5px 4px 5px 12px; line-height: 1.3; }
+#main .cf-c > button + button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; margin-right: 2px; border-radius: 50%; color: #a3141a; } .cf-c > button + button svg { width: 13px; height: 13px; }
+#main .cf-c > button:hover { background: #ffe5e5; } #main .cf-c > button:focus-visible, #main .cf-t:focus-visible { outline: 2px solid #dc1d24; outline-offset: -2px; border-radius: 999px; }
+#main .cf-t { all: unset; cursor: pointer; padding: 5px 8px; font-size: 13px; color: #5c6975; text-decoration: underline; text-underline-offset: 3px; }
+.cf-imp { display: none; } #printzone .cf-imp { display: block; margin: 0; } #printzone .cf-c { display: none; }
+
+/* ---------- Boîte du filtre ---------- */
+.cf-p { position: fixed; z-index: 9000; width: 292px; max-height: min(560px, 92vh); display: flex; flex-direction: column; gap: 8px; padding: 10px; background: #fff; color: #15191e; border: 1px solid rgba(23,35,61,.12); border-radius: 14px; box-shadow: 0 18px 44px -12px rgba(23,35,61,.42); font-size: 13.5px; }
+.cf-p button { font: inherit; color: inherit; cursor: pointer; } .cf-p button:focus-visible, .cf-p input:focus-visible { outline: 2px solid #dc1d24; outline-offset: 1px; }
+.cf-h { display: flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 4px; } .cf-h b { flex: 1; min-width: 0; font-size: 14px; overflow-wrap: anywhere; }
+.cf-ret { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: #f1f3f6; } .cf-ret svg { width: 16px; height: 16px; }
+.cf-tri { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .cf-tri button, .cf-pre button { border: 1px solid #dde1e6; border-radius: 9px; background: #fff; padding: 6px 8px; } .cf-tri button:hover, .cf-pre button:hover { background: #f5f7f9; }
+.cf-pre { display: flex; flex-wrap: wrap; gap: 6px; } .cf-pre button { border-radius: 999px; padding: 5px 11px; } .cf-p :is(.cf-tri, .cf-pre) button.on { background: #1d2126; border-color: #1d2126; color: #fff; }
+.cf-de { display: flex; align-items: center; gap: 8px; } .cf-de label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 5px; color: #5c6975; } .cf-de input { width: 100%; min-width: 0; height: 32px; padding: 0 6px; border: 1px solid #cfd5db; border-radius: 8px; background: #fff; color: #15191e; font: inherit; font-size: 12.5px; }
+.cf-q { height: 34px; padding: 0 10px; border: 1px solid #cfd5db; border-radius: 9px; background: #fff; color: #15191e; font: inherit; }
+.cf-v { overflow: auto; min-height: 0; display: flex; flex-direction: column; margin: 0 -4px; } .cf-v:empty { display: none; } .cf-v p { margin: 6px 8px; color: #5c6975; }
+.cf-v label { display: flex; align-items: center; gap: 9px; flex: none; padding: 5px 8px; border-radius: 8px; cursor: pointer; } .cf-v label:hover { background: #f1f3f6; } .cf-v label:has(:checked) { font-weight: 600; }
+.cf-v input { flex: none; width: 17px; height: 17px; margin: 0; accent-color: #dc1d24; } .cf-v span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cf-v i { font-style: normal; color: #5c6975; font-variant-numeric: tabular-nums; }
+.cf-f { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 4px 0; border-top: 1px solid #e6eaee; color: #5c6975; } .cf-f button { border: 0; background: none; padding: 4px 6px; border-radius: 7px; color: #b3161c; font-weight: 600; } .cf-f button:hover { background: #fdeeee; } .cf-f button:disabled { visibility: hidden; }
+.cf-cols { overflow: auto; display: flex; flex-direction: column; } .cf-cols button { display: flex; align-items: center; gap: 8px; flex: none; padding: 7px 8px; border: 0; border-radius: 8px; background: none; text-align: left; } .cf-cols button:hover { background: #f1f3f6; }
+.cf-cols span { flex: 1; min-width: 0; } .cf-cols i { font-style: normal; max-width: 45%; color: #b3161c; font-weight: 600; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cf-cols svg { flex: none; width: 14px; height: 14px; color: #8a939c; }
+
+/* ---------- Saisie gardée ---------- */
+.sg-b { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 8px 8px 8px 12px; border: 1px solid #f1cf9d; border-radius: 11px; background: #fff8ec; color: #1c2530; } .sg-b > svg { flex: none; width: 17px; height: 17px; color: #a35a00; } .sg-b > span { flex: 1; min-width: 0; }
+.sg-b .sg-x { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: none; color: #5c6975; cursor: pointer; } .sg-b .sg-x:hover { background: #fdecce; } .sg-b .sg-x svg { width: 15px; height: 15px; }
+
+/* ---------- Collage depuis Excel ---------- */
+.cx { display: flex; flex-direction: column; gap: 10px; } .cx-t { width: 100%; border: 2px dashed #c3cad2; border-radius: 12px; padding: 14px; background: #f8fafb; font: inherit; resize: vertical; } .cx-t:focus { border-color: #dc1d24; outline: none; } .cx-t[hidden] { display: none; }
+.cx-o { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; } .cx-o label { display: flex; align-items: center; gap: 8px; cursor: pointer; } .cx-o input { width: 17px; height: 17px; accent-color: #dc1d24; }
+.cx-s { overflow: auto; border: 1px solid #dde1e6; border-radius: 11px; } .cx-s table { border-collapse: collapse; width: 100%; font-size: 13px; } .cx-s th { padding: 6px; background: #f1f3f6; } .cx-s th select { width: 100%; min-width: 128px; height: 32px; border: 1px solid #cfd5db; border-radius: 8px; background: #fff; font: inherit; font-weight: 600; } .cx-s th select.non { color: #7b8794; font-weight: 400; }
+.cx-s td { padding: 6px 10px; border-top: 1px solid #eceef0; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cx-s td.non { color: #9aa3ad; } .cx-s td.ko { color: #b3161c; background: #fdeeee; } .cx-b { margin: 8px 0 0; color: #3a4250; } .cx-b b { color: #b3161c; }
+
+/* ---------- Lignes cochées ---------- */
+/* Pendant qu’on coche : la ligne ou la carte entière sert de case, ses boutons se taisent */
+#main .sel-on tbody tr[data-id] > td { cursor: pointer; } #main .sel-on :is(tbody, .ui-cartes, .gt-nv) { user-select: none; }
+#main .sel-on .ui-carte .ep-dot { flex: none !important; width: 20px !important; height: 20px !important; margin: 0 !important; border-radius: 6px !important; transform: none !important; border: 2px solid #7b8794; background: #fff; box-shadow: none; }
+#main .sel-on .ui-carte.sel .ep-dot { border-color: #dc1d24; background: #dc1d24 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat; }
+#main .sel-on .ui-carte.sel, #main .sel-on .gt-r.sel { outline: 2px solid #dc1d24; outline-offset: -2px; }
+#main .sel-on .ui-carte :is(button, a) { pointer-events: none; } #main .sel-on .ui-carte :is(footer, .act-m) { opacity: .45; }
+#main .sel-bar { background: #f5f7f9; border-color: #dde1e6; border-radius: 12px; } #main .sel-bar .sel-n { color: #1c2530; }
+/* « Supprimer la sélection » : texte rouge foncé sur fond rouge, illisible, depuis le thème actuel */
+#main .sel-bar .btn.danger, #main .sel-bar .btn.danger svg { color: #fff !important; } #main .sel-bar .btn.danger { background: #dc1d24 !important; border-color: #dc1d24 !important; }
+#main table.grid :is(th.sel-th, td.sel-td) { width: 44px !important; min-width: 44px !important; max-width: 44px !important; text-align: center !important; }
+/* Barre de défilement épinglée : au ras du bas de la fenêtre, sans bout de tableau dessous */
+#main .gs-hbar { bottom: calc(-1 * var(--main-bas, 0px)); }
+
+/* ---------- Mode sombre ---------- */
+html.theme-dark .cf-p { background: #23272c; color: #eceff2; border-color: #3a4047; } html.theme-dark .cf-p :is(input:not([type=checkbox])), html.theme-dark .cf-tri button, html.theme-dark .cf-pre button { background: #1a1d21; border-color: #434a52; color: #eceff2; }
+html.theme-dark .cf-p :is(.cf-ret, .cf-cols button:hover, .cf-v label:hover, .cf-tri button:hover, .cf-pre button:hover) { background: #31363c; } html.theme-dark .cf-p :is(.cf-tri, .cf-pre) button.on { background: #eceff2; color: #15191e; border-color: #eceff2; } html.theme-dark .cf-p :is(.cf-v i, .cf-de label, .cf-f, .cf-v p) { color: #a9b1b9; } html.theme-dark .cf-f { border-color: #3a4047; } html.theme-dark .cf-f button, html.theme-dark .cf-cols i { color: #ff8c90; }
+html.theme-dark .cf-c { background: #3a2527; border-color: #7a3a3d; color: #f3f5f7; } html.theme-dark #main .cf-c > button + button { color: #ff9a9d; } html.theme-dark #main .cf-c > button:hover { background: #502e31; }
+html.theme-dark .sg-b { background: #3a3020; border-color: #6d5a34; color: #f3f5f7; } html.theme-dark #main .sel-bar { background: #2a2f35; border-color: #434a52; } html.theme-dark #main .sel-bar .sel-n { color: #f3f5f7; }
+html.theme-dark .cx-t { background: #1a1d21; border-color: #4a5159; color: #eceff2; } html.theme-dark .cx-s, html.theme-dark .cx-s td { border-color: #3a4047; } html.theme-dark .cx-s th { background: #2a2f35; } html.theme-dark .cx-s th select { background: #1a1d21; color: #eceff2; border-color: #434a52; } html.theme-dark .cx-b { color: #cfd5db; }

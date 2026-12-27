@@ -1,0 +1,303 @@
+/* v117 (25/12) : plus de place pour les données. Les classes html.pl-… sont posées par 116-v117-plus-de-place.js, une par réglage ;
+   sur téléphone, seulement les cartes courtes et leur menu. Même couche que la maquette (goutte.css) pour passer après elle sans surenchère. */
+@media screen { @layer goutte {
+
+/* ---------- En-tête de page sur une ligne ---------- */
+html.pl-tete #main .page-head { padding-bottom: 9px !important; margin-bottom: 12px !important; align-items: center !important; }
+html.pl-tete #main .page-head > :first-child { display: flex !important; flex-wrap: wrap !important; align-items: center !important; column-gap: 14px !important; row-gap: 5px !important; min-width: 0 !important; }
+html.pl-tete #main .page-head h1 { order: 1; margin: 0 !important; }
+html.pl-tete #main .page-head .crumb { order: 2; margin: 2px 0 0 !important; padding: 0 !important; }
+html.pl-tete #main .page-head .crumb > b, html.pl-tete #main .page-head .crumb > span:last-of-type { display: none !important; }
+html.pl-tete #main .page-head .sub { order: 3; flex: 1 0 calc(100% - 46px) !important; margin: 0 0 2px 46px !important; } /* 100 % + la marge : la phrase passait sous les boutons */
+html.pl-tete:not(.pl-aide) #main :is(.page-head .sub, .page > p.help, .grid-wrap > p.help, .help-row > p.help, .bc-syn p.help) { display: none !important; }
+.ph-info { display: inline-grid; place-items: center; width: 29px; height: 29px; margin-left: 4px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted, #5c6975); cursor: pointer; vertical-align: middle; }
+.ph-info svg { width: 17px; height: 17px; } .ph-info:hover, .ph-info.on { background: rgba(255,255,255,.8); color: #15191e; }
+
+html.pl-tete #main .ph-pin.on { background: transparent !important; border-color: transparent !important; color: var(--fx-acc, #dc1d24) !important; box-shadow: none !important; } html.pl-tete #main .ph-pin.on:hover { background: rgba(255,255,255,.8) !important; }
+
+.ph-an { display: inline-flex; align-items: center; gap: 7px; margin-right: 4px; font-weight: 600; color: var(--muted, #5c6975); } .ph-an select { margin: 0; }
+
+/* ---------- Cartes chiffrées basses : icône à gauche, comme sur la page Factures ---------- */
+html.pl-cartes #main .page:not(.page-accueil) .kpis { gap: 10px !important; }
+html.pl-cartes #main .page:not(.page-accueil) .kpis .kpi { display: grid !important; grid-template-columns: 34px minmax(0, 1fr) !important; grid-auto-rows: min-content !important; align-content: center !important; align-items: center !important; column-gap: 10px !important; row-gap: 0 !important; min-height: 60px !important; height: auto !important; padding: 7px 11px !important; text-align: left !important; }
+html.pl-cartes #main .page:not(.page-accueil) .kpis .kpi > * { grid-column: 2 !important; justify-self: start !important; margin: 0 !important; padding: 0 !important; text-align: left !important; min-height: 0 !important; max-width: 100% !important; }
+html.pl-cartes #main .page:not(.page-accueil) .kpis .kpi > .kpi-ic { grid-column: 1 !important; grid-row: 1 / span 4 !important; position: static !important; width: 34px !important; height: 34px !important; }
+html.pl-cartes #main .page:not(.page-accueil) .kpis .kpi > .kpi-ic svg { width: 18px !important; height: 18px !important; }
+html.pl-cartes #main .page:not(.page-accueil) .kpis .kpi-l { font-size: 11px !important; line-height: 1.2 !important; }
+html.pl-cartes #main .page:not(.page-accueil) .kpis .kpi-v { font-size: 21px !important; line-height: 1.15 !important; }
+html.pl-cartes #main .page:not(.page-accueil) .kpis .kpi-v.mid { font-size: 18px !important; } html.pl-cartes #main .page:not(.page-accueil) .kpis .kpi-v.long { font-size: 15.5px !important; }
+html.pl-cartes #main .page:not(.page-accueil) .kpis .kpi-s { font-size: 11.5px !important; line-height: 1.25 !important; display: -webkit-box !important; -webkit-box-orient: vertical !important; -webkit-line-clamp: 2 !important; overflow: hidden !important; }
+html.pl-cartes #main .page:not(.page-accueil) .kpis:has(> .kpi:nth-child(8)) .kpi { grid-template-columns: 26px minmax(0, 1fr) !important; column-gap: 8px !important; padding: 7px 8px !important; }
+html.pl-cartes #main .page:not(.page-accueil) .kpis:has(> .kpi:nth-child(8)) .kpi > .kpi-ic { width: 26px !important; height: 26px !important; } html.pl-cartes #main .page:not(.page-accueil) .kpis:has(> .kpi:nth-child(8)) .kpi > .kpi-ic svg { width: 14px !important; height: 14px !important; }
+html.pl-cartes #main .page:not(.page-accueil) .kpis:has(> .kpi:nth-child(8)) .kpi-l { font-size: 10.5px !important; letter-spacing: 0 !important; }
+/* Carte devenue étroite (fiche ouverte sur le côté) : l’icône laisse sa place, sinon le montant sortait de la carte */
+@container (max-width: 128px) {
+html.pl-cartes #main .page:not(.page-accueil) .kpis:not(:has(> .kpi:nth-child(8))) .kpi > .kpi-ic { display: none !important; }
+html.pl-cartes #main .page:not(.page-accueil) .kpis:not(:has(> .kpi:nth-child(8))) .kpi > * { grid-column: 1 / -1 !important; }
+html.pl-cartes #main .page:not(.page-accueil) .kpis:not(:has(> .kpi:nth-child(8))) .kpi-l { font-size: 10.5px !important; letter-spacing: 0 !important; }
+}
+@container (max-width: 100px) {
+html.pl-cartes #main .page:not(.page-accueil) .kpis:has(> .kpi:nth-child(8)) .kpi > .kpi-ic { display: none !important; }
+html.pl-cartes #main .page:not(.page-accueil) .kpis:has(> .kpi:nth-child(8)) .kpi > * { grid-column: 1 / -1 !important; }
+}
+
+/* Bons de commande : la synthèse tient en une rangée, ses deux tableaux se déroulent côte à côte */
+html.pl-cartes #main .bc-syn > h2 { display: none !important; }
+html.pl-cartes #main .bc-syn > .card-b { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px 10px !important; padding: 10px !important; }
+html.pl-cartes #main .bc-syn .bcp-ks { grid-column: 1 / -1 !important; margin: 0 !important; gap: 10px !important; }
+html.pl-cartes #main .bc-syn .bcp-kc { display: grid !important; grid-template-columns: auto minmax(0, 1fr) !important; align-items: baseline !important; column-gap: 8px !important; row-gap: 1px !important; padding: 7px 12px !important; text-align: left !important; justify-items: start !important; border-top-width: 3px !important; }
+html.pl-cartes #main .bc-syn .bcp-kc .l { grid-column: 1 / -1 !important; font-size: 11px !important; } html.pl-cartes #main .bc-syn .bcp-kc b { font-size: 21px !important; } html.pl-cartes #main .bc-syn .bcp-kc .d { grid-column: 1 / -1 !important; margin: 0 !important; } html.pl-cartes #main .bc-syn .bcp-kc .m { grid-column: 1 / -1 !important; margin: 0 !important; }
+html.pl-cartes #main .bc-syn .bcp-det2 { margin: 0 !important; } html.pl-cartes #main .bc-syn .bcp-det2 > summary { padding: 6px 12px !important; min-height: 0 !important; }
+html.pl-cartes #main .bc-syn > .card-b > :is(.bcp-det2[open], .bcp-wrap:has(> [open])) { grid-column: 1 / -1 !important; }
+
+/* ---------- Barre d’un tableau sur une ligne ---------- */
+html.pl-barre #main .grid-tools > .ui-puces { display: block !important; margin: 0 0 0 6px !important; padding: 0 !important; flex: 0 1 auto !important; min-width: 0 !important; }
+html.pl-barre #main .grid-tools > .ui-puces .ep-chips { flex-wrap: nowrap !important; }
+
+/* Bons de commande : les filtres sur une ligne (un trait sépare les prestations) */
+html.pl-barre #main .bc-org > .et-l { display: none !important; } html.pl-barre #main .bc-org { gap: 6px 5px !important; } html.pl-barre #main .bc-org > .et { padding-left: 10px !important; padding-right: 10px !important; margin-right: 0 !important; } html.pl-barre #main .bc-org > .et-l + .et-pb, html.pl-barre #main .bc-org > .et-l ~ .et-l + .et { margin-left: 14px !important; }
+
+/* Factures : les douze mois tiennent dans la largeur, le mois en cours ne passe plus sous les boutons */
+#main table.grid :is(th.mois-th, td.month) { padding-left: 6px !important; padding-right: 6px !important; }
+
+/* ---------- Boutons de ligne dans le menu « ⋯ » ---------- */
+html.pl-lignes #main table.grid td.act > :not(.act-g) { display: none !important; }
+html:not(.pl-lignes) td.act > .act-m { display: none !important; }
+html.pl-lignes .act-pin { background: transparent !important; border-color: transparent !important; color: #aeb5bd !important; } html.pl-lignes .act-pin:hover { color: #fff !important; }
+#main table.grid tfoot.gt td:last-child:empty { z-index: 3 !important; right: 0 !important; }
+html.act-libre #main table.grid :is(th, td).act { right: auto !important; }
+.ml-m { position: fixed; z-index: 9000; width: 296px; max-height: min(560px, 90vh); overflow: auto; padding: 6px; background: #fff; color: #15191e; border: 1px solid rgba(23,35,61,.12); border-radius: 14px; box-shadow: 0 18px 44px -12px rgba(16,24,40,.42), 0 2px 8px rgba(16,24,40,.10); font-size: 13.5px; }
+.ml-t { padding: 5px 10px 7px; font-weight: 700; font-size: 12.5px; color: var(--muted, #5c6975); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ml-m hr { margin: 5px 8px; border: 0; border-top: 1px solid rgba(23,35,61,.10); }
+.ml-m button { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 10px; border-radius: 9px; cursor: pointer; line-height: 1.25; }
+.ml-m button > :is(svg, i) { width: 16px; height: 16px; flex: none; color: #5c6975; } .ml-m button > span { flex: 1; min-width: 0; }
+.carte-pop .pj-it > .ico { width: 16px !important; height: 16px !important; color: #5c6975 !important; }
+.ml-m button:hover, .ml-m button:focus-visible { background: #f1f3f6; } .ml-m button.ml-r, .ml-m button.ml-r > svg { color: #b3161c; } .ml-m button.ml-r:hover { background: #fdeeee; }
+
+/* ---------- Cartes d’éléments : l’essentiel ---------- */
+html.pl-ess #main .ui-carte { gap: 7px !important; padding-bottom: 9px !important; }
+html.pl-ess #main .ui-carte .ep-nom { white-space: normal !important; display: -webkit-box !important; -webkit-box-orient: vertical !important; -webkit-line-clamp: 3 !important; line-height: 1.25 !important; }
+/* Une information longue passe seule sur sa ligne au lieu d’être coupée : au moins la moitié de la carte, au plus toute la largeur */
+html.pl-ess #main :is(.ui-carte .ui-dl, .enc-co .enc-i) { display: flex !important; flex-wrap: wrap !important; gap: 3px 14px !important; padding: 0 !important; background: none !important; border: 0 !important; }
+html.pl-ess #main :is(.ui-carte .ui-dl, .enc-co .enc-i) > div { display: flex !important; flex: 1 1 max-content !important; align-items: baseline !important; gap: 6px !important; min-width: calc(50% - 7px) !important; max-width: 100% !important; }
+html.pl-ess #main :is(.ui-carte .ui-dl, .enc-co .enc-i).ui-2 { display: grid !important; grid-template-columns: repeat(2, minmax(max-content, 1fr)) !important; gap: 3px 12px !important; } html.pl-ess #main :is(.ui-carte .ui-dl, .enc-co .enc-i).ui-2 > div { min-width: 0 !important; } html.pl-ess #main :is(.ui-carte .ui-dl, .enc-co .enc-i).ui-2 :is(dt, dd) { overflow: visible !important; max-width: none !important; white-space: nowrap !important; }
+/* La fiche ouverte sur le côté resserre les cartes : les informations reviennent à la ligne au lieu d’être coupées */
+html.pl-ess body.a-fiche #main :is(.ui-carte .ui-dl, .enc-co .enc-i).ui-2 { display: flex !important; gap: 3px 14px !important; } html.pl-ess body.a-fiche #main :is(.ui-carte .ui-dl, .enc-co .enc-i).ui-2 > div { min-width: calc(50% - 7px) !important; } html.pl-ess body.a-fiche #main :is(.ui-carte .ui-dl, .enc-co .enc-i).ui-2 dd { min-width: 0 !important; white-space: normal !important; }
+html.pl-ess #main :is(.ui-carte .ui-dl, .enc-co .enc-i) dt { flex: none !important; max-width: 68% !important; font-size: 12px !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.pl-ess #main :is(.ui-carte .ui-dl, .enc-co .enc-i) dd { flex: 1 1 auto !important; min-width: 0 !important; margin: 0 !important; font-weight: 600 !important; text-align: left !important; }
+html.pl-ess #main :is(.ui-carte .act-m, .ep-card .act-e) { align-self: flex-start !important; flex: none !important; width: 28px !important; min-width: 28px !important; min-height: 28px !important; height: 28px !important; margin: -3px -5px 0 0 !important; padding: 0 !important; justify-content: center !important; border: 0 !important; border-radius: 50% !important; background: transparent !important; color: #5c6975 !important; box-shadow: none !important; } html.pl-ess #main :is(.ui-carte .act-m, .ep-card .act-e):hover { background: #eef1f4 !important; color: #15191e !important; }
+html.pl-ess #main .ui-carte footer { margin-top: auto !important; padding-top: 0 !important; border-top: 0 !important; }
+html.pl-ess #main .ui-carte footer .ui-plus { display: none !important; }
+html.pl-ess #main .ui-carte.ep-card footer .ep-b[data-px] { background: #fff !important; color: #15191e !important; box-shadow: inset 0 0 0 1px rgba(23,35,61,.14) !important; }
+html.pl-ess #main .ui-carte.ep-card footer .ep-b[data-px]:hover { background: #f1f3f6 !important; }
+
+/* Encres et imprimantes : cartes courtes */
+html.pl-ess #main .enc-co { gap: 7px !important; padding-bottom: 10px !important; }
+html.pl-ess #main .enc-co .enc-bas { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: auto; } html.pl-ess #main .enc-co .enc-bas > :first-child { min-width: 0; flex: 1 1 auto; } html.pl-ess #main .enc-co .enc-bas > .ep-b { flex: none !important; background: #fff !important; color: #15191e !important; box-shadow: inset 0 0 0 1px rgba(23,35,61,.14) !important; } html.pl-ess #main .enc-co .enc-bas > .ep-b:hover { background: #f1f3f6 !important; }
+html.pl-ess #main .enc-co .enc-ink { padding: 0 7px !important; gap: 5px !important; font-size: 11.5px !important; }
+html.pl-ess #main .ui-carte .ui-dl dd.t-red { color: #c4161d !important; } html.pl-ess #main .ui-carte .ui-dl dd.t-orange { color: #a94a08 !important; }
+html.pl-ess #main .enc-co .enc-i .ep-date { padding: 0 !important; background: none !important; border-radius: 0 !important; font-size: inherit !important; font-weight: 600 !important; }
+html.pl-ess #main .ep-co { gap: 7px !important; padding-bottom: 9px !important; } html.pl-ess #main .ep-co footer { margin-top: auto !important; padding-top: 0 !important; border-top: 0 !important; }
+html.pl-cartes:not(.tel) #main .urp-pdg { padding-top: 6px !important; padding-bottom: 6px !important; }
+html.pl-cartes #main .ep .ep-grp-h { margin: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+
+/* Projets et imprimantes : le nom d’une étape ou d’un modèle passe à la ligne au lieu d’être coupé */
+html.pl-ess #main .ep-et-e { white-space: normal !important; overflow: visible !important; line-height: 1.25 !important; }
+/* Étapes d’un projet : le nom et le pourcentage sur une ligne, la barre dessous sur toute la largeur */
+html.pl-ess:not(.tel) #main .ep-co .ep-ets { gap: 6px !important; }
+html.pl-ess:not(.tel) #main .ep-co .ep-et { grid-template-columns: auto minmax(0, 1fr) auto !important; grid-template-areas: "n e p" "b b b" !important; gap: 2px 8px !important; }
+html.pl-ess:not(.tel) #main .ep-co .ep-et-n { grid-area: n !important; font-weight: 600 !important; color: #15191e !important; } html.pl-ess:not(.tel) #main .ep-co .ep-et-e { grid-area: e !important; color: #55616d !important; } html.pl-ess:not(.tel) #main .ep-co .ep-et > b { grid-area: p !important; }
+html.pl-ess:not(.tel) #main .ep-co .ep-et-b { grid-area: b !important; height: 6px !important; padding: 1px !important; border-radius: 3px !important; } html.pl-ess:not(.tel) #main .ep-co .ep-et-b > i { border-radius: 2px !important; background: #7b8794 !important; box-shadow: none !important; } html.pl-ess:not(.tel) #main .ep-co .ep-et-b > i.ok { background: #2f8f5b !important; } /* étape finie : verte */
+html.pl-ess #main .enc-card .ep-nom small, html.pl-ess #main .ui-carte .ep-nom small { white-space: normal !important; overflow: visible !important; }
+
+/* ---------- Téléphone : cartes courtes, boutons assez grands pour le doigt, menus qui montent du bas de l’écran ---------- */
+html.tel.pl-ess #main :is(.ui-carte, .enc-co, .ep-co) { gap: 9px !important; padding-bottom: 12px !important; }
+html.tel.pl-ess #main :is(.ui-carte .ui-dl, .enc-co .enc-i) { gap: 5px 12px !important; } html.tel.pl-ess #main :is(.ui-carte .ui-dl, .enc-co .enc-i) dt { font-size: 13px !important; } html.tel.pl-ess #main :is(.ui-carte .ui-dl, .enc-co .enc-i) dd { font-size: 14.5px !important; }
+html.tel.pl-ess #main :is(.ui-carte .act-m, .ep-card .act-e) { width: 40px !important; min-width: 40px !important; height: 36px !important; min-height: 36px !important; margin: -7px -8px -4px 0 !important; } html.tel.pl-ess #main :is(.ui-carte .act-m, .ep-card .act-e) svg { width: 20px !important; height: 20px !important; }
+html.tel.pl-ess #main .ui-carte footer { flex-direction: row !important; justify-content: flex-end !important; } html.tel.pl-ess #main :is(.ui-carte footer .ep-b[data-px], .enc-co .enc-bas > .ep-b) { flex: none !important; width: auto !important; height: 40px !important; padding: 0 16px !important; font-size: 14.5px !important; }
+html.tel.pl-ess #main .enc-co .enc-ink { height: 30px !important; padding: 0 9px !important; font-size: 13px !important; }
+/* Tableaux en cartes : le titre, « ⋯ » en haut à droite, les informations côte à côte */
+html.tel.pl-ess #main table.grid.tel-cartes tbody tr[data-id] { position: relative !important; }
+html.tel.pl-ess #main table.grid.tel-cartes:not(.tel-tout) tbody tr[data-id]:not([hidden], .tel-deplie) { display: flex !important; flex-wrap: wrap !important; align-items: baseline !important; gap: 5px 14px !important; padding: 11px 12px 12px 16px !important; }
+html.tel.pl-ess #main table.grid.tel-cartes:not(.tel-tout) tbody tr[data-id]:not([hidden], .tel-deplie) > td:not(.act, .tel-vide, .tel-plus, .tel-titre) { display: block !important; flex: 0 1 auto !important; max-width: 100% !important; padding: 0 !important; border: 0 !important; text-align: left !important; font-size: 14.5px !important; line-height: 1.35 !important; }
+html.tel.pl-ess #main table.grid.tel-cartes:not(.tel-tout) tbody tr[data-id]:not(.tel-deplie) > td:not(.act, .tel-titre)::before { display: inline !important; margin-right: 7px !important; font-size: 13px !important; font-weight: 500 !important; color: #5c6975 !important; }
+html.tel.pl-ess #main table.grid.tel-cartes:not(.tel-tout) tbody tr[data-id]:not(.tel-deplie) > td:has(> :is(.chip, .pill, .ui-pastille)) { order: -1 !important; } html.tel.pl-ess #main table.grid.tel-cartes:not(.tel-tout) tbody tr[data-id]:not(.tel-deplie) > td:has(> :is(.chip, .pill, .ui-pastille))::before { display: none !important; }
+html.tel.pl-ess #main table.grid.tel-cartes:not(.tel-tout) tbody tr[data-id]:not([hidden], .tel-deplie) > td:has(> :is(input:not([type=checkbox]), select, textarea)):not(.act) { display: flex !important; align-items: center !important; flex: 1 1 100% !important; } html.tel.pl-ess #main table.grid.tel-cartes:not(.tel-tout) tbody tr[data-id]:not([hidden], .tel-deplie) > td:has(> :is(input:not([type=checkbox]), select, textarea)):not(.act)::before { flex: none !important; } html.tel.pl-ess #main table.grid.tel-cartes:not(.tel-tout) tbody tr[data-id]:not([hidden], .tel-deplie) > td > :is(input:not([type=checkbox]), select, textarea) { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; height: 38px !important; min-height: 38px !important; }
+html.tel.pl-ess #main table.grid.tel-cartes:not(.tel-tout) tbody tr[data-id]:not([hidden], .tel-deplie) > td:has(> input[type=checkbox]):not(.act) { order: -3 !important; flex: none !important; width: 22px !important; min-width: 0 !important; } html.tel.pl-ess #main table.grid.tel-cartes:not(.tel-tout) tbody tr[data-id]:not([hidden], .tel-deplie) > td:has(> input[type=checkbox])::before { display: none !important; } html.tel.pl-ess #main table.grid.tel-cartes:not(.tel-tout) tbody tr[data-id]:not([hidden], .tel-deplie) > td > input[type=checkbox] { width: 22px !important; min-width: 0 !important; height: 22px !important; min-height: 0 !important; margin: 0 !important; vertical-align: -5px !important; } html.tel.pl-ess #main table.grid.tel-cartes:not(.tel-tout) tbody tr[data-id]:not([hidden], .tel-deplie):has(> td > input[type=checkbox]) > td.tel-titre { flex: 1 1 60% !important; }
+html.tel.pl-ess #main table.grid.tel-cartes tbody tr[data-id] > td.tel-titre { display: block !important; order: -2 !important; flex: 1 1 100% !important; padding: 0 40px 0 0 !important; border: 0 !important; text-align: left !important; font-size: clamp(15px, 4.1vw, 16.5px) !important; } html.tel.pl-ess #main table.grid.tel-cartes tbody td.tel-titre.tel-lien::after { display: none !important; }
+html.tel.pl-ess #main table.grid.tel-cartes:not(.tel-tout) tbody tr[data-id]:not(.tel-deplie) > td.act { display: contents !important; }
+html.tel.pl-ess #main table.grid.tel-cartes tbody td.act button.tel-autres-b { position: absolute !important; z-index: 2 !important; top: 5px !important; right: 6px !important; width: 40px !important; height: 36px !important; margin: 0 !important; border: 0 !important; background: transparent !important; color: #5c6975 !important; box-shadow: none !important; }
+html.tel.pl-ess #main table.grid.tel-cartes tbody td.act button:not(.tel-autres-b) { order: 6 !important; height: 34px !important; min-height: 34px !important; margin: 0 !important; } html.tel.pl-ess #main table.grid.tel-cartes tbody td.act button:is(.acc-lock, [data-pj], [data-eye]) { order: 5 !important; }
+html.tel.pl-ess #main table.grid.tel-cartes tbody td.act button.tel-plus-b { order: 7 !important; margin: 0 -4px 0 auto !important; padding: 0 6px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; color: #4b5662 !important; }
+html.tel.pl-ess #main table.grid.tel-cartes tbody tr[data-id].tel-deplie:not([hidden]) { display: flex !important; flex-direction: column !important; }
+/* L’action de la carte et « Détails » sont toujours sur la même ligne, la dernière */
+html.tel.pl-ess #main table.grid.tel-cartes:not(.tel-tout) tbody tr[data-id]:not([hidden], .tel-deplie):has(> td.act > button:not(.tel-autres-b, .tel-plus-b, .acc-lock, .tel-act-plus, [data-pj], [data-eye]))::after { content: "" !important; order: 4 !important; flex: 0 0 100% !important; width: 100% !important; height: 0 !important; margin: -5px 0 0 !important; }
+html.tel.pl-ess #main .tel-tout-btn { display: block !important; width: auto !important; height: 34px !important; min-height: 34px !important; margin: 0 0 9px auto !important; padding: 0 12px !important; border-radius: 999px !important; font-size: 13px !important; box-shadow: none !important; }
+html.tel #main :is(.grid-wrap > .grid-scroll, .grid-scroll > table.grid) { border: 0 !important; box-shadow: none !important; background: transparent !important; }
+html.tel #main table.grid.tel-cartes tbody tr:has(> td.empty) { display: block !important; padding: 18px 14px !important; } html.tel #main table.grid.tel-cartes tbody tr:has(> td.empty)::before { display: none !important; } html.tel #main table.grid.tel-cartes tbody td.empty { display: block !important; text-align: center !important; }
+html.tel #main .page-head .head-btns > .btn.primary[data-court] { gap: 7px !important; }
+html.tel .modal-ov .modal { background: rgba(255,255,255,.97) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html.tel :is(.ml-m, .carte-pop, .cols-pop, .cf-p) { position: fixed !important; left: 8px !important; right: 8px !important; top: auto !important; bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important; width: auto !important; max-width: none !important; max-height: 72vh !important; z-index: 9000 !important; padding: 8px !important; border-radius: 20px !important; font-size: 16px !important; box-shadow: 0 0 0 100vmax rgba(15,20,26,.38), 0 -8px 30px rgba(15,20,26,.25) !important; }
+html.tel .ml-m button, html.tel .carte-pop .pj-it { min-height: 48px !important; padding: 8px 12px !important; font-size: 16px !important; border-radius: 12px !important; } html.tel .ml-t { padding: 8px 12px !important; font-size: 14px !important; } html.tel .ml-m button > :is(svg, i), html.tel .carte-pop .pj-it > .ico { width: 20px !important; height: 20px !important; }
+
+/* Cartes chiffrées : une date ou un texte long tient dans sa carte */
+html.tel body #main .kpis:not(.tel-grille) > .kpi.kpi { padding-left: 7px !important; padding-right: 7px !important; }
+html.tel body #main .kpis:not(.tel-grille) > .kpi.kpi .kpi-v.mid { font-size: 16px !important; } html.tel body #main .kpis:not(.tel-grille) > .kpi.kpi .kpi-v.long { font-size: 14.5px !important; line-height: 1.15 !important; white-space: normal !important; }
+html.tel body #main .kpis:not(.tel-grille) > .kpi.kpi:has(> .kpi-v.long) { --kw: 142px !important; }
+/* Projets en liste : une carte courte par projet, les études en petites colonnes */
+html.tel body #main .ep-table, html.tel body #main .ep-table tbody { display: block !important; } html.tel body #main .ep-table thead, html.tel body #main .ep-table :is(.ep-l-bc, .ep-l-x), html.tel body #main .ep-table .ep-l-a:has(> .ep-na) { display: none !important; }
+html.tel body #main .ep-table tbody tr { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px 10px !important; padding: 11px 12px !important; border-bottom: 1px solid #e6e9ed !important; border-left: 4px solid var(--t) !important; }
+html.tel body #main .ep-table tbody td { display: block !important; padding: 0 !important; border: 0 !important; background: none !important; }
+html.tel body #main .ep-table .ep-l-n { flex: 1 1 55% !important; white-space: normal !important; font-size: 14.5px !important; } html.tel body #main .ep-table .ep-l-n .ep-dot { display: none !important; } html.tel body #main .ep-table .ep-l-n small { margin: 1px 0 0 !important; }
+html.tel body #main .ep-table .ep-l-g { flex: 0 0 auto !important; min-width: 0 !important; } html.tel body #main .ep-table .ep-l-p { flex: 1 1 20% !important; text-align: left !important; font-size: 13px !important; font-weight: 600 !important; }
+html.tel body #main .ep-table .ep-l-p::before { content: attr(data-l); display: block; font-size: 11px; font-weight: 500; color: #5c6975; } html.tel body #main .ep-table .ep-l-a { flex: 1 1 100% !important; max-width: none !important; font-size: 13px !important; }
+/* Filtre par fournisseur, par poste : une ligne qui glisse */
+html.tel body #main .ff-bar { flex-wrap: nowrap !important; overflow-x: auto !important; scrollbar-width: none; margin: 4px calc(-1 * var(--tel-g)) 10px !important; padding: 2px var(--tel-g) !important; } html.tel body #main .ff-bar > * { flex: none !important; } html.tel body #main .ff-bar > .ff-l { display: none !important; }
+/* Menu « ⋯ » de l’en-tête : un nom sur deux lignes reste aligné */
+html.tel body #main .page-head .head-btns .hb-menu .hb-item { display: flex !important; align-items: center !important; gap: 11px !important; text-align: left !important; justify-content: flex-start !important; }
+
+html.tel #main .section.vt-f { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; scrollbar-width: none; gap: 7px !important; margin: 0 calc(-1 * var(--tel-g)) 10px !important; padding: 2px var(--tel-g) !important; } html.tel #main .section.vt-f > .vt-l { display: none !important; } html.tel #main .section.vt-f > .chip { flex: none !important; }
+html.tel body #main .section.etudes .tri-sel { font-size: 0 !important; gap: 6px !important; flex: none !important; }
+html.tel body #main .section.etudes:has(> .tri-sel:nth-child(2):last-child) { -webkit-mask-image: none !important; mask-image: none !important; padding-right: var(--tel-g) !important; } html.tel body #main .section.etudes:has(> .tri-sel:nth-child(2):last-child) > .et { flex: none !important; font-size: 13px !important; padding: 0 9px !important; } html.tel body #main .section.etudes > .tri-sel:nth-child(2):last-child { flex: 1 1 0 !important; min-width: 96px !important; } html.tel body #main .section.etudes > .tri-sel:nth-child(2):last-child > .ico { display: none !important; } html.tel body #main .section.etudes > .tri-sel:nth-child(2):last-child select { width: 100% !important; min-width: 0 !important; text-overflow: ellipsis; }
+/* Ligne de groupe d’un tableau (Factures : un fournisseur) */
+html.tel body #main table.grid.tel-cartes.tel-cartes tbody tr.ff-grp { display: block !important; padding: 9px 12px !important; }
+html.tel body #main table.grid.tel-cartes.tel-cartes tbody tr.ff-grp > td { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px 7px !important; padding: 0 !important; background: none !important; border: 0 !important; } html.tel body #main table.grid.tel-cartes.tel-cartes tbody tr.ff-grp > td::before { content: none !important; }
+html.tel body #main tr.ff-grp > td > b { flex: 1 1 calc(100% - 34px) !important; margin: 0 !important; font-size: 14.5px !important; } html.tel body #main tr.ff-grp > td > :is(.ff-p, .ff-m, .ff-ch) { flex: none !important; float: none !important; margin: 0 !important; white-space: nowrap !important; }
+/* Filet de séparation des colonnes : il n’a de sens que dans un tableau */
+html.tel body #main table.grid.tel-cartes.tel-cartes tbody tr[data-id] > td { border-left: 0 !important; border-right: 0 !important; box-shadow: none !important; }
+/* Compte du PDG : la date, le texte, puis les boutons sur une ligne */
+html.tel body #main .urp-pdg { gap: 8px 10px !important; } html.tel body #main .urp-pdg > .urp-tx { flex: 1 1 100% !important; min-width: 0 !important; } html.tel body #main .urp-pdg > .btn { flex: 1 1 0 !important; justify-content: center !important; } html.tel body #main .urp-pdg > label { flex: 1 1 calc(100% - 40px) !important; }
+/* Deux boutons sous des filtres : côte à côte */
+html.tel body #main .ep-bar.enc-bar > .btn { flex: 1 1 auto !important; padding: 0 9px !important; font-size: 13.5px !important; justify-content: center !important; } html.tel body #main .ep-bar.enc-bar > .grow { display: none !important; }
+html.tel body #main .ctl-b { flex-wrap: nowrap !important; gap: 6px !important; } html.tel body #main .ctl-b > .btn { flex: 1 1 auto !important; padding: 0 8px !important; font-size: 13.5px !important; white-space: nowrap !important; justify-content: center !important; }
+/* Petites listes d’une carte (Maintenance) : le nom, l’état, puis les boutons */
+html.tel body #main .card.mt-av table.mini-t, html.tel body #main .card.mt-av table.mini-t tbody { display: block !important; } html.tel body #main .card.mt-av table.mini-t tr { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px 8px !important; padding: 10px 2px !important; border-bottom: 1px solid #e9ecef !important; }
+html.tel body #main .card.mt-av table.mini-t td { display: block !important; padding: 0 !important; border: 0 !important; background: none !important; } html.tel body #main .card.mt-av table.mini-t td:first-child { flex: 1 1 100% !important; } html.tel body #main .card.mt-av table.mini-t td:empty { display: none !important; } html.tel body #main .card.mt-av table.mini-t td.r { margin-left: auto !important; display: flex !important; gap: 6px !important; } html.tel body #main .card.mt-av table.mini-t td.r .mini { display: inline-flex !important; align-items: center !important; gap: 6px !important; height: 36px !important; }
+html.tel #main :is(.kpis.small, .card .kpis):has(> .kpi:nth-child(3):last-child) { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; overflow: visible !important; }
+/* Papier à l’écran : la page entière se voit */
+html.tel body #main .memo-screen { zoom: 1 !important; padding: 12px 10px !important; overflow: hidden !important; } html.tel body #main .memo-screen > :is(.memo, .bcp) { zoom: .45; margin: 0 !important; }
+@media (max-width: 385px) { html.tel body #main .memo-screen > :is(.memo, .bcp) { zoom: .41; } } @media (min-width: 425px) { html.tel body #main .memo-screen > :is(.memo, .bcp) { zoom: .5; } }
+/* Rapport du mois : la période sur une ligne, l’en-tête du papier en hauteur */
+html.tel body #main .rap-tool { display: grid !important; grid-template-columns: 42px minmax(0, 1fr) 42px !important; gap: 8px !important; align-items: center !important; } html.tel body #main .rap-tool > :not(.rap-fl, label) { grid-column: 1 / -1 !important; margin: 0 !important; width: 100% !important; }
+html.tel body #main .rap-tool label { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important; margin: 0 !important; font-size: 0 !important; } html.tel body #main .rap-tool label > :is(select, input) { flex: 1 1 100% !important; width: 100% !important; font-size: 16px !important; } html.tel body #main .rap-per-tool { display: grid !important; gap: 8px !important; } html.tel body #main .rap-tool > .rap-fl { width: 42px !important; height: 42px !important; min-width: 0 !important; padding: 0 !important; justify-content: center !important; }
+html.tel body #main .rap-a4 { padding: 18px 14px 24px !important; } html.tel body #main .rap-hd { display: block !important; } html.tel body #main .rap-hd > img { height: 40px !important; margin: 0 0 8px !important; } html.tel body #main .rap-hd-r { text-align: left !important; margin-top: 6px !important; }
+html.tel body #main .rap-t2 { font-size: 11px !important; } html.tel body #main .rap-t2 :is(th, td) { padding: 6px 4px !important; } html.tel body #main .rap-syn .rap-t2 :is(th, td):nth-child(5) { display: none !important; }
+html.tel body #main .ap-adr b { font-size: clamp(13px, 4.6vw, 22px) !important; overflow-wrap: anywhere; }
+
+/* Carte sans titre : ce qu’il faut compléter */
+html.tel body #main table.grid.tel-cartes.tel-cartes tbody tr[data-id]:not([hidden]) > td.tel-titre.tel-vide[data-tel-manque] { display: block !important; }
+html.tel body #main table.grid.tel-cartes td[data-tel-manque]::before { content: attr(data-tel-manque) !important; display: inline !important; color: #6a7580 !important; font: inherit !important; font-style: italic !important; text-transform: none !important; letter-spacing: 0 !important; }
+/* Pendant qu’on coche : cartes courtes, sans leurs boutons */
+html.tel.tel.tel body #main .sel-on table.grid.tel-cartes.tel-cartes tbody tr[data-id][data-id] > td.act, html.tel body #main .sel-on .ui-carte > footer, html.tel body #main .sel-on .ui-carte .act-m { display: none !important; }
+html.tel body #main .sel-on table.grid.tel-cartes tbody tr[data-id].sel { outline: 2px solid #dc1d24 !important; outline-offset: -2px !important; }
+/* Lignes cochées : le nombre et « Terminer » sur la première ligne, les actions deux par deux */
+html.tel body #main .sel-bar { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; padding: 10px !important; align-items: center; }
+html.tel body #main .sel-bar > .grow { display: none; }
+html.tel body #main .sel-bar > .sel-n { order: -2; font-size: 14px; }
+html.tel body #main .sel-bar > .btn { width: 100%; justify-content: center; white-space: nowrap; padding: 0 8px !important; font-size: 13.5px !important; }
+html.tel body #main .sel-bar > .btn:last-child { order: -1; } html.tel body #main .sel-bar > .btn.danger { grid-column: 1 / -1; }
+
+/* Matrice d’Eisenhower : quatre tuiles (nom, nombre) ; toucher une tuile garde ses tâches dans les listes dessous */
+html.tel #main .eis-top { flex-wrap: nowrap !important; gap: 8px !important; margin-bottom: 10px !important; } html.tel #main .eis-top .eis-tt { flex: 1 1 0 !important; min-width: 0 !important; }
+html.tel #main .eis-top .eis-reg { flex: none !important; width: 40px !important; min-width: 40px !important; height: 40px !important; min-height: 40px !important; padding: 0 !important; justify-content: center !important; font-size: 0 !important; gap: 0 !important; border-radius: 12px !important; } html.tel #main .eis-top .eis-reg .ico { width: 20px !important; height: 20px !important; margin: 0 !important; }
+html.tel #main .eis-grille { grid-template: none / 1fr 1fr !important; gap: 8px !important; }
+html.tel #main :is(.eis-grille > :is(.eis-coin, .eis-ax, .eis-ay), .eis-q > :is(.eis-ul, .eis-rien, .eis-f), .eis-res, .eis-astuce) { display: none !important; }
+html.tel #main .eis-grille .eis-q { height: auto !important; min-height: 0 !important; border-radius: 14px !important; }
+html.tel #main .eis-grille .eis-h { flex: 1 !important; flex-wrap: wrap !important; align-content: space-between !important; gap: 8px !important; padding: 10px 11px !important; border: 0 !important; }
+html.tel #main .eis-grille .eis-ht { order: 3 !important; flex: 1 1 100% !important; min-width: 0 !important; } html.tel #main .eis-grille .eis-ht b { font-size: 15px !important; line-height: 1.2 !important; } html.tel #main .eis-grille .eis-ht small { display: block !important; margin-top: 2px !important; font-size: 12.5px !important; line-height: 1.25 !important; color: #fff !important; }
+html.tel #main .eis-grille .eis-n { min-width: 38px !important; height: 34px !important; font-size: 19px !important; }
+html.tel #main .page-urgences table.evlist tr.ev > td.done-c { grid-column: 1 / 3 !important; grid-row: 3 !important; align-self: center !important; } html.tel #main .page-urgences table.evlist tr.ev > td.eis-td { grid-column: 3 !important; grid-row: 3 !important; align-self: center !important; }
+html.tel #main .page-urgences table.evlist tr.ev > td.eis-td .eis-sel { width: 114px !important; max-width: 114px !important; height: 34px !important; text-overflow: ellipsis !important; font-size: 13px !important; }
+
+/* Tableaux de synthèse plus larges que l’écran : la première colonne reste en place, un montant n’est jamais coupé en deux */
+html.tel #main table:is(.evlist, .grid-t):not(:has(tr.ev)) :is(th, td).num { white-space: nowrap !important; }
+html.tel #main :is(.card-b, .grid-scroll, .ac-scroll, .card) > table:is(.evlist, .grid-t):not(.tel-fiches, :has(tr.ev)) tr > :is(th, td):first-child:not([colspan]) { position: sticky !important; left: 0 !important; z-index: 2 !important; max-width: 44vw !important; white-space: normal !important; box-shadow: 7px 0 8px -7px rgba(23,35,61,.3) !important; }
+html.tel #main :is(.card-b, .grid-scroll, .ac-scroll, .card) > table:is(.evlist, .grid-t):not(.tel-fiches, :has(tr.ev)) tbody tr > td:first-child:not([colspan]) { background-color: #fff !important; }
+
+/* Au-dessus d’un tableau : son titre, « + » et « ⋯ » ; tout le reste est dans le menu du bas */
+html.tel #main .grid-tools.tel-range { flex-wrap: wrap !important; overflow: visible !important; align-items: center !important; gap: 8px !important; margin: 0 0 8px !important; padding: 0 !important; -webkit-mask-image: none !important; mask-image: none !important; }
+/* La page défile d’un seul tenant (plus de tableau qui défile dans la page) et la barre du tableau reste sous la main */
+html.tel body #main .grid-scroll.grid-scroll:has(> table.tel-cartes) { max-height: none !important; overflow: visible !important; border: 0 !important; background: none !important; }
+html.tel body #main .grid-wrap:has(> .grid-scroll > table.tel-cartes) > .grid-tools.tel-range:first-child { position: sticky !important; top: calc(var(--tel-haut) + env(safe-area-inset-top, 0px)) !important; z-index: 29 !important; margin: 0 -12px 4px !important; padding: 4px 12px !important; background: #fffffff5 !important; }
+html.tel body #main .page:has(> .section.tabs) .grid-wrap:has(> .grid-scroll > table.tel-cartes) > .grid-tools.tel-range:first-child { top: calc(var(--tel-haut) + env(safe-area-inset-top, 0px) + 37px) !important; }
+html.tel #main .grid-tools.tel-range > :is(.btn:not(.tel-outils, [data-add]), select.views, .ui-seg, .grow) { display: none !important; }
+/* Lignes groupées : le nom du groupe au-dessus du titre de chaque carte */
+html.tel body #main table.grid.tel-cartes.tel-cartes tbody td.tel-grp-c { display: none !important; }
+html.tel body #main table.grid.tel-cartes.tel-cartes tbody td.tel-titre[data-tel-grp]::before { content: attr(data-tel-grp) !important; display: block !important; color: #5d6874 !important; font: 600 12px/1.3 "Segoe UI", system-ui, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; }
+/* Ligne de total : une carte grise, chaque somme avec son nom */
+html.tel body #main table.grid.tel-cartes.tel-cartes tfoot { position: static !important; }
+html.tel body #main table.grid.tel-cartes.tel-cartes:not(.fm-t) tfoot tr { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 4px 14px !important; margin: 0 0 8px !important; padding: 9px 12px 10px !important; border: 1px solid #dfe3e8 !important; border-radius: 13px !important; background: #f2f4f6 !important; }
+html.tel body #main table.grid.tel-cartes.tel-cartes:not(.fm-t) tfoot td { display: none !important; position: static !important; width: auto !important; max-width: none !important; padding: 0 !important; border: 0 !important; background: none !important; text-align: left !important; font-size: 15px !important; white-space: nowrap !important; }
+html.tel body #main table.grid.tel-cartes.tel-cartes:not(.fm-t) tfoot td:first-child:not(:empty, [data-tel-l]) { grid-column: 1 / -1 !important; display: block !important; font-weight: 700 !important; }
+html.tel body #main table.grid.tel-cartes.tel-cartes:not(.fm-t) tfoot td[data-tel-l] { display: block !important; font-weight: 700 !important; }
+html.tel body #main table.grid.tel-cartes.tel-cartes:not(.fm-t) tfoot td[data-tel-l]::before { content: attr(data-tel-l) !important; display: block !important; overflow: hidden !important; text-overflow: ellipsis !important; color: #5d6874 !important; font: 600 12px/1.35 "Segoe UI", system-ui, sans-serif !important; }
+/* Synthèses de 5 colonnes et plus : une carte par ligne */
+html.tel body #main table.evlist.tel-fiches, html.tel body #main table.evlist.tel-fiches > :is(tbody, tfoot) { display: block !important; width: 100% !important; min-width: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+html.tel body #main table.evlist.tel-fiches > thead { display: none !important; }
+html.tel body #main table.evlist.tel-fiches > :is(tbody, tfoot) > tr { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 5px 14px !important; margin: 0 0 8px !important; padding: 10px 12px !important; border: 1px solid #dfe3e8 !important; border-radius: 13px !important; background: #fff !important; }
+html.tel body #main table.evlist.tel-fiches > tfoot > tr { background: #f2f4f6 !important; }
+html.tel body #main table.evlist.tel-fiches.tel-tuiles > :is(tbody, tfoot) > tr { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+html.tel body #main table.evlist.tel-fiches > :is(tbody, tfoot) > tr > td { position: static !important; display: none !important; width: auto !important; min-width: 0 !important; max-width: none !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; text-align: left !important; white-space: normal !important; font-size: 14.5px !important; }
+html.tel body #main table.evlist.tel-fiches > :is(tbody, tfoot) > tr > td:first-child { grid-column: 1 / -1 !important; display: block !important; font-size: 15px !important; font-weight: 700 !important; }
+html.tel body #main table.evlist.tel-fiches > :is(tbody, tfoot) > tr > td[data-tel-l] { display: block !important; }
+html.tel body #main table.evlist.tel-fiches > :is(tbody, tfoot) > tr > td[data-tel-l]:not([data-tel-l=""])::before { content: attr(data-tel-l) !important; display: block !important; color: #5d6874 !important; font: 600 12px/1.35 "Segoe UI", system-ui, sans-serif !important; }
+html.tel body #main table.evlist.tel-fiches > :is(tbody, tfoot) > tr > td:is([data-tel-l=""], :has(> small:only-child)) { grid-column: 1 / -1 !important; }
+html.tel body #main table.evlist.tel-fiches > :is(tbody, tfoot) > tr > td small { font-size: 13.5px !important; } html.tel body #main table.evlist.tel-fiches > :is(tbody, tfoot) > tr > td[data-tel-l]:has(> button) { display: flex !important; gap: 8px !important; margin-top: 3px !important; } html.tel body #main table.evlist.tel-fiches td > button.mini { flex: 1 1 0 !important; width: auto !important; height: 36px !important; margin: 0 !important; border-radius: 10px !important; font-size: 14px !important; } html.tel body #main table.evlist.tel-fiches td > button.mini:has(> svg:only-child) { flex: 0 0 48px !important; }
+/* Deux barres d’onglets sur la page : seule la première reste en haut */
+html.tel body #main .section.tabs ~ .section.tabs, html.tel body #main .section.tabs ~ :not(.tabs) .section.tabs { position: static !important; }
+html.tel body #main table:is(.mini-t, .grid-t, .evlist) td:is(.num, .r) { white-space: nowrap !important; }
+/* Factures, montants par mois : les 12 mois en tuiles de 3, le montant se tape dans la tuile */
+html.tel body #main table.fm-t.tel-cartes.tel-cartes tbody tr, html.tel body #main table.fm-t.tel-cartes.tel-cartes tfoot tr { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; padding: 10px 12px !important; }
+html.tel body #main table.fm-t.tel-cartes.tel-cartes :is(tbody, tfoot) td:not(.tel-grp-c) { display: block !important; min-width: 0 !important; max-width: none !important; padding: 4px 7px 5px !important; border: 1px solid #e4e8ec !important; border-radius: 9px !important; text-align: left !important; font-size: 14px !important; }
+html.tel body #main table.fm-t.tel-cartes.tel-cartes :is(tbody td:not(.tel-titre, .tel-grp-c), tfoot td[data-tel-l])::before { content: attr(data-tel-l) !important; display: block !important; color: #5d6874 !important; font: 600 11.5px/1.35 "Segoe UI", system-ui, sans-serif !important; text-align: left !important; }
+html.tel body #main table.fm-t.tel-cartes.tel-cartes :is(tbody td.tel-titre, tfoot td:first-child) { grid-column: 1 / -1 !important; padding: 0 !important; border: 0 !important; background: none !important; }
+html.tel body #main table.fm-t.tel-cartes.tel-cartes tbody td.num { background: #f2f4f6 !important; } html.tel body #main table.fm-t.tel-cartes.tel-cartes tbody tr:not(.fmt-tot) td.num { grid-column: 1 / -1 !important; display: flex !important; justify-content: space-between !important; align-items: center !important; }
+html.tel body #main table.fm-t.tel-cartes.tel-cartes td .fm-i { width: 100% !important; max-width: none !important; height: 28px !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; font-size: 16px !important; text-align: left !important; }
+html.tel body #main table.fm-t.tel-cartes.tel-cartes td .fm-d { width: 100% !important; max-width: none !important; height: 24px !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; font-size: 12px !important; text-align: left !important; opacity: 1 !important; }
+html.tel body #main table.fm-t.tel-cartes.tel-cartes td .fm-d:focus { font-size: 16px !important; } html.tel body #main table.fm-t.tel-cartes.tel-cartes td:not(:focus-within, .fm-wait) .fm-d.vide { display: none !important; }
+html.tel body #main table.fm-t.tel-cartes.tel-cartes tr.fmt-tot { background: #f2f4f6 !important; }
+html.tel #main .grid-tools.tel-range > .grid-title { flex: 1 1 0 !important; min-width: 0 !important; margin: 0 !important; white-space: normal !important; }
+html.tel #main .grid-tools.tel-sans-titre > .grid-title { display: none !important; } html.tel #main .grid-tools.tel-sans-titre > .ui-puces { flex: 1 1 0 !important; min-width: 0 !important; margin: 0 !important; } html.tel #main .grid-tools.tel-sans-titre > .ui-puces .ep-chips { margin: 0 !important; padding: 2px 18px 2px 0 !important; }
+html.tel #main .grid-tools.tel-range:not(:has(> .grid-title), .tel-sans-titre) > .grow { display: block !important; flex: 1 1 0 !important; }
+html.tel #main .grid-tools.tel-range > :is(.tel-outils, [data-add]:not(.tel-fab-src)) { order: 2 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 0 !important; width: 40px !important; min-width: 40px !important; height: 40px !important; min-height: 40px !important; padding: 0 !important; font-size: 0 !important; border-radius: 12px !important; background: #fff !important; color: #15191e !important; border: 1px solid #dde1e6 !important; box-shadow: none !important; }
+html.tel #main .grid-tools.tel-range > [data-add]:not(.tel-fab-src) { color: #c4161c !important; }
+html.tel #main .grid-tools > .tel-fab-src { display: none !important; }
+html.tel #main .grid-tools.tel-range > .btn > .ico { width: 20px !important; height: 20px !important; margin: 0 !important; }
+html.tel #main .grid-tools.tel-range > :is(select.status-f, input.filter:not(.tel-src)) { order: 3 !important; flex: 1 1 100% !important; }
+html.tel #main .grid-wrap.tel-court .tel-tout-btn { display: none !important; }
+html.tel .cf-p { gap: 10px !important; } html.tel .cf-p :is(.cf-cols button, .cf-v label) { min-height: 46px !important; font-size: 16px !important; } html.tel .cf-p :is(.cf-tri, .cf-pre, .cf-f) button { min-height: 42px !important; font-size: 15px !important; } html.tel .cf-p :is(input[type=search], input[type=text], input[type=date]) { min-height: 44px !important; font-size: 16px !important; } html.tel .cf-h { min-height: 38px !important; } html.tel .cf-h b { font-size: 17px !important; } html.tel .cf-ret { width: 40px !important; height: 38px !important; }
+html.tel .cols-pop .col-it { min-height: 44px !important; font-size: 16px !important; } html.tel .cols-pop .col-it input { width: 20px !important; height: 20px !important; }
+
+/* ---------- Textes gris, orange et rouges assez foncés pour être lus sans effort (au moins 4,5 pour 1 sur leur fond) ---------- */
+html.pl-net:not(.theme-dark) #main .ep-st { color: color-mix(in srgb, var(--t) 74%, #1c2530) !important; }
+html.pl-net:not(.theme-dark) #main .ep-date.orange, html.pl-net:not(.theme-dark) #main .ton-orange .ep-sec i, html.pl-net:not(.theme-dark) #main .ep-grp i.orange, html.pl-net:not(.theme-dark) #main .ep-grp-h.ton-orange i { color: #a94a08 !important; }
+html.pl-net:not(.theme-dark) #main :is(.ep-date.red, .bn-etat) { color: #c4221a !important; }
+html.pl-net:not(.theme-dark) #main :is(td, span, b, div).tone-orange:not(.pill) { color: #b45309 !important; }
+html.pl-net:not(.theme-dark) #main table.grid tr.row-fini > td { color: #626973 !important; }
+html.pl-net:not(.theme-dark) #main table.grid tbody tr.row-veille > td { color: #575d65 !important; }
+html.pl-net:not(.theme-dark) #main .pill.orange { background: #b45309 !important; }
+html.pl-net:not(.theme-dark) #main .kpi-v.mid[style*="224, 138, 30"], html.pl-net:not(.theme-dark) #main .kpi.orange .kpi-v { color: #c06a0c !important; }
+html.pl-net:not(.theme-dark) #main .bcp-ind { color: #c9141a !important; } html.pl-net:not(.theme-dark) #main .rap-vide { color: #66707e !important; }
+
+/* ---------- Cartes chiffrées, style « coloré » : fond teinté selon le ton, icône pleine, chiffre foncé ---------- */
+html:not(.theme-dark) body.cartes-colorees #main :is(.kpis > .kpi, .tiles > .tile) { --c1: #f6f8fa; --c2: #e3e9ef; --cb: #c3ccd5; --cg: #5c6975; --ct: #1c2530; background: linear-gradient(180deg, var(--c1), var(--c2)) !important; border-color: var(--cb) !important; border-top-color: var(--cg) !important; }
+html:not(.theme-dark) body.cartes-colorees #main :is(.kpis > .kpi, .tiles > .tile).red { --c1: #fff2f1; --c2: #fbd6d4; --cb: #eeb0ad; --cg: #d11a21; --ct: #a01117; }
+html:not(.theme-dark) body.cartes-colorees #main :is(.kpis > .kpi, .tiles > .tile):is(.orange, .amber) { --c1: #fff7ec; --c2: #fde0bb; --cb: #ecc48f; --cg: #cf7314; --ct: #8a4205; }
+html:not(.theme-dark) body.cartes-colorees #main :is(.kpis > .kpi, .tiles > .tile).green { --c1: #effaf4; --c2: #cbecd9; --cb: #9fd2b6; --cg: #2a8553; --ct: #155f38; }
+html:not(.theme-dark) body.cartes-colorees #main :is(.kpis > .kpi, .tiles > .tile).blue { --c1: #eff5fe; --c2: #cfe0f7; --cb: #a3c0e4; --cg: #2f5597; --ct: #23467e; }
+html:not(.theme-dark) body.cartes-colorees #main :is(.kpis > .kpi, .tiles > .tile) :is(.kpi-v, .t-v) { color: var(--ct) !important; }
+html:not(.theme-dark) body.cartes-colorees #main :is(.kpis > .kpi, .tiles > .tile) :is(.kpi-l, .t-l, .kpi-s, .t-s) { color: color-mix(in srgb, var(--ct) 62%, #1c2530) !important; }
+html:not(.theme-dark) body.cartes-colorees #main :is(.kpis > .kpi, .tiles > .tile) > :is(.kpi-ic, .t-ic) { background: var(--cg) !important; color: #fff !important; box-shadow: none !important; }
+
+/* ---------- Icônes des cartes chiffrées dans une goutte (réglage de l’Atelier) ---------- */
+html.g-gouttes:not(.g-cartes) #main .kpi > .kpi-ic { border-radius: 4px 50% 50% 50% !important; transform: rotate(45deg) !important; }
+html.g-gouttes:not(.g-cartes) #main .kpi > .kpi-ic svg { transform: rotate(-45deg) !important; }
+
+/* ---------- Mode sombre : les ombres retournées faisaient un halo blanc sous les cartes ---------- */
+html.fx-nuit.pl-net #main :is(.kpi, .card, .tile, .ep-card, .rapides, .bn-carte), html.fx-nuit.pl-net .modal-ov > .modal { box-shadow: inset 0 0 0 1px rgba(26,33,38,.13), 0 12px 24px -14px rgba(255,255,255,.95) !important; }
+/* ---------- Mode sombre : l’en-tête des tableaux reste sombre (les couleurs sont retournées, on part donc du clair) ---------- */
+html.fx-nuit.pl-net #main table:is(.grid, .evlist) thead th, html.fx-nuit.pl-net #main table.grid thead th.act { background: #cfd5dc !important; color: #15191e !important; } html.fx-nuit.pl-net #main table.grid thead th :is(svg, i, button) { color: #15191e !important; }
+
+/* ---------- Écran bas : le logo sur une ligne, pour que le nom de la société se lise ---------- */
+@media (max-height: 900px) { html.pl-tete:not(.side-mini, .tel) #side .brand-logo img { content: url("../img/logo-barre.png") !important; } }
+}}
