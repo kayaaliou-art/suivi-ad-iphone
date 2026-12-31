@@ -104,6 +104,7 @@ html.tel .bn-alerte div { flex: 1 1 calc(100% - 46px); }
 html.tel .bn-alerte button { flex: 1; height: 38px; }
 @media (prefers-reduced-motion: reduce) { .bn-carte, .bn-carte.bn-flash { transition: none; animation: none; } }
 html:has(.modal-ov) .bn-alerte { display: none; }
+html.tel:has(.bn-alerte) #tel-fab { bottom: calc(150px + env(safe-area-inset-bottom)) !important; } /* le rappel ne couvre plus le bouton rouge */
 
 /* Supprimer une note depuis sa carte (30/11) */
 .bn-b.bn-suppr { color: #b42318; } .bn-b.bn-suppr:hover { border-color: #d92d20; background: #fef1f0; }

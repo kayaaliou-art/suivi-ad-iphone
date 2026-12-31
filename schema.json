@@ -195,7 +195,8 @@
       "etat": "TEXT",
       "prix": "REAL",
       "observations": "TEXT",
-      "ordre": "INTEGER"
+      "ordre": "INTEGER",
+      "fournisseur": "TEXT"
     },
     "stock_mouvements": {
       "date": "TEXT",
@@ -717,6 +718,7 @@
       "bc_numero": "TEXT",
       "source": "TEXT",
       "note": "TEXT",
+      "recu_detail": "TEXT",
       "ordre": "INTEGER"
     },
     "achats_receptions": {
@@ -732,6 +734,8 @@
       "en_stock": "TEXT",
       "observations": "TEXT",
       "stock_mvt_id": "INTEGER",
+      "mvt_table": "TEXT",
+      "origine": "TEXT",
       "ordre": "INTEGER"
     },
     "achats_evaluations": {
@@ -961,6 +965,49 @@
       "visible": "TEXT",
       "auteur": "TEXT",
       "cree_le": "TEXT",
+      "ordre": "INTEGER"
+    },
+    "sync_a_confirmer": {
+      "appareil": "TEXT",
+      "table_nom": "TEXT",
+      "ligne_id": "INTEGER",
+      "resume": "TEXT",
+      "demande_le": "TEXT"
+    },
+    "classeur_docs": {
+      "titre": "TEXT",
+      "categorie": "TEXT",
+      "date_doc": "TEXT",
+      "reference": "TEXT",
+      "note": "TEXT",
+      "ordre": "INTEGER"
+    },
+    "urgences_reports": {
+      "cle": "TEXT",
+      "etat": "TEXT",
+      "jusquau": "TEXT",
+      "motif": "TEXT",
+      "libelle": "TEXT",
+      "sujet": "TEXT",
+      "page": "TEXT",
+      "table_nom": "TEXT",
+      "ligne_id": "TEXT",
+      "ord": "INTEGER",
+      "le": "TEXT",
+      "fait_le": "TEXT"
+    },
+    "notes_lues": {
+      "note_id": "INTEGER",
+      "personne": "TEXT",
+      "le": "TEXT"
+    },
+    "budgets": {
+      "annee": "INTEGER",
+      "rubrique": "TEXT",
+      "source": "TEXT",
+      "prevu": "REAL",
+      "depense": "REAL",
+      "note": "TEXT",
       "ordre": "INTEGER"
     }
   }

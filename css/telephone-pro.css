@@ -101,6 +101,7 @@
 
   /* ---- Bouton rouge flottant ---- */
   html.tel #tel-fab { display: inline-flex; align-items: center; gap: 8px; position: fixed; right: 16px; bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 75; height: 56px; min-height: 56px; padding: 0 20px 0 16px; border: 0; border-radius: 18px; background: #eb2227; color: #fff; font: 700 16px "Segoe UI", system-ui, sans-serif; box-shadow: 0 10px 22px -8px rgba(235,34,39,.65), 0 2px 6px rgba(0,0,0,.12); transition: transform .18s, padding .18s; }
+  html.tel #tel-fab[hidden] { display: none; }
   html.tel #tel-fab .ico { width: 22px; height: 22px; stroke-width: 2.3; }
   html.tel #tel-fab.court { padding: 0 17px; } html.tel #tel-fab.court span { display: none; }
   html.tel #tel-fab:active { transform: scale(.96); }
