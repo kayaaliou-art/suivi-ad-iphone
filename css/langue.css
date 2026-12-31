@@ -1,0 +1,14 @@
+/* Choix de la langue : bouton FR | EN */
+.lg-b { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: #eceff3; border: 1px solid #d5dae0; }
+.lg-b button { all: unset; box-sizing: border-box; min-width: 40px; height: 30px; padding: 0 10px; border-radius: 999px; text-align: center; font: 700 13px/30px Montserrat, "Segoe UI", system-ui, sans-serif; color: #4a4e52; cursor: pointer; }
+.lg-b button:hover { background: #fff; }
+.lg-b button[aria-pressed=true] { background: #dc1d24; color: #fff; }
+.lg-b button:focus-visible { box-shadow: 0 0 0 3px rgba(220, 29, 36, .35); }
+.lg-langue { position: fixed; top: 18px; right: 24px; z-index: 5; }
+#login .lg-clock { top: 66px; }
+.lg-ligne { display: flex; align-items: center; gap: 12px; padding: 10px 14px; margin-bottom: 12px; }
+.lg-ligne > svg { flex: none; width: 20px; height: 20px; color: #dc1d24; }
+.lg-ligne > div { flex: 1; min-width: 0; } .lg-ligne b { display: block; } .lg-ligne small { color: var(--muted, #5c6975); }
+html:not([lang=en]) .lg-ligne [data-lgt=en], html[lang=en] .lg-ligne [data-lgt=fr] { display: none; }
+@media (max-width: 760px) { #login .lg-clock { display: none; } .lg-langue { top: calc(10px + env(safe-area-inset-top)); right: 12px; } .lg-b button { height: 38px; line-height: 38px; min-width: 46px; } }
+@media print { .lg-b, .lg-ligne { display: none !important; } }
