@@ -1,0 +1,10 @@
+/* Numéros à accorder entre Contacts et Flotte DC */
+.cf-l { display: grid; gap: 8px; max-height: 52vh; overflow: auto; }
+.cf-e { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 12px; border: 1px solid var(--line, #dde1e6); border-radius: 12px; }
+.cf-t { flex: 1 1 200px; min-width: 0; } .cf-t b { display: block; } .cf-t small { color: var(--muted, #5c6975); }
+.cf-b { display: flex; flex-wrap: wrap; gap: 8px; }
+.cf-c { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; font: inherit; text-align: left; min-height: 44px; padding: 5px 12px; border: 1px solid var(--line, #dde1e6); border-radius: 10px; background: transparent; color: inherit; cursor: pointer; }
+.cf-c small { display: block; font-size: 11.5px; opacity: .75; } .cf-c span { font-weight: 600; }
+.cf-c[aria-pressed=true] { border-color: #dc1d24; box-shadow: inset 0 0 0 1px #dc1d24; }
+.cf-c:focus-visible { outline: 2px solid #dc1d24; outline-offset: 2px; }
+@media (max-width: 560px) { .cf-b { width: 100%; } .cf-c { flex: 1 1 40%; } }
